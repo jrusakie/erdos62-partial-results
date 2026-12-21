@@ -34,11 +34,16 @@ Results of this document:
    - If two classes $\mathcal G^{n,e},\mathcal G^{n',e'}$ have no $4$-chromatic member in common, the
      negative answer holds in a ccc forcing extension of any model of ZFC.
    - Consequently, if ZFC proves #62 then ZFC proves the arithmetical statement $Q^*$ below and all its
-     shift-graph variants.
+     shift-graph variants (Theorem A(4) and Theorem A′(3)).
    - Conversely, $Q^*$ implies, in ZFC, the *analogue* of #62 for graphs with $|G|=\chi(G)=\lambda^+$ where
      $\lambda^{\aleph_0}=\lambda$. Such $\lambda^+$ are at least $\aleph_2$, so this is an analogue of #62, not a
      case of it.
    - The same holds for the $\aleph_0$ version, with "$k$-chromatic for every $k$".
+   - **Theorem A′** replaces $\mathrm{Sh}_2(\omega)$ in the first item by any $\mathrm{Sh}_r(\omega)$, $r\ge2$,
+     over a model of GCH. Since $\mathrm{Sh}_{r+1}(\omega)\subseteq\mathrm{Sh}_r(\omega)$, the hypothesis gets
+     weaker as $r$ grows. Proposition A.2: if the $\mathcal K^{n,e}$-digraphs (subdigraphs of the graphs of
+     the structures, oriented by the first pointer) are closed under line digraphs, this hypothesis fails for
+     every $r$.
 2. **Theorem B.** The class $\mathcal G^{2,0101}$ contains every finite subgraph of
    $\mathrm{Sh}_2(\omega)$ (indeed $\mathrm{Sh}_2(\{0,\dots,k\})$ is an induced subgraph of an explicit
    member). So this class cannot witness the negative answer through the first item of Theorem A. Together
@@ -69,6 +74,11 @@ Results of this document:
    nested along arcs, disjoint intervals for out-neighbours) hold for every member of $\mathcal G^{2,0110}$,
    suitably oriented, and define a class of digraphs that is closed under line digraphs. So by themselves
    they cannot refute $Q^*_{k,\mathrm{Sh}}(2,0110)$ for any $k$.
+   **Computation L.4** [computer; graph form only]: for every structure $H$ of level at most $6$ of
+   $\mathcal K^{2,0110}$ (at most $128$ points), the graph of the line digraph $L(D_H)$ lies in
+   $\mathcal G^{2,0110}$, as Conjecture L predicts. The computation reduces these graphs to their 2-cores (Lemmas
+   L.1–L.2: the class is closed under adding vertices of degree one and under disjoint unions), $312$
+   non-bipartite and $437$ bipartite ones up to isomorphism, and stores an explicit host structure for each.
 8. **Theorem F (computer-assisted).** The $8$-vertex special graph $\#65$, an $8$-cycle with two crossing
    long diagonals and a subgraph of $\mathrm{Sh}_2(6)$, is not in $\mathcal G^{2,0110}$; neither is the special
    graph $\#58$. So $\mathcal G^{2,0110}$ is a proper subclass of the special graphs and omits special members
@@ -109,7 +119,8 @@ What remains open (Section 8): the finite statement $Q^*$. Its first open case i
 classes $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ share a $4$-chromatic finite subgraph? A sufficient
 condition is that $\mathcal K^{2,0110}$ contains a $4$-chromatic finite subgraph of $\mathrm{Sh}_2(\omega)$; if that
 condition provably fails, the negative answer to #62 is consistent (Theorem A(1)). The condition would follow from Conjecture L
-(Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. The stronger conjecture that
+(Section 4): for every $H\in\mathcal K^{2,0110}$, the graph of the line digraph $L(D_H)$ lies in
+$\mathcal G^{2,0110}$. By computer, this holds for all structures of level at most $6$ (Computation L.4). The stronger conjecture that
 $\mathcal G^{2,0110}$ consists of *all* finite special graphs is false (Theorem F), and the class even omits
 special subgraphs of $\mathrm{Sh}_2(6)$ and every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ and of
 $\mathrm{Sh}_2(10)$ (Theorem G); whether it omits all $4$-chromatic subgraphs of $\mathrm{Sh}_2(\omega)$ is
@@ -300,6 +311,91 @@ Theorem 1.6 for all $n,e$ and all regular $\lambda$ at once; its proof in KS96 i
 every regular uncountable $\kappa$, "#62 holds for graphs with $|G|=\chi(G)=\kappa^+$" would be *equivalent*
 to $Q^*$ (forward direction: part (3); converse: the argument of part (2) at $\kappa^+$). We do not use
 Theorem 3 anywhere.
+
+**Theorem A′ (higher shift graphs) [proved, using Theorem 1.6; the computation of $\chi(\mathrm{Sh}_r(\kappa))$
+in (2) is classical: the iterated line-graph construction is due to Erdős and Hajnal, and the equivalence
+"$\chi(X)>2^\kappa$ iff $\chi(X')>\kappa$" for the graph $X'$ of successive edges to Galvin (K13 pp. 5–6);
+added after review 8].** For $r\ge2$ let
+$Q^*_{k,\mathrm{Sh}_r}(n,e)$ be the $\Sigma^0_1$ sentence "some graph of chromatic number $k$ lies in
+$\mathcal G^{n,e}\cap\mathrm{Age}(\mathrm{Sh}_r(\omega))$"; so $Q^*_{k,\mathrm{Sh}_2}(n,e)$ is $Q^*_{k,\mathrm{Sh}}(n,e)$.
+
+1. $\mathrm{Sh}_{r+1}(\omega)\subseteq\mathrm{Sh}_r(\omega)$. Hence $Q^*_{k,\mathrm{Sh}_{r+1}}(n,e)$ implies
+   $Q^*_{k,\mathrm{Sh}_r}(n,e)$, and the hypothesis "$Q^*_{4,\mathrm{Sh}_r}(n,e)$ fails" of part 2 gets weaker as $r$
+   grows.
+2. Let $V\models\mathrm{ZFC}+\mathrm{GCH}$. If $Q^*_{4,\mathrm{Sh}_r}(n,e)$ fails for some $r\ge2$ and some $(n,e)$, then in
+   $V^{Q_{n,e,\omega}}$ the graphs $Y_{n,e}$ and $\mathrm{Sh}_r(\aleph_r)$ both have chromatic number $\aleph_1$ and
+   have no common $4$-chromatic subgraph, so both versions of #62 fail there. If only
+   $Q^*_{k,\mathrm{Sh}_r}(n,e)$ fails for some $k$, the $\aleph_0$ version fails there. Hence
+   $\mathrm{Con}(\mathrm{ZFC}+\neg Q^*_{4,\mathrm{Sh}_r}(n,e))\Rightarrow\mathrm{Con}(\mathrm{ZFC}+\neg\#62)$.
+3. If ZFC proves #62, then ZFC proves $\forall r,n,e\;Q^*_{4,\mathrm{Sh}_r}(n,e)$ (for the $\aleph_0$ version:
+   $\forall k,r,n,e\;Q^*_{k,\mathrm{Sh}_r}(n,e)$).
+
+For $r=2$ this is Theorem A(1) with GCH in place of $2^{\aleph_0}<2^{\aleph_1}$.
+
+*Proof.* (1) Put $f(a,b)=b^2+a$ for $a<b<\omega$. It is injective ($b^2\le f(a,b)<(b+1)^2$ recovers $b$, then $a$),
+and $f(a,b)<b^2+b<c^2\le f(b,c)$ for $a<b<c$. So $(a_1,\dots,a_{r+1})\mapsto(f(a_1,a_2),\dots,f(a_r,a_{r+1}))$ maps
+increasing $(r+1)$-tuples injectively to increasing $r$-tuples, and it sends the edge
+$(a_1,\dots,a_{r+1})(a_2,\dots,a_{r+2})$ of $\mathrm{Sh}_{r+1}(\omega)$ to the pair
+$(f(a_1,a_2),\dots,f(a_r,a_{r+1}))\,(f(a_2,a_3),\dots,f(a_{r+1},a_{r+2}))$, an edge of $\mathrm{Sh}_r(\omega)$.
+
+(2) *The chromatic number of $\mathrm{Sh}_r(\kappa)$.* The chromatic number $\chi(D)$ of a digraph $D$ is that of
+its underlying graph. Orient $\mathrm{Sh}_r(\kappa)$ from $(a_1,\dots,a_r)$ to
+$(a_2,\dots,a_{r+1})$, and let $\mathrm{Sh}_1(\kappa)$ be the transitive tournament on $\kappa$. Then
+$\mathrm{Sh}_{r}(\kappa)$ is the line digraph of $\mathrm{Sh}_{r-1}(\kappa)$: the arc
+$(a_1,\dots,a_{r-1})\to(a_2,\dots,a_r)$ corresponds to $(a_1,\dots,a_r)$, and two such arcs are consecutive
+exactly when the $r$-tuples are joined by an arc of $\mathrm{Sh}_r(\kappa)$. For a digraph $D$ without loops and
+an infinite cardinal $\mu$, the proof of Fact 1.1 gives: $\chi(L(D))\le\mu$ iff $\chi(D)\le2^\mu$. (If $g$ is a
+proper colouring of $D$ with values in ${}^\mu2$, colour the arc $u\to v$ by $(\xi,g(u)(\xi))$ with $\xi$ least
+such that $g(u)(\xi)\ne g(v)(\xi)$; consecutive arcs $u\to v\to w$ with the same colour $(\xi,i)$ would give
+$g(v)(\xi)\ne i=g(v)(\xi)$. Conversely, if $c$ properly colours $L(D)$ with $\mu$ colours, then
+$S(v)=\{c(v\to w):v\to w\}$ properly colours $D$, because $c(u\to v)\in S(u)\setminus S(v)$.) By induction on
+$r$, for all infinite $\mu$ simultaneously, $\chi(\mathrm{Sh}_r(\kappa))\le\mu$ iff
+$|\kappa|=\chi(\mathrm{Sh}_1(\kappa))\le\exp_{r-1}(\mu)$, where $\exp_0(\mu)=\mu$ and $\exp_{j+1}(\mu)=2^{\exp_j(\mu)}$: the
+step from $r-1$ to $r$ applies the case $r-1$ to $2^\mu$, and $\exp_{j}(2^\mu)=\exp_{j+1}(\mu)$. Under GCH, $\exp_{r-1}(\aleph_0)=\aleph_{r-1}<\aleph_r=\exp_{r-1}(\aleph_1)$, so
+$\chi(\mathrm{Sh}_r(\aleph_r))=\aleph_1$.
+
+*GCH survives the forcing.* $Q=Q_{n,e,\omega}$ is ccc and $|Q|=\aleph_1$, so cardinals are preserved, and
+counting nice names gives, for every infinite cardinal $\lambda$,
+$(2^\lambda)^{V[G]}\le((\aleph_1^{\aleph_0})^\lambda)^V=(2^\lambda)^V=\lambda^+$, using $(\aleph_1^{\aleph_0})^\lambda=2^\lambda$ for infinite
+$\lambda$ and GCH in $V$.
+
+Now argue as in Theorem A(1), in $V[G]$: $\chi(Y_{n,e})=\aleph_1$ by Theorem 1.6, $\chi(\mathrm{Sh}_r(\aleph_r))=\aleph_1$
+by the above, a common $4$-chromatic subgraph would have a finite $4$-chromatic subgraph (Fact 1.2), which
+would lie in $\mathcal G^{n,e}\cap\mathrm{Age}(\mathrm{Sh}_r(\omega))$, and $Q^*_{4,\mathrm{Sh}_r}(n,e)$ is absolute. The
+$\aleph_0$ and $k$ statements follow as in Theorem A(1). For the consistency statement, force over $L^M$ as
+there.
+
+(3) As in Theorem A(4): ZFC $+$ GCH proves, uniformly in $r,n,e$, that if $Q^*_{4,\mathrm{Sh}_r}(n,e)$ fails then
+$1\Vdash\neg\#62$ in $Q_{n,e,\omega}$. If ZFC proves #62, it proves $1\Vdash\#62$ for every poset, so ZFC $+$ GCH
+proves $\forall r,n,e\;Q^*_{4,\mathrm{Sh}_r}(n,e)$; relativising to $L$, ZFC proves that this arithmetic sentence holds in
+$L$, hence that it holds. The $\aleph_0$ version is the same with all $k$. $\square$
+
+[computer] `code/verify_shift_r.py` checks (1) for $r\le4$ and $N<12$ (the map is injective and sends every edge
+of $\mathrm{Sh}_{r+1}(N)$ to an edge of $\mathrm{Sh}_r(N^2+N)$), the embedding $L^{r-1}(D)\subseteq\mathrm{Sh}_r(N)$ used
+below on 300 random acyclic digraphs, and $\chi(D)\le2^{\chi(L(D))}$ on 200 random digraphs
+(`data/verify_shift_r.log`).
+
+**Proposition A.2 (what closure under line digraphs does) [proved, using Theorem 1.6].** Call a digraph a
+*$\mathcal K^{n,e}$-digraph* if it is isomorphic to a subdigraph of $D_H$ for some $H\in\mathcal K^{n,e}$, where $D_H$ is the graph of
+$H$ oriented from the smaller to the larger $h_1$-value (Section 4). If the $\mathcal K^{n,e}$-digraphs are closed
+under line digraphs, then $Q^*_{k,\mathrm{Sh}_r}(n,e)$ holds for all $k$ and all $r\ge2$, so Theorem A′ cannot be
+applied to $(n,e)$ for any $r$.
+
+*Proof.* Fix $k$ and $r$. By the paragraph before Theorem A, $\mathcal G^{n,e}$ has members of every finite
+chromatic number; take $H\in\mathcal K^{n,e}$ whose graph has chromatic number greater than $t_{r-1}$, where
+$t_0=k-1$ and $t_{j+1}=2^{t_j}$. $D_H$ is acyclic, because $h_1$ increases along arcs. The finite case of the
+argument in (2) gives $\chi(D)\le2^{\chi(L(D))}$, so $\chi(L^{r-1}(D_H))>t_0=k-1$. By the closure hypothesis,
+applied $r-1$ times, $L^{r-1}(D_H)$ is a $\mathcal K^{n,e}$-digraph, so its graph lies in $\mathcal G^{n,e}$. If $D$ is
+acyclic on $N$ vertices, numbered $0,\dots,N-1$ so that arcs increase, then $u\to v\mapsto(u,v)$ embeds $L(D)$ in
+the oriented $\mathrm{Sh}_2(N)$, preserving arcs; since $L$ is monotone under subdigraphs and
+$L(\mathrm{Sh}_j(N))=\mathrm{Sh}_{j+1}(N)$, induction gives $L^{r-1}(D)\subseteq\mathrm{Sh}_r(N)$. Deleting vertices one
+at a time gives a member of $\mathcal G^{n,e}\cap\mathrm{Age}(\mathrm{Sh}_r(\omega))$ of chromatic number exactly $k$.
+$\square$
+
+For $(2,0110)$ the hypothesis of Proposition A.2 is equivalent to the digraph form of Conjecture L (Section 4):
+one direction is the case $D=D_H$, and conversely, if $D\subseteq D_H$ and $L(D_H)\subseteq D_{H'}$, then
+$L(D)\subseteq L(D_H)\subseteq D_{H'}$, because $L$ is monotone under subdigraphs. It is not proved; Computation L.4
+checks the graph form for the structures of level at most $6$.
 
 ## 3. Theorem B: $\mathcal K^{2,0101}$ contains all finite subgraphs of $\mathrm{Sh}_2(\omega)$
 
@@ -535,7 +631,115 @@ non-bipartite graphs on $8$ vertices, Lemma C.4 excludes nothing that Lemma C.1 
 **Conjecture L.** For every $H\in\mathcal K^{2,0110}$, the graph of $L(D_H)$ lies in
 $\mathcal G^{2,0110}$. It implies $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, by Section 2 and Remark C.3, as
 in the proof of Lemma C.5(3). (The previous version derived it from the stronger Conjecture N2, which
-Theorem F refutes; Conjecture L is still open, see Remark 4A.11(2).)
+Theorem F refutes; Conjecture L is still open, see Remark 4A.11(2).) The *digraph form* of Conjecture L
+says more: $L(D_H)$ is isomorphic to a subdigraph of $D_{H'}$ for some $H'\in\mathcal K^{2,0110}$. By
+Proposition A.2 it would give $Q^*_{k,\mathrm{Sh}_r}(2,0110)$ for all $k$ and $r$.
+
+**Conjecture L for structures of small level.** Two closure lemmas reduce the question for a single $H$ to
+the 2-cores of the components of $L(D_H)$, and the bipartite fact of Section 2 reduces it further to the
+non-bipartite ones (Computation L.4 does not use this last step: it checks the bipartite 2-cores too). Lemma
+L.2 is stated for $(2,0110)$, the case used here.
+
+**Lemma L.1 [proved].** If $F\in\mathcal G^{n,e}$ and $u$ is a vertex of $F$, then $F$ with a new vertex joined
+only to $u$ lies in $\mathcal G^{n,e}$.
+
+*Proof.* Let $F\subseteq X(H)$ with $u\mapsto x\in U$. In $H*_xH$ the copy $0$ (the restriction to
+$V_0\cup\bigcup\{V_i:e(i)=0\}$) is isomorphic to $H$, so it contains a copy of $F$ with $u\mapsto x^0$. The new
+edge joins $x^0$ to $x^1$, which is not in copy $0$: $x\ge h_1(x)$, so $x\notin V_0=[\min V,h_1(x))$, and $x^1$
+lies in a block of copy $1$. $\square$
+
+**Lemma L.2 [proved].** $\mathcal G^{2,0110}$ is closed under disjoint unions.
+
+*Proof.* Say that $H\in\mathcal K^{2,0110}$ has a *free tail* $\{q<v\}$ if $q<v$ are its two largest points,
+$v\in U$, $h_1(v)=q$, $q\notin U$, and $v$ is isolated in $X$. Then every other vertex, and its pointer, lies
+below $q$.
+
+(a) For every $H_1\in\mathcal K^{2,0110}$ there are $H\in\mathcal K^{2,0110}$ with a free tail $\{q<v\}$ and an
+order-preserving injection $\iota:V(H_1)\to V(H)\setminus\{q,v\}$ that maps $U(H_1)$ into $U(H)$, commutes with
+$h_1$, and maps edges to edges. Induction on the construction of $H_1$.
+- Base structure $K=\{p<x\}$: take $H=K+_pK$, with points $p^0<x^0<p^1<x^1$, free tail $\{p^1,x^1\}$, and
+  $\iota$ = copy $0$.
+- $H_1'=H_1+_cH_1$: put $H'=H+_{\iota(c)}H$. The free tail of $H$ lies above $\iota(c)$, so it is duplicated,
+  and its copy $1$ is the final segment of $H'$ and a free tail of $H'$. Extend $\iota$ blockwise: the shared
+  part $W$ of $H_1'$ goes to the shared part of $H'$ by $\iota$, and copy $i$ of a point $z\ge c$ goes to copy
+  $i$ of $\iota(z)$. This preserves the order $W<V_0<V_1$ of the blocks, the pointers and the edges, and
+  avoids the new free tail.
+- $H_1'=H_1*_yH_1$: put $H'=H*_{\iota(y)}H$, where $h_1(\iota(y))=\iota(h_1(y))$. The free tail lies in
+  $[\iota(y),\max V]$, and for the pattern $0110$ copy $0$ of this interval is the last block of $H'$; so copy $0$
+  of the free tail is a free tail of $H'$ (the new edge $\iota(y)^0\iota(y)^1$ does not meet it, as $\iota(y)$ is
+  not in the tail). Extend $\iota$ blockwise as before; the blocks of $H_1'$ and of $H'$ come in the same
+  order, and the new edge $y^0y^1$ goes to $\iota(y)^0\iota(y)^1$.
+
+(b) Let $H$ have a free tail $\{q<v\}$ and let $H_2\in\mathcal K^{2,0110}$. Replay a construction of $H_2$ on the
+tail: start with the final segment $\{q,v\}$, a copy of $K$, and apply each step $+_c$ or $*_y$ of the
+construction of $H_2$ to the whole current structure, at the corresponding point of the final segment. All
+other points lie below the point $c$, resp. $h_1(y)$, used, so they are shared, keep their vertices, pointers
+and edges, and get no new edge. The final segment changes exactly as the construction of $H_2$ prescribes,
+because its vertices have their pointers inside it. At the end the structure contains $X(H)-v$ and $X(H_2)$ on
+disjoint vertex sets.
+
+Given $F_i\subseteq X(H_i)$ ($i=1,2$), (a) and (b) give a member of $\mathcal K^{2,0110}$ whose graph contains
+$F_1\sqcup F_2$. $\square$
+
+**Corollary L.3.** Let $F$ be a finite graph. The 2-core of a component is its largest subgraph of minimum
+degree at least $2$; it is non-empty iff the component has a cycle.
+
+1. [proved] If the 2-core of each component of $F$ that has a cycle lies in $\mathcal G^{2,0110}$, then
+   $F\in\mathcal G^{2,0110}$.
+2. [proved, using the cited fact of Section 2 that every finite bipartite graph lies in every
+   $\mathcal G^{n,e}$] $F\in\mathcal G^{2,0110}$ iff the 2-core of each non-bipartite component of $F$ lies in
+   $\mathcal G^{2,0110}$.
+
+*Proof.* (1) A component with a cycle is obtained from its 2-core by repeatedly adding a vertex of degree one
+(the 2-core of a connected graph is connected), so it lies in the class by Lemma L.1. A tree is obtained in the
+same way from a single vertex, which lies in the class (the base structure has one vertex). Lemma L.2 joins
+the components. (2) "Only if": the class is closed under subgraphs. "If": as in (1); a component whose 2-core
+is bipartite, or that is a tree, is bipartite and lies in the class by Section 2. $\square$
+
+**Computation L.4 [computer, using Corollary L.3(1)].** The graph form of Conjecture L holds for every
+$H\in\mathcal K^{2,0110}_t$ with $t\le6$.
+
+*Enumeration.* `code/line_cores.py levels 5 L5.json` lists the structures of level at most $5$ ($88\,924$
+counted level by level, $88\,303$ distinct, as the levels overlap), and `line_cores.py next 5 L5.json L6.json`
+streams the $4\,479\,282$ children of the level-5 structures, which are all the structures of level $6$, with
+repetitions. For each $H$ it computes $L(D_H)$ and the 2-cores of its components, up to isomorphism. The
+non-bipartite ones: none for $t\le4$, $8$ at level $5$ (with $9$ to $17$ vertices) and $304$ new ones at level
+$6$ (with $11$ to $36$ vertices). With the extra argument `bip` the same commands list the non-empty bipartite
+2-cores: $20$ up to level $5$ ($1$ at level $4$, $19$ at level $5$, with $4$ to $16$ vertices) and $417$ new ones
+at level $6$ (with $6$ to $36$ vertices), $437$ in all.
+
+*Witnesses.* For each of these $312+437$ graphs a random search found a member of $\mathcal K^{2,0110}$ whose
+graph contains it (a budgeted backtracking search over random hosts, with a SAT encoding as fallback). The
+host's construction (at most $26$ operations) and the embedding are stored as a witness. Only the check is
+meant to be reproducible, not the search: $280$ of the $304$ level-6 non-bipartite witnesses come from runs of a
+scratch predecessor of `line_cores.py realize` (same host generator and matcher, no SAT fallback), the others,
+and all the bipartite ones, from `line_cores.py realize` itself; the non-bipartite cores took about $50\,000$
+random hosts in all (details in `data/line_cores.log`).
+
+*Check.* `code/verify_line_witness.py` rebuilds each host from its construction and checks the embedding
+(`witnesses`: $312$ of $312$, and $437$ of $437$ for the bipartite file). It checks that each stored
+non-bipartite core is non-bipartite and finds a $3$-colouring of it (`colour`), and that each stored bipartite
+core is bipartite with minimum degree at least $2$ (`bipartite`). With its own line-digraph, 2-core and
+isomorphism code, `cover 6 ... all` recomputes the 2-cores of all $4\,568\,206$ structures of level at most $6$
+(with repetitions) and checks that each non-empty one is isomorphic to a stored core with a verified witness:
+$252\,690$ non-empty 2-cores met (counted with repetition), none uncovered. Both scripts use `kne.py` for the
+two operations and the enumeration. An independent re-implementation of the operations, the enumeration, the line digraphs and
+the coverage check (`code/independent_L4`, report in `notes/independent_verification_L4.md`) and, separately,
+review 9 (`notes/independent_review_9.md`) reproduce the counts, the $312$ non-bipartite cores, their witnesses
+and their coverage. The verifier did not see the bipartite cores; their witnesses were also checked with its
+operations (`code/independent_L4/extra_bip_witnesses.py`, a script we added afterwards: $437$ of $437$), their
+coverage only by our code. They serve only to avoid citing the fact of Section 2 that every finite bipartite
+graph lies in the class, which covers those cores anyway. The data are in `data/line_cores_L5.json`,
+`data/line_cores_L6.json` and `data/line_cores_bip.json` (with witnesses), the logs in `data/line_cores.log`
+and `data/line_cores_independent.log`. By Corollary L.3(1), the graph of $L(D_H)$ lies in
+$\mathcal G^{2,0110}$ for all these $H$.
+
+This is evidence for Conjecture L, not a proof, and limited evidence. It concerns structures with at most
+$128$ points and checks the graph form only, not the digraph form that Proposition A.2 needs. Moreover,
+Conjecture L matters for $Q^*_{4,\mathrm{Sh}}(2,0110)$ only through those $H$ for which $L(D_H)$ is
+$4$-chromatic, and the bound $\chi(D)\le2^{\chi(L(D))}$ of Remark C.3 forces this only when $\chi(X(H))\ge9$.
+All the line digraphs checked here are $3$-colourable: no explicit $4$-chromatic member of
+$\mathcal G^{2,0110}$ is known (Section 7).
 
 ## 4A. Theorems F and G: special subgraphs of $\mathrm{Sh}_2(6)$ and $4$-chromatic subgraphs of $\mathrm{Sh}_2(9)$ and $\mathrm{Sh}_2(10)$
 
@@ -1303,9 +1507,9 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   for $n=2$: $1,3,17,167,2868,85868$ ($0110$) and $1,3,17,167,2870,86191$ ($0101$).
 - `verify_shift_0101.py`: Lemma B.1 for $k\le12$; $Z_7$ is not $3$-colourable.
 - `verify_multitree.py`: Lemma C.1 on all structures up to level $5$ ($n=2$, $e=0110$: 88 924
-  structures) and level $3$ ($n=3$, all four nested patterns), including the strictness of
-  $h_1(x)\ne h_1(y)$ on edges; for comparison $56$ of the $3\,058$
-  structures of $\mathcal K^{2,0101}$ of level $\le4$ are not multitrees.
+  structures counted level by level, 88 303 distinct, since a structure can have several levels) and level
+  $3$ ($n=3$, all four nested patterns), including the strictness of $h_1(x)\ne h_1(y)$ on edges; for
+  comparison $56$ of the $3\,058$ structures of $\mathcal K^{2,0101}$ of level $\le4$ are not multitrees.
 - `sh2_orientation_witness.py`: the multitree orientation of $\mathrm{Sh}_2(8)$ (Lemma C.2′).
 - **The graph $A$** with edges $01,03,06,12,14,23,35,45,46$ (7 vertices, 9 edges, chromatic number 3).
   - $A\in\mathcal G^{2,0110}$: `witness_special.py check data/witness_A_in_0110.json` rebuilds, from 8
@@ -1373,6 +1577,9 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   structures $H$, the 189 non-bipartite components of $L(D_H)$ with at most 60 vertices all have
   5-admissible representations (`data/line_probe.log`). A failure would have refuted Conjecture L; passing
   proves nothing.
+- [computer] Computation L.4 (Section 4): `line_cores.py` (enumeration of the 2-cores and the search for
+  hosts), `verify_line_witness.py` (the checks), and the independent re-implementation in
+  `code/independent_L4/`. Theorem A′ (Section 2): `verify_shift_r.py`.
 - [computer] `random_shift_search.py` found $\mathrm{Sh}_2(5)$ in a structure of $\mathcal K^{2,0110}$ with 49
   vertices (`data/random_sh2_5_in_0110.log`); an exhaustive search finds it at level 5
   (`data/shift2_5_in_k2_0110.log`).
@@ -1385,8 +1592,11 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   answer for $k=4$ gives, by Theorem A(1), the consistency of a negative answer to #62. Since
   $\mathcal G^{2,0101}$ is strictly larger than $\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Section 7), $Q^*_4(0101,0110)$
   itself might be easier.
-- **Conjecture L** (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. It implies
-  $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$. Theorem F does not decide it (Remark 4A.11(2)).
+- **Conjecture L** (Section 4): for every $H\in\mathcal K^{2,0110}$, the graph of $L(D_H)$ lies in
+  $\mathcal G^{2,0110}$. It implies $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, and its digraph form gives
+  $Q^*_{k,\mathrm{Sh}_r}(2,0110)$ for all $k$ and $r$ (Proposition A.2), so that Theorem A′ could not be applied to
+  $(2,0110)$ at all. Theorem F does not decide it (Remark 4A.11(2)). By computer, its graph form holds for every
+  structure of level at most $6$ (Computation L.4).
 - **Conjecture N2** of the previous version ($\mathcal G^{2,0110}$ is the class of all finite special graphs) is
   false: Theorem F. It holds for connected graphs with at most $7$ vertices (Section 7) and fails for exactly
   four of the $84$ connected non-bipartite special graphs with $8$ vertices.
@@ -1419,7 +1629,11 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   satisfies Rules R and S with any host graph (`rules.py graph ... RS`). The conditions on 5 vertices
   exclude every $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$: this is Theorem G(3) (Computation 4A.17).
   Rules R and S, imposed on a host graph, also exclude them (third search of Computation 4A.17), although
-  the conditions on 4 vertices of the subgraph alone do not. $N=11$ is not decided here.
+  the conditions on 4 vertices of the subgraph alone do not. $N=11$ is not decided here: the first two
+  searches of Computation 4A.17, run for $\mathrm{Sh}_2(11)$, were still producing new candidates after
+  about two hours (1500 and 2050 iterations, against 419 and 1396 for $N=10$), when both
+  processes stopped without an error message, for a reason we could not identify. They were not restarted
+  (`data/sh11_lazyshift_stopped.log`, `data/sh11_independent_k5_stopped.log`).
 - Remark 4A.13(3): in every cycle of a structure of $\mathcal K^{2,0110}$, do two of the sources have the same
   pointer? Lemma 4A.12 proves it for cycles with two sources.
 - The classes with $n\ge3$: Section 7 suggests that some nested classes with $n=3$ have no $5$-cycles, so

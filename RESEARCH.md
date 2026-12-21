@@ -253,8 +253,79 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
      A first run of the same search, from a scratch script with its own random sequence, had ended UNSAT
      after 378 iterations, in 49 minutes. So for N = 10 the host-graph rules suffice while the 4-vertex
      conditions on the subgraph alone do not; by Proposition 4A.15 they no longer suffice for some larger N.
-   - Theorem G now covers N <= 10. It still says nothing about large N (Proposition 4A.15), and N = 11 was
-     not tried.
+   - Theorem G now covers N <= 10. It still says nothing about large N (Proposition 4A.15). For N = 11 see
+     item 18.
+
+16. **Theorem A′ and Proposition A.2 (second session, 2026-12-21).**
+   - Sh_{r+1}(ω) embeds in Sh_r(ω) by (a_1..a_{r+1}) -> (f(a_1,a_2), ..., f(a_r,a_{r+1})) with f(a,b) = b^2 + a.
+     So "no 4-chromatic member of G^{n,e} ∩ Age(Sh_r(ω))" gets weaker as r grows.
+   - Erdős–Hajnal for r-tuples, proved here through line digraphs: χ(Sh_r(κ)) <= μ iff |κ| <= exp_{r-1}(μ)
+     (μ infinite), because Sh_r is the line digraph of Sh_{r-1} and χ(L(D)) <= μ iff χ(D) <= 2^μ. Under GCH,
+     χ(Sh_r(ℵ_r)) = ℵ1, and the KS forcing (ccc, size ℵ1) preserves GCH. This gives Theorem A′: the first
+     part of Theorem A with Sh_r(ℵ_r) in place of Sh_2((2^ℵ0)^+).
+   - Proposition A.2: if the oriented graphs D_H of a class are closed under line digraphs, then
+     L^{r-1}(D_H) ⊆ Sh_r(N) for an H of huge chromatic number gives k-chromatic members of every
+     G^{n,e} ∩ Age(Sh_r(ω)). So for (2,0110) the digraph form of Conjecture L would rule out Theorem A′ for
+     every r, not only r = 2.
+   - `code/verify_shift_r.py` checks the embedding, L^{r-1}(D) ⊆ Sh_r(N) and χ(D) <= 2^χ(L(D)) on small
+     cases (`data/verify_shift_r.log`).
+17. **Conjecture L for structures of level <= 6 (same session).**
+   - Two closure lemmas, proved: G^{n,e} is closed under adding a vertex of degree one (one-edge
+     amalgamation at its neighbour, Lemma L.1), and G^{2,0110} is closed under disjoint unions (Lemma L.2:
+     carry a "free tail" through the construction of the first structure, then replay the construction of
+     the second one on it). This reduces membership to the 2-cores of the components with a cycle
+     (Corollary L.3(1)), and with the cited bipartite case to those of the non-bipartite components
+     (Corollary L.3(2)).
+   - `code/line_cores.py`: for every H of level <= 4 the line digraph L(D_H) is bipartite; level 5 gives 8
+     distinct non-bipartite 2-cores (9 to 17 vertices); level 6 (4 479 282 children of the level-5
+     structures, streamed) gives 304 more, with 11 to 36 vertices, all 3-colourable. The levels <= 5 hold
+     88 924 structures counted level by level, 88 303 distinct (the levels overlap; found by the independent
+     verification).
+   - All 312 were found in random structures of K^{2,0110}. Plain backtracking with a step budget found
+     about 270; the budget was the bottleneck (about a third of the tests ran out of steps), so a SAT
+     fallback (pysat, CaDiCaL, about 0.1 s per test) was added. Dense hosts (one-edge probability 0.95) and
+     small hosts (40 to 400 vertices) found the last ones; the hardest needed about 35 000 hosts. Before
+     that, the 9 hardest were checked against the local conditions in scratch runs (not logged, so not
+     claimed in proof.md): all have 5-admissible representations and pass Rules R, S, T with a host graph,
+     so nothing local excluded them. Targeted hosts (all descendants of depth 2 of the source structure)
+     found none of the 9.
+   - The search is not reproducible as one run: 280 of the level-6 witnesses come from a scratch
+     predecessor of `line_cores.py realize` (same host generator and matcher, no SAT fallback, no seed stored),
+     the other 24 from `line_cores.py realize` itself, over about 50 000 random hosts in all. The stored
+     witnesses are what is checked.
+   - `code/verify_line_witness.py` (written separately, but it shares `kne.py`) rebuilds all 312 hosts from their stored
+     constructions (at most 26 operations) and checks the embeddings, checks 3-colourings, and recomputes
+     the 2-cores of all structures of level <= 6 to check that each one has a verified witness: 4 568 206
+     structures with repetitions, 5 404 non-bipartite 2-cores met, 0 not covered (`data/line_cores.log`).
+   - An independent re-implementation (`code/independent_L4/`, `notes/independent_verification_L4.md`) and
+     review 9 (`notes/independent_review_9.md`, no mathematical error) reproduced all of this with their own
+     code. Review 9 counted 437 classes of non-empty bipartite 2-cores, which L.4 then covered only through
+     the cited bipartite fact. Following its suggestion, `line_cores.py ... bip` lists them (20 up to level
+     5, 417 more at level 6, the same 437) and `realize` found hosts for all of them in a few minutes (4 runs,
+     seeds 101 to 104, at most 718 hosts; the level-5 ones with seed 1). They are in
+     `data/line_cores_bip.json`, checked by `verify_line_witness.py witnesses` and `bipartite`, and by
+     `code/independent_L4/extra_bip_witnesses.py` with the verifier's operations. `cover 6 ... all` checks
+     that every non-empty 2-core of level <= 6 has a verified witness, so L.4 needs only Corollary L.3(1).
+   - Scratch exploration that did not lead anywhere: a direct inductive proof of Conjecture L fails at the
+     one-edge step, because the new arc of L(D_{H*_yH}) is adjacent to the in-arcs of y in copy 0 and to the
+     out-arcs of y in copy 1, while one amalgamation creates only one edge between its copies and a shared
+     vertex adjacent to both sets would create a triangle. Pure one-edge iterations at a fixed rule give
+     trees. Level-5 cores need hosts of level 4 to 6.
+18. **N = 11 (same session): undecided.**
+   - Both searches that settled N = 10 were run for Sh_2(11), in parallel: `rep5.py lazyshift 11` (24 692
+     variables, 2 748 740 clauses, 6 random colourings per iteration, seed 1) and the independent
+     `run_shift.py --N 11 --mode lazy --maxk 5` (3-core: 49 vertices, 157 edges).
+   - After about two hours neither had finished: the first had reached 1500 iterations (20 965 colouring
+     clauses, 70 791 placement clauses), the second 2050 iterations (127 476 admissibility clauses), and both
+     were still producing new candidates. For comparison, N = 10 took 419 and 1396 iterations, in
+     about 30 minutes each.
+   - Both processes then stopped within the same two minutes without an error message. The system log shows
+     no memory kill, and no subagent of this session was running at the time. The cause was not identified;
+     other sessions share the machine. They were not restarted: at the rate seen, a run would need many more
+     hours with no guarantee of an end. Logs: `data/sh11_lazyshift_stopped.log`,
+     `data/sh11_independent_k5_stopped.log`.
+   - So Theorem G stays at N <= 10, and whether the 5-vertex conditions exclude every 4-chromatic subgraph of
+     Sh_2(11) is open. By Remark 4A.16 (random tests, so heuristic) they probably fail for some larger N.
 
 ## Status checks before submission (2026-12-21, first check)
 
@@ -289,6 +360,21 @@ Sixth check, just before publishing Theorem G(3) (2026-12-21): unchanged. erdosp
 Comments (0) and Proof claims (0); erdosproblemaday.com/problem/62 is OPEN · 1 attempt; the submissions page
 reports "709 received · 200 published", and none of the 200 published ones is on #62.
 
+Seventh check, after publishing (2026-12-21): unchanged; the submissions page reported "721 received · 200
+published", none of the published ones on #62.
+
+Eighth check, before publishing Theorem A′ and Computation L.4 (2026-12-21): erdosproblems.com/62 shows
+Comments (0), Proof claims (0), Expositions (0) ("No proof expositions yet"), last edited 23 January 2026;
+erdosproblemaday.com/problem/62 shows "Open · 1 attempt", the attempt being the site's own working report of
+27 July 2026 (PARTIAL); the submissions page reports "756 received · 200 published", and no listed
+submission is on #62 (the only #62x entry is #628). The submission table embedded in mathmining.xyz has 573
+rows and none for problem 62.
+
+Ninth check, before publishing the bipartite witnesses and review 9 (2026-12-21): unchanged.
+erdosproblems.com/62 shows Comments (0), Proof claims (0), "No proof expositions yet", last edited 23 January
+2026; erdosproblemaday.com/problem/62 shows "Open · 1 attempt"; the submissions page reports "763 received ·
+200 published", and no listed submission is on #62.
+
 ## Reviews
 
 - Review 1 (fresh subagent, proof text only): no fatal error; one serious error (Fact 1.1's last
@@ -321,6 +407,16 @@ reports "709 received · 200 published", and none of the 200 published ones is o
   minor issues; a placeholder left in the text, a gap without effect in `learntcheck`, and wording. It wrote
   the audit `code/audit_cnf.py` and the test `rep5.py encodingcheck`. All points handled. See
   `notes/independent_review_8.md`.
+- Review 9 (fresh subagent; Theorem A′, Proposition A.2, Conjecture L and its digraph form, Lemmas L.1–L.2,
+  Corollary L.3, Computation L.4, Sections 0 and 8): no mathematical error; reproduced L.4 with its own
+  implementation. Points: graph and digraph forms of Conjecture L blurred in the summaries, L.3 and L.4
+  depended on a cited fact without saying so (437 bipartite core classes), the provenance of the witnesses,
+  the independence of the checking code overstated, an unlogged sentence, a tautological assertion in
+  `verify_shift_r.py`, and wording. All handled; the bipartite cores now have witnesses. See
+  `notes/independent_review_9.md`.
+- Verification of Computation L.4 (fresh subagent; definitions and data files only, own code): confirmed
+  every number; one wording point (88 924 counts structures with repetitions). See
+  `notes/independent_verification_L4.md`; code in `code/independent_L4/`.
 
 ## Working ideas (not proved)
 
@@ -335,3 +431,8 @@ reports "709 received · 200 published", and none of the 200 published ones is o
    15) covers N = 9 and N = 10: no 4-chromatic subgraph of Sh_2(9) or Sh_2(10) lies in the class. The failure of Q*_{4,Sh}(2,0110)
    needs the same for every N. Item 14 shows that the local conditions proved here cannot establish it, and
    the evidence there agrees with Conjecture L, which would refute it.
+5. By computer, the graph form of Conjecture L holds for all structures of level <= 6 (item 17), and its
+   digraph form would also rule out every higher shift graph (item 16). This is evidence against the n = 2
+   route to the consistency of a negative answer, but weak evidence: all the line digraphs checked are
+   3-colourable, while the conjecture matters only for 4-chromatic ones. If Conjecture L holds, the route
+   needs classes with n >= 3 or a pair of classes other than (0101, 0110).

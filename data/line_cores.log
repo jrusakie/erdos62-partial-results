@@ -1,0 +1,88 @@
+# Computation L.4 (proof.md, Section 4): Conjecture L for the structures of level <= 6
+
+## Enumeration: code/line_cores.py (rerun for this log; the output files are identical to the data files)
+
+$ python code/line_cores.py levels 5 L5.json
+level sizes [1, 3, 17, 167, 2868, 85868]
+88924 structures; new distinct non-bipartite 2-cores per level [0, 0, 0, 0, 0, 8] ; sizes (v, e) [(9, 9), (10, 11), (11, 11), (11, 12), (13, 14), (14, 18), (15, 17), (17, 20)] 3 s
+
+$ python code/line_cores.py next 5 L5.json L6.json
+level sizes [1, 3, 17, 167, 2868, 85868]
+4479282 children of the level 5 structures; 304 new distinct non-bipartite 2-cores; sizes [(11, 13), (12, 13), (12, 14), (12, 14), (12, 15), (13, 13), (13, 14), (13, 14), (13, 15), (13, 15), (13, 15), (13, 15), (13, 15), (13, 16), (13, 16), (14, 15), (14, 15), (14, 16), (14, 16), (14, 16), (14, 17), (14, 18), (14, 19), (15, 15), (15, 16), (15, 17), (15, 17), (15, 17), (15, 17), (15, 18), (15, 18), (15, 18), (15, 19), (15, 19), (15, 19), (15, 19), (15, 20), (16, 17), (16, 17), (16, 17), (16, 17), (16, 18), (16, 18), (16, 18), (16, 18), (16, 18), (16, 18), (16, 18), (16, 19), (16, 20), (16, 22), (17, 17), (17, 18), (17, 18), (17, 19), (17, 19), (17, 19), (17, 19), (17, 19), (17, 19), (17, 20), (17, 20), (17, 20), (17, 21), (17, 21), (17, 21), (17, 21), (17, 22), (17, 24), (18, 19), (18, 19), (18, 19), (18, 21), (18, 21), (18, 21), (18, 21), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 23), (18, 23), (18, 24), (18, 24), (18, 26), (18, 27), (19, 20), (19, 21), (19, 21), (19, 21), (19, 21), (19, 21), (19, 21), (19, 21), (19, 22), (19, 22), (19, 22), (19, 22), (19, 22), (19, 22), (19, 22), (19, 23), (19, 23), (19, 23), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 25), (19, 25), (20, 22), (20, 22), (20, 22), (20, 23), (20, 23), (20, 23), (20, 23), (20, 23), (20, 23), (20, 23), (20, 23), (20, 24), (20, 24), (20, 24), (20, 25), (20, 25), (20, 25), (20, 26), (20, 29), (20, 29), (20, 31), (21, 22), (21, 23), (21, 24), (21, 24), (21, 24), (21, 24), (21, 24), (21, 24), (21, 24), (21, 24), (21, 25), (21, 25), (21, 25), (21, 25), (21, 25), (21, 25), (21, 25), (21, 26), (21, 26), (21, 27), (21, 27), (21, 27), (21, 28), (21, 29), (22, 24), (22, 25), (22, 25), (22, 25), (22, 26), (22, 26), (22, 26), (22, 26), (22, 27), (22, 27), (22, 27), (22, 27), (22, 28), (22, 28), (22, 28), (22, 28), (22, 30), (22, 30), (22, 31), (22, 34), (23, 25), (23, 26), (23, 26), (23, 26), (23, 26), (23, 27), (23, 27), (23, 27), (23, 27), (23, 27), (23, 27), (23, 27), (23, 27), (23, 28), (23, 28), (23, 28), (23, 29), (23, 29), (23, 30), (23, 30), (23, 30), (23, 31), (23, 31), (23, 32), (24, 26), (24, 27), (24, 28), (24, 28), (24, 29), (24, 29), (24, 29), (24, 29), (24, 30), (24, 31), (24, 31), (24, 31), (24, 34), (24, 35), (25, 28), (25, 30), (25, 31), (25, 34), (25, 36), (26, 32), (26, 32), (26, 32), (26, 32), (26, 32), (26, 32), (26, 33), (26, 34), (26, 38), (27, 31), (27, 31), (27, 31), (27, 32), (27, 32), (27, 33), (27, 36), (27, 39), (28, 33), (28, 34), (28, 34), (28, 34), (28, 35), (28, 36), (28, 36), (28, 37), (28, 38), (28, 40), (28, 41), (29, 33), (29, 33), (29, 33), (29, 34), (29, 34), (29, 34), (29, 35), (29, 36), (29, 37), (29, 37), (29, 39), (29, 39), (29, 39), (29, 40), (29, 43), (30, 36), (30, 37), (30, 38), (30, 39), (30, 39), (30, 40), (30, 40), (30, 41), (30, 41), (30, 41), (30, 41), (31, 36), (31, 37), (31, 38), (31, 39), (31, 42), (31, 42), (32, 39), (32, 40), (32, 40), (32, 40), (32, 40), (32, 44), (33, 40), (33, 41), (33, 42), (34, 40), (34, 42), (34, 44), (34, 44), (34, 44), (35, 42), (35, 42), (35, 45), (36, 45), (36, 45), (36, 45)] 195 s
+
+The 'edges', 'level', 'structure' / 'parent', 'op' fields of L5.json and L6.json coincide, in order, with those of
+data/line_cores_L5.json and data/line_cores_L6.json; the data files add a 'witness' to each entry.
+
+## Witnesses
+
+Found by random search: the 8 of level 5 by 'line_cores.py realize' (seed 1, at most 20 hosts); the 304 of level 6
+over several resumed runs (about 50 000 random hosts in all; the last core was found in host 35 347 of its run). 280 of them come
+from runs of a scratch predecessor of 'line_cores.py realize' (same host generator and matcher, no SAT fallback),
+the other 24 from 'line_cores.py realize' itself, with the SAT fallback in the last runs (hosts of 40 to 1500
+vertices, one run with one-edge probability q=0.95). What is reproducible is the check below, not the search.
+
+## Checks: code/verify_line_witness.py (its own line-digraph, 2-core and isomorphism code; kne.py for the operations)
+
+$ python code/verify_line_witness.py witnesses data/line_cores_L5.json data/line_cores_L6.json
+312 of 312 cores have a verified witness
+
+$ python code/verify_line_witness.py colour data/line_cores_L5.json data/line_cores_L6.json
+312 of 312 cores are non-bipartite and 3-coloured
+
+$ python code/verify_line_witness.py cover 5 data/line_cores_L5.json data/line_cores_L6.json
+verified witnesses: 312
+89660 structures (levels <= 5 with repetitions at level 5 ); 23 non-bipartite 2-cores met; 0 not covered
+
+$ python code/verify_line_witness.py cover 6 data/line_cores_L5.json data/line_cores_L6.json
+(run on byte-identical copies of the two data files; SHA-256 of data/line_cores_L5.json:
+ 1c6f33d7db80d79974746ff2f1868b99718ce4197a8c6a2327c0c81c84df13f0, of data/line_cores_L6.json:
+ 44030235d993b4b130aa2ec5a329a1faec526f7680fb8411f29d8d15e1eeae10; about 9 minutes)
+verified witnesses: 312
+4568206 structures (levels <= 6 with repetitions at level 6 ); 5404 non-bipartite 2-cores met; 0 not covered
+
+## Bipartite 2-cores (added after review 9)
+
+With them, Computation L.4 no longer needs the cited fact that every finite bipartite graph lies in the class.
+
+$ python code/line_cores.py levels 5 B5.json bip
+level sizes [1, 3, 17, 167, 2868, 85868]
+88924 structures; new distinct bipartite 2-cores per level [0, 0, 0, 0, 1, 19] ; sizes (v, e) [(4, 4), (5, 6), (6, 8), (7, 8), (8, 8), (8, 10), (9, 10), (9, 10), (9, 12), (10, 10), (10, 11), (10, 12), (11, 14), (12, 14), (13, 14), (13, 15), (13, 16), (14, 15), (14, 16), (16, 18)] 3 s
+
+$ python code/line_cores.py next 5 B5.json B6.json bip
+level sizes [1, 3, 17, 167, 2868, 85868]
+4479282 children of the level 5 structures; 417 new distinct bipartite 2-cores; sizes [(6, 9), (7, 10), (7, 12), (8, 9), (8, 10), (8, 12), (9, 11), (9, 12), (9, 12), (9, 13), (9, 14), (10, 12), (10, 12), (10, 12), (10, 12), (10, 14), (10, 15), (10, 16), (10, 16), (11, 12), (11, 12), (11, 12), (11, 13), (11, 13), (11, 13), (11, 14), (11, 14), (11, 14), (11, 14), (11, 14), (11, 14), (11, 14), (11, 16), (11, 17), (11, 18), (12, 12), (12, 13), (12, 13), (12, 14), (12, 14), (12, 14), (12, 14), (12, 14), (12, 15), (12, 15), (12, 15), (12, 15), (12, 16), (12, 16), (12, 16), (12, 16), (12, 16), (12, 16), (13, 14), (13, 14), (13, 14), (13, 15), (13, 16), (13, 16), (13, 16), (13, 16), (13, 16), (13, 16), (13, 16), (13, 17), (13, 17), (13, 18), (13, 18), (13, 18), (13, 22), (14, 15), (14, 15), (14, 16), (14, 16), (14, 16), (14, 16), (14, 16), (14, 16), (14, 16), (14, 16), (14, 17), (14, 17), (14, 17), (14, 17), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 18), (14, 19), (14, 19), (14, 19), (14, 19), (14, 20), (15, 16), (15, 16), (15, 16), (15, 16), (15, 17), (15, 17), (15, 17), (15, 17), (15, 18), (15, 18), (15, 18), (15, 18), (15, 18), (15, 18), (15, 18), (15, 19), (15, 19), (15, 19), (15, 20), (15, 20), (15, 20), (15, 20), (15, 20), (15, 20), (15, 21), (15, 21), (15, 21), (15, 22), (16, 16), (16, 17), (16, 17), (16, 17), (16, 18), (16, 18), (16, 18), (16, 18), (16, 18), (16, 19), (16, 19), (16, 19), (16, 19), (16, 19), (16, 19), (16, 19), (16, 19), (16, 20), (16, 20), (16, 20), (16, 20), (16, 20), (16, 20), (16, 20), (16, 22), (16, 22), (16, 22), (16, 22), (16, 22), (16, 22), (16, 22), (16, 24), (16, 24), (17, 18), (17, 19), (17, 19), (17, 19), (17, 20), (17, 20), (17, 20), (17, 20), (17, 20), (17, 20), (17, 20), (17, 21), (17, 21), (17, 21), (17, 21), (17, 22), (17, 22), (17, 23), (17, 24), (17, 24), (17, 25), (17, 25), (17, 26), (18, 19), (18, 20), (18, 20), (18, 20), (18, 20), (18, 20), (18, 20), (18, 20), (18, 20), (18, 21), (18, 21), (18, 21), (18, 21), (18, 21), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 22), (18, 23), (18, 23), (18, 23), (18, 24), (18, 24), (18, 24), (18, 26), (18, 26), (19, 20), (19, 21), (19, 21), (19, 22), (19, 22), (19, 22), (19, 22), (19, 22), (19, 22), (19, 23), (19, 23), (19, 23), (19, 23), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 24), (19, 26), (19, 26), (19, 26), (19, 27), (19, 28), (19, 28), (19, 29), (20, 22), (20, 23), (20, 23), (20, 23), (20, 24), (20, 24), (20, 24), (20, 25), (20, 25), (20, 25), (20, 25), (20, 26), (20, 26), (20, 26), (20, 26), (20, 26), (20, 26), (20, 26), (20, 27), (20, 27), (20, 28), (20, 30), (21, 23), (21, 23), (21, 24), (21, 24), (21, 24), (21, 25), (21, 25), (21, 25), (21, 25), (21, 25), (21, 26), (21, 26), (21, 26), (21, 27), (21, 27), (21, 27), (21, 27), (21, 28), (22, 24), (22, 24), (22, 25), (22, 25), (22, 25), (22, 26), (22, 26), (22, 26), (22, 26), (22, 26), (22, 26), (22, 26), (22, 26), (22, 27), (22, 27), (22, 28), (22, 28), (22, 28), (22, 29), (22, 29), (22, 29), (22, 29), (22, 30), (22, 30), (22, 30), (22, 30), (23, 27), (23, 27), (23, 28), (23, 28), (23, 28), (23, 28), (23, 28), (23, 28), (23, 29), (23, 29), (23, 30), (23, 31), (23, 31), (23, 31), (23, 31), (23, 32), (24, 28), (24, 28), (24, 30), (24, 31), (24, 31), (24, 31), (24, 31), (24, 33), (24, 33), (24, 33), (24, 34), (25, 28), (25, 29), (25, 29), (25, 30), (25, 30), (25, 30), (25, 30), (25, 32), (25, 32), (25, 32), (25, 32), (25, 32), (25, 36), (26, 29), (26, 30), (26, 30), (26, 32), (26, 32), (26, 33), (26, 33), (26, 34), (26, 34), (26, 34), (27, 30), (27, 30), (27, 31), (27, 32), (27, 33), (27, 33), (27, 34), (27, 36), (27, 36), (27, 36), (27, 36), (27, 37), (28, 32), (28, 32), (28, 33), (28, 33), (28, 34), (28, 34), (28, 35), (28, 35), (28, 35), (28, 35), (28, 36), (28, 38), (29, 33), (29, 34), (29, 35), (29, 35), (29, 35), (29, 36), (29, 36), (29, 36), (29, 37), (29, 39), (30, 33), (30, 34), (30, 35), (30, 36), (30, 36), (30, 37), (30, 37), (30, 37), (30, 38), (30, 38), (30, 38), (30, 38), (31, 36), (31, 36), (32, 38), (32, 38), (32, 40), (33, 40), (33, 40), (34, 41), (34, 41), (34, 41), (36, 42)] 207 s
+
+$ python code/line_cores.py realize B5.json B5_wit.json 1 2000 20 600 20000
+realized 20 of 20 0 s
+
+B6.json was split into 4 parts (part j = entries j, j+4, j+8, ...), each realized with
+$ python code/line_cores.py realize B6_part<j>.json B6_part<j>_wit.json <101+j> 3000 20 600 20000
+part 0: realized 105 of 105 89 s
+part 1: realized 104 of 104 131 s
+part 2: realized 104 of 104 102 s
+part 3: realized 104 of 104 290 s
+(the last core of part 3 was found in host 718). data/line_cores_bip.json is B5_wit.json followed by the 417
+entries of B6.json in their original order, each with its witness; its 'edges', 'level', 'structure' / 'parent',
+'op' fields coincide with those of B5.json and B6.json.
+
+$ python code/verify_line_witness.py witnesses data/line_cores_bip.json
+437 of 437 cores have a verified witness
+
+$ python code/verify_line_witness.py bipartite data/line_cores_bip.json
+437 of 437 cores have minimum degree >= 2 and are 2-coloured
+
+$ python code/verify_line_witness.py witnesses data/line_cores_L5.json data/line_cores_L6.json data/line_cores_bip.json
+749 of 749 cores have a verified witness
+
+$ python code/verify_line_witness.py cover 5 data/line_cores_L5.json data/line_cores_L6.json data/line_cores_bip.json all
+verified witnesses: 749
+89660 structures (levels <= 5 with repetitions at level 5 ); 1698 non-empty 2-cores met; 0 not covered
+
+$ python code/verify_line_witness.py cover 6 data/line_cores_L5.json data/line_cores_L6.json data/line_cores_bip.json all
+(SHA-256 of data/line_cores_bip.json: 720f69dce7e4fb3eb61a2c77d15c1fdd2cee115fb90c402c6603127febedf4c5; the other two files as above; 9 min 28 s)
+verified witnesses: 749
+4568206 structures (levels <= 6 with repetitions at level 6 ); 252690 non-empty 2-cores met; 0 not covered
+
+$ python code/independent_L4/extra_bip_witnesses.py   (written by us after the independent verification; it uses the verifier's ks.py, not kne.py)
+bipartite cores: 437 | connected, minimum degree >= 2, 2-coloured, witness rebuilt with ks.py and embedding verified: 437
+problems: none

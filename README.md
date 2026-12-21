@@ -77,6 +77,20 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
    the rules, hold in the line digraph of every nest-representable digraph (Proposition 4A.15), so they
    cannot exclude these subgraphs for every $N$. Random tests, with a particular choice of pointers, suggest
    that line digraphs also pass the conditions on five vertices (Remark 4A.16). The question remains open.
+10. **Theorem A′ and Proposition A.2.** In Theorem A the shift graph $\mathrm{Sh}_2$ can be replaced by any
+    $\mathrm{Sh}_r$, $r\ge2$, starting from a model of GCH; the finite hypothesis gets weaker as $r$ grows,
+    because $\mathrm{Sh}_{r+1}(\omega)$ embeds in $\mathrm{Sh}_r(\omega)$. But if the oriented graphs of the
+    structures of a class (oriented by the first pointer, and their subdigraphs) are closed under line
+    digraphs, the hypothesis fails for every $r$ (Proposition A.2).
+11. **Conjecture L for small structures (computer).** Conjecture L says that for every structure of the $0110$
+    class, the graph of the line digraph of its oriented graph lies in the class again; it would give
+    $4$-chromatic subgraphs of $\mathrm{Sh}_2(\omega)$ in the class, and so close the question of item 5
+    positively. Two closure lemmas, proved (a new vertex of degree one; disjoint unions), reduce it for a given
+    structure to the 2-cores of the components of that line digraph. Over all structures of level at most $6$
+    (up to $128$ points) this leaves $312$ non-bipartite graphs, all $3$-colourable, and $437$ bipartite ones.
+    Each has a stored host structure that contains it, rebuilt and checked by a separate script, and an
+    independent re-implementation reproduced the non-bipartite part (Computation L.4). This is evidence for
+    Conjecture L, not a proof: it covers small structures only, and none of these graphs is $4$-chromatic.
 
 ## Layout
 
@@ -159,13 +173,21 @@ python3 -m venv .venv && .venv/bin/pip install networkx python-sat
 | the same `run_shift.py` command with `--maxk 4 --tag sh10_k4` (about 2 minutes), then `.venv/bin/python code/rep5.py checkrep data/sh10_independent_k4_solution.json 4` | `FOUND after 996 iterations: \|E(F)\|=75, \|V(F)\|=35`; `checkrep`: `… sets of at most 4 vertices: 59535, not sub-realizable in C_5: 0` (with `5`: `384167`, `136`) | control for the second search (`data/sh10_independent_k4.log`) |
 | `.venv/bin/python -W ignore code/rules.py line 2 300 45` (a few seconds) | all failure and violation counts `0`, `5-sets not exactly in C_5: 1004`, `5-sets not sub-realizable: 0`, `... with different source pointers: 0` | Proposition 4A.15 and Remark 4A.16 |
 | `.venv/bin/python code/line_preimages.py` | `216 of them have a triangle` (#65), `136 of them have a triangle` (#58) | Remark 4A.11(2) |
+| `.venv/bin/python code/verify_shift_r.py` (a few seconds) | `ok` after each of the three checks (log in `data/verify_shift_r.log`) | Theorem A′(1) and the facts used in Proposition A.2, on small cases |
+| `.venv/bin/python code/line_cores.py levels 5 /tmp/L5.json` (a few seconds) | `88924 structures; new distinct non-bipartite 2-cores per level [0, 0, 0, 0, 0, 8] ; …` | Computation L.4, levels $\le5$ |
+| `.venv/bin/python code/line_cores.py next 5 /tmp/L5.json /tmp/L6.json` (about 3 minutes) | `4479282 children of the level 5 structures; 304 new distinct non-bipartite 2-cores; …` | Computation L.4, level $6$ |
+| `.venv/bin/python -W ignore code/verify_line_witness.py witnesses data/line_cores_L5.json data/line_cores_L6.json` (a few seconds) | `312 of 312 cores have a verified witness` | Computation L.4: the stored hosts |
+| `.venv/bin/python code/verify_line_witness.py colour data/line_cores_L5.json data/line_cores_L6.json` | `312 of 312 cores are non-bipartite and 3-coloured` | Computation L.4: colourings |
+| `.venv/bin/python code/line_cores.py levels 5 /tmp/B5.json bip` (a few seconds), then `.venv/bin/python code/line_cores.py next 5 /tmp/B5.json /tmp/B6.json bip` (about 4 minutes) | `88924 structures; new distinct bipartite 2-cores per level [0, 0, 0, 0, 1, 19] ; …` and `4479282 children of the level 5 structures; 417 new distinct bipartite 2-cores; …` | Computation L.4, the bipartite 2-cores |
+| `.venv/bin/python -W ignore code/verify_line_witness.py witnesses data/line_cores_bip.json` and the same with `bipartite` | `437 of 437 cores have a verified witness` and `437 of 437 cores have minimum degree >= 2 and are 2-coloured` | Computation L.4: the stored hosts of the bipartite 2-cores |
+| `.venv/bin/python -W ignore code/verify_line_witness.py cover 6 data/line_cores_L5.json data/line_cores_L6.json data/line_cores_bip.json all` (about 10 minutes) | `4568206 structures (levels <= 6 with repetitions at level 6 ); 252690 non-empty 2-cores met; 0 not covered` | Computation L.4: every non-empty 2-core of level $\le6$ has a verified witness (`data/line_cores.log`) |
 
 The other scripts in `code/` are exploration tools; their outputs are in `data/` and are described in
 `proof.md`, Section 7, and in `RESEARCH.md`.
 
 ## Reviews
 
-Eight independent reviews and two independent re-implementations were done by fresh AI instances (Claude
+Nine independent reviews and three independent re-implementations were done by fresh AI instances (Claude
 Opus 5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
 - Review 1 found one serious error, now fixed: Theorem A(1) needs $2^{\aleph_0}<2^{\aleph_1}$ in the
   ground model.
@@ -185,10 +207,16 @@ Opus 5.5), not by human mathematicians. Each received the text and code it neede
   search line by line and audited every clause of the second search's final formula; its audit
   (`code/audit_cnf.py`) and an exhaustive test of our encoding (`rep5.py encodingcheck`) are now in the
   repository. It also found a placeholder left in the text and asked for some wording to be made precise.
+- Review 9 (Theorem A′, Proposition A.2, Lemmas L.1–L.3 and Computation L.4) found no mathematical error and
+  reproduced Computation L.4 with its own code. It asked for clearer labels, a correct account of how the
+  witnesses were found, and witnesses for the bipartite 2-cores too, so that the computation needs no cited
+  fact; all done.
 - A re-implementation of the closure $C_5$ from the definitions gave the same sets with four methods.
 - A re-implementation of the search behind Theorem G, with its own encoding and three SAT solvers, confirmed
   it and found the 33 forced edges that give the short proof. Its code, in `code/independent/`, is the second
   search behind Theorem G(3).
+- A re-implementation of Computation L.4 from the definitions (`code/independent_L4/`) gave the same
+  structures, the same non-bipartite 2-cores and coverage, and confirmed all their witnesses.
 
 Each review, and what was done about each point, is in [`notes/`](notes/).
 

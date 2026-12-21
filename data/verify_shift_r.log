@@ -1,0 +1,3 @@
+1. f embeds Sh_{r+1}(N) in Sh_r(N^2+N) for r=2,3,4 and N<12: ok
+2. L^{r-1}(D) into Sh_r(N), 300 random acyclic digraphs, r=2..4: 12198 iterated arcs checked: ok
+3. chi(D) <= 2^chi(L(D)) on 200 random digraphs: ok

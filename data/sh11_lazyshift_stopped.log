@@ -1,0 +1,33 @@
+# rep5.py lazyshift 11: the process stopped about two hours after its start, without an error message (cause not identified). No result.
+forbidden-configuration clauses: 675972
+N=11: 24692 vars, 2748740 clauses, built in 1 s; 42 configurations with 5 vertices added lazily; 6 random colourings per iteration, seed 1
+50 iterations, 700 colouring clauses, 1729 placement clauses 188 s
+100 iterations, 1399 colouring clauses, 3711 placement clauses 371 s
+150 iterations, 2099 colouring clauses, 6130 placement clauses 609 s
+200 iterations, 2799 colouring clauses, 8288 placement clauses 814 s
+250 iterations, 3497 colouring clauses, 10498 placement clauses 1041 s
+300 iterations, 4196 colouring clauses, 13163 placement clauses 1613 s
+350 iterations, 4896 colouring clauses, 15671 placement clauses 1813 s
+400 iterations, 5596 colouring clauses, 18178 placement clauses 1975 s
+450 iterations, 6296 colouring clauses, 20654 placement clauses 2160 s
+500 iterations, 6996 colouring clauses, 23406 placement clauses 2385 s
+550 iterations, 7695 colouring clauses, 26070 placement clauses 2562 s
+600 iterations, 8395 colouring clauses, 28719 placement clauses 2751 s
+650 iterations, 9095 colouring clauses, 31370 placement clauses 2936 s
+700 iterations, 9795 colouring clauses, 33554 placement clauses 3158 s
+750 iterations, 10495 colouring clauses, 36568 placement clauses 3350 s
+800 iterations, 11191 colouring clauses, 39223 placement clauses 3549 s
+850 iterations, 11891 colouring clauses, 41803 placement clauses 3742 s
+900 iterations, 12589 colouring clauses, 44179 placement clauses 3978 s
+950 iterations, 13286 colouring clauses, 46490 placement clauses 4195 s
+1000 iterations, 13985 colouring clauses, 49022 placement clauses 4523 s
+1050 iterations, 14683 colouring clauses, 51373 placement clauses 4781 s
+1100 iterations, 15381 colouring clauses, 53512 placement clauses 5063 s
+1150 iterations, 16080 colouring clauses, 55867 placement clauses 5341 s
+1200 iterations, 16780 colouring clauses, 58135 placement clauses 5670 s
+1250 iterations, 17472 colouring clauses, 60299 placement clauses 6053 s
+1300 iterations, 18170 colouring clauses, 62415 placement clauses 6302 s
+1350 iterations, 18866 colouring clauses, 64568 placement clauses 6544 s
+1400 iterations, 19566 colouring clauses, 66628 placement clauses 6807 s
+1450 iterations, 20265 colouring clauses, 68812 placement clauses 7065 s
+1500 iterations, 20965 colouring clauses, 70791 placement clauses 7351 s

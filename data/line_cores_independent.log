@@ -1,0 +1,164 @@
+# Independent check of Computation L.4: logs of the verifier's own run (code in code/independent_L4/)
+
+## test_canon.log
+level 1 by hand: ok
+data cores: invariance under 20 random relabellings each: ok (312 graphs, 0.8s)
+symmetric graphs (C15, Petersen, Q4, K45, theta(7)): invariance ok
+random pairs: certificate equality == VF2 isomorphism on 4000 pairs (1739 isomorphic), 0.5s
+
+## step1_levels.log
+level sizes 0..5: [1, 3, 17, 167, 2868, 85868]  total: 88924
+children with repetition of levels 0..4: [3, 17, 171, 2922, 86604]
+children of level 5 with repetitions (sum of m + |U|): 4479282
+enumeration time 0.3s
+literal implementation agrees on all 89717 children of levels 0..4 (1.5s)
+structures with pointers/edges valid: all 88924; nested (h1(b)<h1(a) for every edge a<b): 88924
+  overlap level 2 & level 3: 2
+  overlap level 3 & level 4: 29
+  overlap level 3 & level 5: 8
+  overlap level 4 & level 5: 588
+distinct structures in levels 0..5 together: 88303
+max points per level: [2, 4, 8, 16, 32, 64]  max edges per level: [0, 1, 3, 7, 15, 31]
+level 0: structures with a non-bipartite component of L(D_H): 0, non-bipartite components: 0, distinct 2-cores (iso classes): 0
+level 1: structures with a non-bipartite component of L(D_H): 0, non-bipartite components: 0, distinct 2-cores (iso classes): 0
+level 2: structures with a non-bipartite component of L(D_H): 0, non-bipartite components: 0, distinct 2-cores (iso classes): 0
+level 3: structures with a non-bipartite component of L(D_H): 0, non-bipartite components: 0, distinct 2-cores (iso classes): 0
+level 4: structures with a non-bipartite component of L(D_H): 0, non-bipartite components: 0, distinct 2-cores (iso classes): 0
+level 5: structures with a non-bipartite component of L(D_H): 23, non-bipartite components: 23, distinct 2-cores (iso classes): 8
+analysis time 0.2s, distinct exact keys 8
+  class n=9 e=9 first_level=5 instances={5: 4}
+  class n=10 e=11 first_level=5 instances={5: 1}
+  class n=11 e=11 first_level=5 instances={5: 4}
+  class n=11 e=12 first_level=5 instances={5: 7}
+  class n=13 e=14 first_level=5 instances={5: 1}
+  class n=14 e=18 first_level=5 instances={5: 3}
+  class n=15 e=17 first_level=5 instances={5: 1}
+  class n=17 e=20 first_level=5 instances={5: 2}
+total time 2.3s
+        2.33 real         2.26 user         0.04 sys
+           173211648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10869  page reclaims
+                   9  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  15  voluntary context switches
+                2849  involuntary context switches
+         49082404777  instructions retired
+          8995783747  cycles elapsed
+           165675632  peak memory footprint
+
+## step2_w0.log
+  worker 0: parent 0, children so far 96, classes 0, 0s
+  worker 0: parent 10000, children so far 255080, classes 0, 1s
+  worker 0: parent 20000, children so far 497780, classes 0, 3s
+  worker 0: parent 30000, children so far 739172, classes 8, 5s
+  worker 0: parent 40000, children so far 986714, classes 8, 7s
+  worker 0: parent 50000, children so far 1253470, classes 8, 11s
+  worker 0: parent 60000, children so far 1518709, classes 8, 14s
+  worker 0: parent 70000, children so far 1782665, classes 10, 19s
+  worker 0: parent 80000, children so far 2074778, classes 113, 25s
+worker 0 done: children 2239465, with non-bipartite component 2251, non-bipartite components 2490, classes 222, exact keys 278, max points 128, max edges 63, nested 2239465, time 29.3s
+real 29.47
+user 28.82
+sys 0.25
+
+## step2_w1.log
+  worker 1: parent 1, children so far 95, classes 0, 0s
+  worker 1: parent 10001, children so far 255152, classes 0, 1s
+  worker 1: parent 20001, children so far 497733, classes 0, 3s
+  worker 1: parent 30001, children so far 739909, classes 7, 5s
+  worker 1: parent 40001, children so far 987080, classes 7, 7s
+  worker 1: parent 50001, children so far 1254063, classes 7, 11s
+  worker 1: parent 60001, children so far 1519248, classes 8, 14s
+  worker 1: parent 70001, children so far 1782857, classes 10, 19s
+  worker 1: parent 80001, children so far 2075132, classes 160, 26s
+worker 1 done: children 2239817, with non-bipartite component 2498, non-bipartite components 2891, classes 235, exact keys 298, max points 128, max edges 63, nested 2239817, time 29.4s
+real 29.60
+user 28.96
+sys 0.25
+
+## step3_merge.log
+level-6 children with repetitions: 4479282 (claim 4,479,282): True
+distinct level-6 structures (128-bit blake2b of the encoding): 4461235
+all level-6 children valid; nested property holds in 4479282 ; max points 128 ; max edges 63
+level-6 children with a non-bipartite component: 4749 ; non-bipartite components: 5381 ; worker times: [29.3, 29.4]
+level 0: structures with non-bipartite component 0, classes 0
+level 1: structures with non-bipartite component 0, classes 0
+level 2: structures with non-bipartite component 0, classes 0
+level 3: structures with non-bipartite component 0, classes 0
+level 4: structures with non-bipartite component 0, classes 0
+level 5: structures with non-bipartite component 23, classes 8
+classes at level 5: 8; classes at level 6: 312; level-5 classes also at level 6: 8; new at level 6: 304
+new level-6 classes: vertices 11..36, edges 13..45
+level-5 classes: vertices [9, 10, 11, 11, 13, 14, 15, 17]
+histogram of vertex counts (new level-6): [(11, 1), (12, 4), (13, 10), (14, 8), (15, 14), (16, 14), (17, 18), (18, 20), (19, 27), (20, 21), (21, 24), (22, 20), (23, 24), (24, 14), (25, 5), (26, 9), (27, 8), (28, 11), (29, 15), (30, 11), (31, 6), (32, 6), (33, 3), (34, 5), (35, 3), (36, 3)]
+VF2: all 312 found classes pairwise non-isomorphic (170 pairs with equal n, e, degree sequence)
+data: 8 + 304 cores; distinct certificates: 312
+data L5 == my level-5 classes: True | data L6 == my new level-6 classes: True
+my classes not in data: 0 | data cores not found by me: 0
+VF2: data core isomorphic to the raw core of its matched class: 312 of 312
+VF2: the 312 data cores are pairwise non-isomorphic (170 pairs needed VF2)
+data L5 vertex counts: [9, 10, 11, 11, 13, 14, 15, 17] | data L6 vertex counts: 11..36
+extra: data 'structure' is a level-5 structure of mine whose L(D_H) has that core: 8/8; 'parent' is level-5 and parent+op has that core: 304/304
+time 1.2s
+real 1.50
+user 1.27
+sys 0.10
+
+## step4_data.log
+entries: 312
+simple: 312, vertex set 0..n-1: 312, connected: 312, min degree >= 2: 312
+verified odd cycle (BFS, odd length, simple, consecutive adjacent): 312; 2-colouring search fails: 312
+3-colourings found and verified: 312
+witnesses rebuilt and embeddings verified: 312
+ops per witness: min 9 max 26; host points: min 131 max 6958
+problems: none
+time 0.6s
+
+## step5_le5.log
+worker -1: structures 88924, with non-bipartite component (networkx) 23, components 23, classes 8, mismatches 0, time 9.8s
+real 10.01
+user 9.70
+sys 0.13
+
+## step5_w0.log
+  worker 0: 0 parents, 96 children, 0s
+  worker 0: 5000 parents, 255080 children, 19s
+  worker 0: 10000 parents, 497780 children, 51s
+  worker 0: 15000 parents, 739172 children, 95s
+  worker 0: 20000 parents, 986714 children, 129s
+  worker 0: 25000 parents, 1253470 children, 194s
+  worker 0: 30000 parents, 1518709 children, 268s
+  worker 0: 35000 parents, 1782665 children, 358s
+  worker 0: 40000 parents, 2074778 children, 479s
+worker 0: structures 2239465, with non-bipartite component (networkx) 2251, components 2490, classes 222, mismatches 0, time 550.8s
+real 550.93
+user 539.27
+sys 4.66
+
+## step5_w1.log
+  worker 1: 0 parents, 95 children, 0s
+  worker 1: 5000 parents, 255152 children, 19s
+  worker 1: 10000 parents, 497733 children, 51s
+  worker 1: 15000 parents, 739909 children, 95s
+  worker 1: 20000 parents, 987080 children, 128s
+  worker 1: 25000 parents, 1254063 children, 193s
+  worker 1: 30000 parents, 1519248 children, 268s
+  worker 1: 35000 parents, 1782857 children, 357s
+  worker 1: 40000 parents, 2075132 children, 478s
+worker 1: structures 2239817, with non-bipartite component (networkx) 2498, components 2891, classes 235, mismatches 0, time 549.9s
+real 549.98
+user 538.31
+sys 4.65
+
+## step5_merge.log
+networkx pass: classes at levels<=5: 8 | at level 6: 312 | new at level 6: 304
+networkx pass vs data: levels<=5 == L5 file: True | new level-6 == L6 file: True
+mismatches: 0 | children checked: 4479282
