@@ -390,6 +390,11 @@ erdosproblems.com/62 shows Comments (0), Proof claims (0), "No proof expositions
 2026; erdosproblemaday.com/problem/62 shows "Open · 1 attempt"; the submissions page reports "763 received ·
 200 published", and no listed submission is on #62.
 
+Tenth check, after publishing the opening of Section 8 and review 10 (2026-12-21): unchanged.
+erdosproblems.com/62 shows Comments (0), Proof claims (0), "No proof expositions yet", last edited 23 January
+2026; erdosproblemaday.com/problem/62 shows "Open · 1 attempt"; the submissions page reports "767 received ·
+200 published", and no listed submission is on #62.
+
 ## Reviews
 
 - Review 1 (fresh subagent, proof text only): no fatal error; one serious error (Fact 1.1's last
