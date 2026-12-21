@@ -1,0 +1,7 @@
+configuration 0 [[1, 2], [3, 4], [0, 5], [1, 6]] edges [[0, 2], [1, 2], [1, 3]]: (Z,Z',a,b)=(2,3,0,1): the forced arc Z'->a violates (I0), p(Z')=1 >= p(a)=1
+configuration 1 [[1, 2], [3, 4], [1, 5], [0, 6]] edges [[0, 3], [1, 2], [1, 3]]: (Z,Z',a,b)=(3,2,0,1): the forced arc Z'->a violates (I0), p(Z')=1 >= p(a)=1
+configuration 2 [[1, 3], [4, 5], [0, 6], [2, 7]] edges [[0, 2], [1, 2], [1, 3]]: (Z,Z',a,b)=(2,3,0,1): the forced arc Z'->a violates (I0), p(Z')=2 >= p(a)=1
+configuration 3 [[1, 3], [4, 5], [2, 6], [0, 7]] edges [[0, 3], [1, 2], [1, 3]]: (Z,Z',a,b)=(3,2,0,1): the forced arc Z'->a violates (I0), p(Z')=2 >= p(a)=1
+configuration 4 [[2, 3], [4, 5], [0, 6], [1, 7]] edges [[0, 2], [1, 2], [1, 3]]: (Z,Z',a,b)=(2,3,0,1): with the forced arc Z'->a, Z and Z' have the common out-neighbours a, b and pointers 0 != 1, against Rule S
+configuration 5 [[2, 3], [4, 5], [1, 6], [0, 7]] edges [[0, 3], [1, 2], [1, 3]]: (Z,Z',a,b)=(3,2,0,1): with the forced arc Z'->a, Z and Z' have the common out-neighbours a, b and pointers 0 != 1, against Rule S
+6 configurations with 4 vertices

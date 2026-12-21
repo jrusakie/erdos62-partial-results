@@ -1,0 +1,5 @@
+#65 with the 6 4-vertex configurations only: representable
+#65 with all 48 configurations: NOT representable
+greedy deletion (forward): 14 configurations still exclude #65, indices [0, 1, 2, 3, 4, 5, 22, 23, 42, 43, 44, 45, 46, 47]; 6 with 4 vertices; none can be dropped: True
+greedy deletion (backward): 14 configurations still exclude #65, indices [0, 1, 2, 3, 4, 5, 22, 23, 42, 43, 44, 45, 46, 47]; 6 with 4 vertices; none can be dropped: True
+both orders give the same set: True

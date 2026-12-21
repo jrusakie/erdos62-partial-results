@@ -1,2 +1,2 @@
-2000 random structures (seed 5): rule R: 430986 instances of the hypothesis, 0 violations; rule S: 336665 instances, 0 violations; rule T: 41418 instances, 0 violations 1 s
-closure C_5: 28775 configurations, 3 instances of the hypothesis of rule T, 0 configurations violate rule R, S or T
+2000 random structures (seed 5): rule R: 430986 instances of the hypothesis, 0 violations; rule S: 153568 instances, 0 violations; rule T: 41418 instances, 0 violations, 0 hypothesis tuples with a repeated vertex 1 s
+closure C_5: 28775 configurations, 3 instances of the hypothesis of rule T, 0 hypothesis tuples of rule T with a repeated vertex, 0 configurations violate rule R, S or T

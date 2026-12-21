@@ -1,0 +1,19 @@
+forbidden-configuration clauses: 181818
+N=9: 10512 vars, 767396 clauses, built in 0 s
+200 colourings 21 s
+400 colourings 38 s
+600 colourings 52 s
+800 colourings 67 s
+1000 colourings 86 s
+1200 colourings 102 s
+1400 colourings 116 s
+1600 colourings 128 s
+1800 colourings 140 s
+2000 colourings 156 s
+2200 colourings 168 s
+2400 colourings 181 s
+2600 colourings 195 s
+2800 colourings 207 s
+3000 colourings 218 s
+3200 colourings 230 s
+UNSAT after 3205 colourings: no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 has a representation satisfying the 4-vertex conditions 231 s

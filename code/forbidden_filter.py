@@ -1,6 +1,8 @@
 """List the missing k-vertex configurations of K^{2,0110} that are NOT explained by the proved
-invariants: (I0) triangle-free, (I1) outer->inner orientation is a multitree, (I2) the
-out-neighbours (inner neighbours) of every vertex have pairwise disjoint intervals."""
+invariants: (T) triangle-free (Remark E.1), (M) the outer->inner orientation is a multitree (Lemma C.1(2)),
+(I2) the out-neighbours (inner neighbours) of every vertex have pairwise disjoint intervals (Lemma C.4).
+The callers only produce edges between strictly nested intervals, which is (I0) of proof.md (Lemma C.1(1));
+`violates` does not test it."""
 import sys, itertools, time
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from kne import generate
@@ -11,7 +13,7 @@ def violates(conf):
     k = len(V)
     adj = {i: set() for i in range(k)}
     for (i, j) in E: adj[i].add(j); adj[j].add(i)
-    # I0
+    # (T) triangle-free
     for (i, j) in E:
         if adj[i] & adj[j]: return 'triangle'
     out = {i: [] for i in range(k)}
@@ -19,12 +21,12 @@ def violates(conf):
         (a, b), (c, d) = V[i], V[j]
         if a < c: out[i].append(j)
         else: out[j].append(i)
-    # I2
+    # (I2) disjoint intervals of out-neighbours
     for i in range(k):
         for j, l in itertools.combinations(out[i], 2):
             (a, b), (c, d) = V[j], V[l]
             if not (b < c or d < a): return 'outnbrs-not-disjoint'
-    # I1: count paths
+    # (M) multitree: count directed paths
     order = sorted(range(k), key=lambda i: -V[i][1])  # arcs go to lower positions
     for s in range(k):
         cnt = {s: 1}

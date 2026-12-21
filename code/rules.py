@@ -24,6 +24,19 @@ Modes:
   need65             Remark 4A.11(1): the 60 five-vertex configurations allowed by (I0), (I2), R, S but not in
                      C_5; forbidding them (as exact host configurations) next to R and S excludes #65; a greedy
                      pass finds an irredundant subset, and it is the set of 6 configurations removed by Rule T
+  shift N [RULES]    Theorem G without the closure: is there a 4-chromatic subgraph F of Sh_2(N), of minimum
+                     degree >= 3, and a host graph on the vertices of Sh_2(N) containing F, with a
+                     representation whose arcs satisfy (I0), (I2) and the rules (default RS; 'none' for
+                     (I0) and (I2) only)?  CEGAR over 3-colourings of F, as in rep5.py shift
+  hand65             Remark 4A.13(4): a certificate, checkable by hand line by line, that #65 is not in the
+                     class: every multitree orientation of #65 is excluded either by Rule T on its four
+                     5-cycles with pointers increasing along arcs, or by Rule R and (I2) at one vertex
+  six                Theorem G(2): each of the six forbidden configurations with 4 vertices violates Rule R
+                     together with (I0) or with Rule S
+  line SEED N MAXV   Proposition 4A.15: on N random structures H (at most MAXV vertices), the line digraph
+                     L(D_H), with pointer h_1(b) and point b + eps_a at the vertex (a, b), satisfies (I0), (I2)
+                     and Rules R, S, T; also counts its sets of 4 and 5 vertices whose configuration is not in
+                     C_5, exactly or as a sub-configuration, and checks Lemma 4A.12 on its short cycles
 """
 import sys, itertools, random, time
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
@@ -36,54 +49,61 @@ HERE = __file__.rsplit('/', 1)[0]
 def violations(V, arcs):
     """V: dict vertex -> (pointer, point); arcs: set of (outer, inner).
     Returns (instances of the hypothesis of R, violations of R, instances of S, violations of S,
-    instances of T, violations of T)."""
+    instances of T, violations of T, hypothesis tuples of T with a repeated vertex).
+    An instance of R is a tuple (Z, Z', a, b) satisfying its hypothesis; an instance of S is an unordered
+    pair of distinct vertices with at least two common out-neighbours; an instance of T is a tuple
+    (Z, Z', a, b, m) of five distinct vertices satisfying its hypothesis.  Tuples (Z, Z', a, b, m) with
+    Z != Z' that satisfy the hypothesis of T but repeat a vertex are counted separately (Lemma 4A.8 shows
+    that there are none)."""
     out = {v: set() for v in V}
     for (u, w) in arcs: out[u].add(w)
     inn = {v: set() for v in V}
     for (u, w) in arcs: inn[w].add(u)
-    hr = r = hs = s = ht = t = 0
+    hr = r = hs = s = ht = t = rep = 0
     for Z in V:
         for a, b in itertools.permutations(out[Z], 2):
             if not (V[a][1] < V[b][0]): continue
             for Zp in inn[b]:
                 if Zp != Z and V[Z][0] <= V[Zp][0] and V[Zp][0] < V[a][1]:
                     hr += 1; r += a not in out[Zp]
+    pairs = set()
     for b in V:
         for u, v in itertools.combinations(sorted(inn[b]), 2):
-            if len(out[u] & out[v]) >= 2:
-                hs += 1; s += V[u][0] != V[v][0]
+            if len(out[u] & out[v]) >= 2: pairs.add((u, v))
+    for (u, v) in pairs:
+        hs += 1; s += V[u][0] != V[v][0]
     for m in V:
         for b in out[m]:
             for Zp in inn[m]:
                 for a in out[Zp]:
-                    if a == m: continue
                     for Z in inn[a] & inn[b]:
-                        if Z == Zp or len({Z, Zp, a, b, m}) < 5: continue
+                        if Z == Zp: continue
+                        if len({Z, Zp, a, b, m}) < 5: rep += 1; continue
                         ht += 1; t += V[Z][0] != V[Zp][0]
-    return hr, r, hs, s, ht, t
+    return hr, r, hs, s, ht, t, rep
 
 
 def check(seed, N):
     from closure import load
     from closure_sound import gen
-    rng = random.Random(seed); t0 = time.time(); tot = [0] * 6
+    rng = random.Random(seed); t0 = time.time(); tot = [0] * 7
     for it in range(N):
         m, tup, edges = gen(rng, 250)
         V = {v: (t[0], v) for v, t in tup.items()}
         arcs = {(u, w) if V[u][0] < V[w][0] else (w, u) for (u, w) in edges}
         tot = [x + y for x, y in zip(tot, violations(V, arcs))]
     print(f'{N} random structures (seed {seed}): rule R: {tot[0]} instances of the hypothesis, {tot[1]} violations;'
-          f' rule S: {tot[2]} instances, {tot[3]} violations; rule T: {tot[4]} instances, {tot[5]} violations',
-          round(time.time() - t0), 's')
+          f' rule S: {tot[2]} instances, {tot[3]} violations; rule T: {tot[4]} instances, {tot[5]} violations,'
+          f' {tot[6]} hypothesis tuples with a repeated vertex', round(time.time() - t0), 's')
     C = load(HERE + '/../data/closure_C5.jsonl.gz')
-    bad = ht = 0
+    bad = ht = rep = 0
     for npts, CV, CE in C:
         V = dict(enumerate(CV))
         arcs = {(i, j) if CV[i][0] < CV[j][0] else (j, i) for (i, j) in CE}
         res = violations(V, arcs)
-        bad += res[1] > 0 or res[3] > 0 or res[5] > 0; ht += res[4]
+        bad += res[1] > 0 or res[3] > 0 or res[5] > 0; ht += res[4]; rep += res[6]
     print(f'closure C_5: {len(C)} configurations, {ht} instances of the hypothesis of rule T,'
-          f' {bad} configurations violate rule R, S or T')
+          f' {rep} hypothesis tuples of rule T with a repeated vertex, {bad} configurations violate rule R, S or T')
 
 
 def graph(arg, rules='RST', exact=(), quiet=False):
@@ -167,7 +187,7 @@ def rule_sets(k):
                 conf = (npts, V, tuple(sorted(Es))); total += 1
                 if violates(conf) is not None: continue              # (I0), (I2) and their consequences
                 arcs = {(i, j) if V[i][0] < V[j][0] else (j, i) for (i, j) in Es}
-                hr, rv, hs, sv, ht, tv = violations(dict(enumerate(V)), arcs)
+                hr, rv, hs, sv, ht, tv, _ = violations(dict(enumerate(V)), arcs)
                 if rv == 0 and sv == 0:
                     ok_rs.add(conf)
                     if tv == 0: ok_rst.add(conf)
@@ -282,6 +302,283 @@ def orient8():
     for k in sorted(res): print(f'{k}: {res[k]} compatible orientations')
 
 
+def verify_found(F, rep):
+    """Independent check of a graph found by `shift`: F is not 3-colourable (backtracking, no SAT), it has
+    minimum degree >= 3, the representation satisfies (I0) and (I2) on F, and the outer -> inner orientation
+    is a multitree (so F is special)."""
+    import networkx as nx
+    G = nx.Graph(F); vs = sorted(G, key=lambda v: -G.degree(v))
+    col = {}
+    def bt(i):
+        if i == len(vs): return True
+        v = vs[i]
+        for c in range(3):
+            if all(col.get(w) != c for w in G[v]):
+                col[v] = c
+                if bt(i + 1): return True
+                del col[v]
+        return False
+    three = bt(0)
+    l = {v: rep[v][0] for v in G}; r = {v: rep[v][1] for v in G}
+    ok_rep = all(l[v] < r[v] for v in G) and len(set(r.values())) == len(r) and not (set(l.values()) & set(r.values()))
+    arcs = []
+    for u, w in F:
+        if l[u] < l[w] and r[w] < r[u]: arcs.append((u, w))
+        elif l[w] < l[u] and r[u] < r[w]: arcs.append((w, u))
+        else: ok_rep = False
+    D = nx.DiGraph(arcs)
+    for u in D:
+        for v, w in itertools.combinations(list(D.successors(u)), 2):
+            if not (r[v] < l[w] or r[w] < l[v]): ok_rep = False
+    multi = nx.is_directed_acyclic_graph(D) and all(len(list(nx.all_simple_paths(D, a, b))) <= 1
+                                                    for a in D for b in nx.descendants(D, a))
+    print(f'verified independently: 3-colourable {three}, minimum degree {min(d for _, d in G.degree())},'
+          f' representation valid with (I0) and (I2) {ok_rep}, orientation a multitree (special) {multi}', flush=True)
+
+
+def shift(N, rules='RS', mindeg=3):
+    """Theorem G, second proof: host edges free, rules R and S (proved by hand), no closure."""
+    from pysat.card import CardEnc, EncType
+    t0 = time.time()
+    V = [(a, b) for a in range(N) for b in range(a + 1, N)]
+    Esh = [((a, b), (b, c)) for a in range(N) for b in range(a + 1, N) for c in range(b + 1, N)]
+    allp = list(itertools.combinations(V, 2))
+    M = rep5.Model(V, allp, False, 0, require_all=False)       # host edges: one variable per pair
+    def arc(u, w):
+        e = (min(u, w), max(u, w))
+        return [M.x[e], M.d[e] if u == e[0] else -M.d[e]]
+    def neg(*arcs_):
+        return [-l for a_ in arcs_ for l in a_]
+    if 'R' in rules:
+        for Z, Zp, a, b in itertools.permutations(V, 4):
+            hyp = neg(arc(Z, a), arc(Z, b), arc(Zp, b))
+            hyp += [M.LT((Zp, 0), (Z, 0)), -M.LT((Zp, 0), (a, 1)), -M.LT((a, 1), (b, 0))]
+            for l in arc(Zp, a): M.cl.append(hyp + [l])
+    if 'S' in rules:
+        for u, v in itertools.combinations(V, 2):
+            for a, b in itertools.combinations([w for w in V if w not in (u, v)], 2):
+                hyp = neg(arc(u, a), arc(u, b), arc(v, a), arc(v, b))
+                M.cl.append(hyp + [-M.LT((u, 0), (v, 0))]); M.cl.append(hyp + [-M.LT((v, 0), (u, 0))])
+    y = {e: M.pool.id(('y', e)) for e in Esh}                  # edge e of Sh_2(N) belongs to F
+    for e in Esh: M.cl.append([-y[e], M.x[e]])                 # F is contained in the host graph
+    used = {v: M.pool.id(('used', v)) for v in V}
+    inc = {v: [] for v in V}
+    for e in Esh:
+        for v in e: inc[v].append(y[e]); M.cl.append([-y[e], used[v]])
+    for v in V:                                                # minimum degree of F on its vertices
+        if len(inc[v]) < mindeg: M.cl.append([-used[v]]); continue
+        enc = CardEnc.atleast(lits=inc[v], bound=mindeg, vpool=M.pool, encoding=EncType.seqcounter)
+        for c in enc.clauses: M.cl.append([-used[v]] + c)
+    S = Cadical153(bootstrap_with=M.cl)
+    print(f'N={N}, rules {rules or "none"}: {M.pool.top} variables, {len(M.cl)} clauses, built in {round(time.time() - t0)} s', flush=True)
+    nbr = {v: [] for v in V}
+    for (u, w) in Esh: nbr[u].append(w); nbr[w].append(u)
+    it = 0
+    while True:
+        if not S.solve():
+            print(f'UNSAT after {it} colourings: no 4-chromatic subgraph of Sh_2({N}) with minimum degree >= {mindeg}'
+                  f' lies in a host graph with a representation satisfying (I0), (I2)'
+                  + (f' and rules {", ".join(rules)}' if rules else ''),
+                  round(time.time() - t0), 's', flush=True)
+            return
+        model = set(l for l in S.get_model() if l > 0)
+        F = [e for e in Esh if y[e] in model]
+        c = rep5.three_colour(F)
+        if c is None:
+            print(f'FOUND after {it} colourings: {len(set(v for e in F for v in e))} vertices, {len(F)} edges',
+                  round(time.time() - t0), 's', flush=True)
+            print('EDGES', [[list(u), list(w)] for (u, w) in F])
+            rep = {v: (M.value(model, (v, 0)), M.value(model, (v, 1))) for v in V}
+            print('REP', {str(v): rep[v] for v in V})
+            verify_found(F, rep)
+            return
+        cf = dict(c)
+        free = [v for v in V if v not in c]
+        for v in free: cf[v] = 0
+        for _ in range(4):
+            changed = False
+            for v in free:
+                cnt = [0, 0, 0]
+                for w in nbr[v]: cnt[cf[w]] += 1
+                best = min(range(3), key=lambda k: (cnt[k], k != cf[v]))
+                if best != cf[v]: cf[v] = best; changed = True
+            if not changed: break
+        S.add_clause([y[e] for e in Esh if cf[e[0]] == cf[e[1]]])
+        it += 1
+        if it % 200 == 0: print(it, 'colourings', round(time.time() - t0), 's', flush=True)
+
+
+def line(seed, N, maxv):
+    """Proposition 4A.15: for N random structures H, the line digraph L(D_H) with pointer h_1(b) and point
+    b + eps_a at the vertex (a, b) satisfies (I0), (I2) and Rules R, S, T (direct check).  Exploration
+    [heuristic]: every set of 4 or 5 vertices of L(D_H) that induces no isolated vertex is checked against
+    C_5 (exactly, and for sub-realizability), and Lemma 4A.12 on the cycles of length <= 8."""
+    import collections, networkx as nx
+    from fractions import Fraction
+    from closure import load
+    from closure_sound import gen
+    C = load(HERE + '/../data/closure_C5.jsonl.gz')
+    BY = {}
+    for c in C: BY.setdefault((c[0], c[1]), []).append(frozenset(c[2]))
+    def connected_sets(G, k):
+        res = set()
+        def ext(S, cand):
+            if len(S) == k: res.add(frozenset(S)); return
+            for v in list(cand):
+                ext(S | {v}, ((cand | {w for w in G[v] if w not in S and w > min(S)}) - {v}) - S)
+        for v in G: ext({v}, {w for w in G[v] if w > v})
+        return res
+    rng = random.Random(seed); tot = collections.Counter(); t0 = time.time()
+    for it in range(N):
+        m, tup, edges = gen(rng, maxv)
+        p = {v: t[0] for v, t in tup.items()}
+        verts = sorted(tup); idx = {v: i for i, v in enumerate(verts)}; n = len(verts)
+        arcsD = [(u, w) if p[u] < p[w] else (w, u) for (u, w) in edges]
+        eps = {v: Fraction(idx[v] + 1, 2 * (n + 1)) for v in verts}       # distinct, below 1/2
+        LV = {(a, b): (p[b], b + eps[a]) for (a, b) in arcsD}            # pointer h_1(b), point b + eps_a
+        larcs = {((a, b), (b2, c)) for (a, b) in arcsD for (b2, c) in arcsD if b2 == b}
+        out = collections.defaultdict(list)
+        for (u, w) in larcs: out[u].append(w)
+        tot['structures'] += 1; tot['vertices of L(D_H)'] += len(LV)
+        tot['(I0) fails'] += not all(LV[u][0] < LV[w][0] < LV[w][1] < LV[u][1] for (u, w) in larcs)
+        tot['(I2) fails'] += not all(LV[a][1] < LV[b][0] or LV[b][1] < LV[a][0]
+                                     for u in out for a, b in itertools.combinations(out[u], 2))
+        tot['pointer = point'] += len({x for x, _ in LV.values()} & {y for _, y in LV.values()})
+        hr, r, hs, s_, ht, t, rep = violations(LV, larcs)
+        tot['R violations'] += r; tot['S violations'] += s_; tot['T violations'] += t
+        G = nx.Graph(); G.add_nodes_from(LV); G.add_edges_from(larcs)
+        und = list(larcs); c2 = connected_sets(G, 2); c3 = connected_sets(G, 3)
+        sets = {4: connected_sets(G, 4) | {a | b for a, b in itertools.combinations(c2, 2) if not a & b},
+                5: connected_sets(G, 5) | {a | b for a in c2 for b in c3 if not a & b}}
+        for k in (4, 5):
+            for S_ in sets[k]:
+                c = rep5.conf_of(LV, und, S_); tot[f'{k}-sets'] += 1
+                ms = BY.get((c[0], c[1]), ())
+                tot[f'{k}-sets not exactly in C_5'] += frozenset(c[2]) not in ms
+                tot[f'{k}-sets not sub-realizable'] += not any(set(c[2]) <= M for M in ms)
+        for cyc in nx.simple_cycles(G, length_bound=8):
+            L_ = len(cyc)
+            srcs = [cyc[i] for i in range(L_) if cyc[i - 1] in out[cyc[i]] and cyc[(i + 1) % L_] in out[cyc[i]]]
+            if len(srcs) == 2:
+                tot['cycles with two sources'] += 1
+                tot['... with different source pointers'] += LV[srcs[0]][0] != LV[srcs[1]][0]
+    keys = ['structures', 'vertices of L(D_H)', '(I0) fails', '(I2) fails', 'pointer = point', 'R violations',
+            'S violations', 'T violations', '4-sets', '4-sets not exactly in C_5', '4-sets not sub-realizable',
+            '5-sets', '5-sets not exactly in C_5', '5-sets not sub-realizable', 'cycles with two sources',
+            '... with different source pointers']
+    print(f'line digraphs L(D_H) of random structures (seed {seed}):')
+    for k in keys: print(f'  {k}: {tot[k]}')
+    print(round(time.time() - t0), 's')
+
+
+def six():
+    """Theorem G(2) without C_5: each of the six forbidden configurations with 4 vertices of
+    data/forbidden45.json contains arcs Z -> a, Z -> b, Z' -> b satisfying the hypothesis of Rule R; the arc
+    Z' -> a that Rule R forces is either impossible by (I0) or gives Z and Z' two common out-neighbours with
+    different pointers, against Rule S."""
+    import json
+    F = json.load(open(HERE + '/../data/forbidden45.json'))
+    n4 = 0
+    for idx, (npts, CV, CE) in enumerate(F):
+        if len(CV) != 4: continue
+        n4 += 1
+        p = {i: CV[i][0] for i in range(4)}; q = {i: CV[i][1] for i in range(4)}
+        arcs = set()
+        for (i, j) in CE:
+            u, w = (i, j) if p[i] < p[j] else (j, i)
+            assert p[u] < p[w] < q[w] < q[u]
+            arcs.add((u, w))
+        reasons = []
+        for Z, Zp, a, b in itertools.permutations(range(4), 4):
+            if {(Z, a), (Z, b), (Zp, b)} <= arcs and p[Z] <= p[Zp] < q[a] < p[b] and (Zp, a) not in arcs:
+                if not (p[Zp] < p[a] < q[a] < q[Zp]):
+                    reasons.append(f"(Z,Z',a,b)=({Z},{Zp},{a},{b}): the forced arc Z'->a violates (I0), p(Z')={p[Zp]} >= p(a)={p[a]}")
+                elif p[Z] != p[Zp]:
+                    reasons.append(f"(Z,Z',a,b)=({Z},{Zp},{a},{b}): with the forced arc Z'->a, Z and Z' have the common "
+                                   f"out-neighbours a, b and pointers {p[Z]} != {p[Zp]}, against Rule S")
+        print(f'configuration {idx} {CV} edges {CE}:', '; '.join(reasons) if reasons else 'NOT EXPLAINED')
+    print(f'{n4} configurations with 4 vertices')
+
+
+def hand65():
+    """Remark 4A.13(4).  For every multitree orientation of #65, print why it cannot occur in a structure."""
+    import networkx as nx
+    from networkx.algorithms.isomorphism import GraphMatcher
+    E = [(0, 1), (0, 4), (0, 7), (1, 2), (2, 3), (2, 5), (3, 7), (4, 5), (5, 6), (6, 7)]
+    V = list(range(8)); G = nx.Graph(E)
+    c5 = [c for c in nx.simple_cycles(G) if len(c) == 5]
+    auts = list(GraphMatcher(G, G).isomorphisms_iter())
+    fmt_arcs = lambda arcs: ' '.join(f'{u}>{w}' for u, w in sorted(arcs))
+
+    def two_paths(arcs):
+        """None if the orientation is a multitree; otherwise a witness (a directed cycle or two paths)."""
+        D = nx.DiGraph(arcs); D.add_nodes_from(V)
+        try:
+            return 'directed cycle ' + '>'.join(str(u) for u, _ in nx.find_cycle(D))
+        except nx.NetworkXNoCycle:
+            pass
+        for s_ in V:
+            for t in V:
+                if s_ != t:
+                    P = list(nx.all_simple_paths(D, s_, t))
+                    if len(P) > 1:
+                        return 'two paths ' + ' and '.join('>'.join(map(str, q)) for q in sorted(P)[:2])
+        return None
+
+    multis = []
+    for bits in range(2 ** len(E)):
+        arcs = [(u, w) if (bits >> i) & 1 else (w, u) for i, (u, w) in enumerate(E)]
+        if two_paths(arcs) is None: multis.append(frozenset(arcs))
+    print(f'#65 (edges 01,04,07,12,23,25,37,45,56,67): {len(multis)} of the {2 ** len(E)} orientations are'
+          f' multitrees; automorphism group of order {len(auts)}; 5-cycles {c5}')
+    cls = {}
+    for o in multis:
+        cls.setdefault(min(tuple(sorted((g[u], g[w]) for u, w in o)) for g in auts), []).append(o)
+    rep_of = {o: k for k, os in cls.items() for o in os}
+    order = sorted(cls); tally = {'T': 0, 'R': 0, 'none': 0}
+    for n, o in enumerate(sorted(multis, key=lambda o: (order.index(rep_of[o]), sorted(o)))):
+        D = nx.DiGraph(list(o))
+        par = {v: v for v in V}
+        def f(x):
+            while par[x] != x: x = par[x]
+            return x
+        eqs = []
+        for c in c5:                                    # Rule T (two sources in a 5-cycle of a multitree)
+            src = [c[i] for i in range(5) if D.has_edge(c[i], c[i - 1]) and D.has_edge(c[i], c[(i + 1) % 5])]
+            assert len(src) == 2
+            eqs.append(f'p({src[0]})=p({src[1]})'); par[f(src[0])] = f(src[1])
+        head = f'[{n + 1:2d}] class {order.index(rep_of[o]) + 1}: {fmt_arcs(o)} | T: {", ".join(eqs)} |'
+        bad = next(((u, w) for u, w in o if f(u) == f(w)), None)
+        if bad:
+            print(head, f'contradiction: arc {bad[0]}>{bad[1]} with p({bad[0]})=p({bad[1]})'); tally['T'] += 1; continue
+        Q = nx.DiGraph([(f(u), f(w)) for u, w in o])
+        if not nx.is_directed_acyclic_graph(Q):
+            cyc = nx.find_cycle(Q)
+            print(head, 'contradiction: pointers would increase strictly around the cycle of classes',
+                  ' > '.join('{' + ','.join(str(v) for v in V if f(v) == x) + '}' for x, _ in cyc)); tally['T'] += 1; continue
+        found = None
+        for Z in V:                                     # Rule R at Z, both orders of J(a), J(b)
+            outs = sorted(D.successors(Z))
+            for a, b in itertools.combinations(outs, 2):
+                def kill(a, b):                         # J(a) < J(b): Z1 -> b, p(Z1) = p(Z) forces Z1 -> a
+                    for Z1 in V:
+                        if Z1 != Z and D.has_edge(Z1, b) and f(Z1) == f(Z) and not D.has_edge(Z1, a):
+                            w = two_paths(list(o) + [(Z1, a)])
+                            if w and w.startswith('two paths'): return Z1, w
+                    return None
+                k1, k2 = kill(a, b), kill(b, a)
+                if k1 and k2: found = (Z, a, b, k1, k2); break
+            if found: break
+        if found:
+            Z, a, b, (Z1, w1), (Z2, w2) = found
+            print(head, f'R at {Z} (out-neighbours {a},{b}): if J({a})<J({b}) then {Z1}>{a}, {w1};'
+                        f' if J({b})<J({a}) then {Z2}>{b}, {w2}'); tally['R'] += 1
+        else:
+            print(head, 'NOT EXCLUDED'); tally['none'] += 1
+    print(f'excluded by Rule T and increasing pointers: {tally["T"]}; by Rule R and (I2): {tally["R"]};'
+          f' not excluded: {tally["none"]}; automorphism classes: {len(cls)}')
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'check': check(int(sys.argv[2]), int(sys.argv[3]))
@@ -292,4 +589,8 @@ if __name__ == '__main__':
     elif mode == 'cycles': cycles(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
     elif mode == 'orient': orient(sys.argv[2])
     elif mode == 'orient8': orient8()
+    elif mode == 'hand65': hand65()
+    elif mode == 'six': six()
+    elif mode == 'line': line(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+    elif mode == 'shift': shift(int(sys.argv[2]), (sys.argv[3] if len(sys.argv) > 3 else 'RS').replace('none', ''))
     else: raise SystemExit(__doc__)

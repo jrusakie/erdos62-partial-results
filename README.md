@@ -9,8 +9,8 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
 ## What is proved
 
 1. **Theorem A (a finite shadow of #62).** Komjáth and Shelah (1996) attached to every pair $(n,e)$ a class
-   of finite graphs. If two of these classes have no $4$-chromatic graph in common, the negative answer to
-   #62 is consistent with ZFC. The same holds if one class has no $4$-chromatic graph in common with the
+   of finite graphs. If it is proved that two of these classes have no $4$-chromatic graph in common, the
+   negative answer to #62 is consistent with ZFC. The same holds if one class has no $4$-chromatic graph in common with the
    finite subgraphs of the shift graph $\mathrm{Sh}_2(\omega)$, starting from a model of
    $2^{\aleph_0}<2^{\aleph_1}$. So a ZFC proof of #62 must prove a purely finite statement $Q^*$. Conversely,
    $Q^*$ implies the analogue of #62 for graphs with $|G|=\chi(G)=\lambda^+$, where $\lambda^{\aleph_0}=\lambda$.
@@ -27,7 +27,7 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
 5. **Proposition E.** The "sequential" classes contain all finite graphs; all other classes are
    triangle-free. Hence, for $n\le2$, the only non-trivial pair is $(0101,0110)$; its first open case is
    whether these two classes share a $4$-chromatic graph. It would suffice that the $0110$ class contains a
-   $4$-chromatic subgraph of $\mathrm{Sh}_2(\omega)$; if it does not, the negative answer to #62 is
+   $4$-chromatic subgraph of $\mathrm{Sh}_2(\omega)$; if it provably does not, the negative answer to #62 is
    consistent (Theorem A).
 6. **Lemma C.5.** The interval invariants behind Theorem C define a class of digraphs that is closed under
    line digraphs; so they cannot by themselves give a negative answer to the question above.
@@ -35,19 +35,39 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
    $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. A 10-vertex graph, found by the second review, lies in both the
    $0101$ and the $0110$ class but not in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; this refuted a conjecture
    of an earlier version.
-8. **Theorem F (new, computer-assisted).** The $0110$ class does not contain the special graph $\#65$, an
-   8-cycle with two crossing long diagonals that is a subgraph of $\mathrm{Sh}_2(6)$, nor the special graph
-   $\#58$. So the class is a proper subclass of the special graphs and omits special subgraphs of the shift
-   graph; of the 84 connected non-bipartite special graphs on 8 vertices exactly 80 lie in it. There are
-   two proofs. The first uses a finite set $C_5$ that provably contains every 5-vertex "configuration" of
-   every structure of the class (Lemma 4A.1), computed by `closure.py`, and a SAT computation with two
-   different encodings. The second avoids $C_5$: three rules on arcs and pointers, proved by hand (Lemmas
-   4A.6–4A.8, two on four vertices and one on five), plus a small SAT check with one variable per possible
-   edge (Corollary 4A.10). On four vertices the first two rules say exactly what $C_5$ says. Two of the
-   rules are cases of a general fact, also proved by hand (Lemma 4A.12): in every cycle whose orientation
-   has exactly two sources, the two sources have the same pointer. Its cases of length 4 and 5 give a proof
-   for $\#58$ that uses no computer at all (Remark 4A.13(2)). Theorem F refutes the conjecture of the earlier
-   version that the class consists of all special graphs.
+8. **Theorem F (new to our knowledge, computer-assisted).** The $0110$ class does not contain the special
+   graph $\#65$, an 8-cycle with two crossing long diagonals that is a subgraph of $\mathrm{Sh}_2(6)$, nor the
+   special graph $\#58$. So the class is a proper subclass of the special graphs and omits special subgraphs of
+   the shift graph; of the 84 connected non-bipartite special graphs on 8 vertices exactly 80 lie in it
+   (stored witnesses for the 80). There are three proofs.
+   - The first uses a finite set $C_5$ that provably contains every 5-vertex "configuration" of every
+     structure of the class (Lemma 4A.1), computed by `closure.py`, and a SAT computation with two different
+     encodings.
+   - The second avoids $C_5$: three rules on arcs and pointers, proved by hand (Lemmas 4A.6–4A.8, two on four
+     vertices and one on five), and a SAT search over host graphs (Corollary 4A.10). On four vertices the
+     first two rules say exactly what $C_5$ says.
+   - The third is by hand. For $\#58$ it needs no computer at all (Remark 4A.13(2)); for $\#65$ the computer
+     only lists its 44 multitree orientations, and each is excluded in one line (Remark 4A.13(4)).
+
+   Two of the rules are cases of a general fact, also proved by hand (Lemma 4A.12): in every cycle whose
+   orientation has exactly two sources, the two sources have the same pointer. Theorem F refutes the
+   conjecture of the earlier version that the class consists of all special graphs.
+9. **Theorem G (new to our knowledge; proved, computer-assisted).** The $0110$ class contains no 4-chromatic
+   subgraph of $\mathrm{Sh}_2(9)$, the smallest 4-chromatic $\mathrm{Sh}_2(N)$. Some of these subgraphs are
+   special, so Theorem C does not exclude them. The proof is short.
+   - 33 edges of $\mathrm{Sh}_2(9)$ lie in every 4-chromatic subgraph; each is certified by a stored
+     3-colouring of the rest of the graph.
+   - These 33 edges contain a copy of $\#65$, so Theorem F applies.
+   - They also contain an 11-vertex graph that the conditions on sets of four vertices already exclude, and
+     those conditions follow from two rules proved by hand. Two SAT searches over all subgraphs confirm this
+     without using the 33 edges.
+
+   Theorem G is the case $N=9$ of the statement "the $0110$ class contains no 4-chromatic subgraph of
+   $\mathrm{Sh}_2(N)$". A proof of that statement for every $N$ would give, through Theorem A, the consistency
+   of a negative answer to #62. Theorem G is no evidence that it holds. The conditions on four vertices are
+   preserved by line digraphs (Proposition 4A.15), so they cannot exclude these subgraphs for every $N$; they
+   already fail for $N=10$, where a stored 34-vertex 4-chromatic subgraph passes them. Random tests suggest
+   the same for five vertices (Remark 4A.16). The question remains open.
 
 ## Layout
 
@@ -91,16 +111,33 @@ python3 -m venv .venv && .venv/bin/pip install networkx python-sat
 | `.venv/bin/python code/rep5.py graph 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable …` | Theorem F for $\#65$, eager encoding |
 | `.venv/bin/python code/rep5.py cegar 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable (closure checked directly; …)` | Theorem F for $\#65$, direct check against $C_5$ |
 | `.venv/bin/python -W ignore code/special8_rep5.py` (about 15 s) | `80 pass, 0 fail` and `eager=False direct=False` for `#58`, `#65`, `#75`, `#80` | Theorem F(4) |
+| `.venv/bin/python -W ignore code/special8_witness.py check data/special8_witnesses.json` | `80 stored embeddings verified, …; graphs without a witness: 4`, then the four graphs | Theorem F(4): the 80 lie in the class |
+| `.venv/bin/python -W ignore code/rep5.py need65` (a few seconds) | `… indices [0, 1, 2, 3, 4, 5, 22, 23, 42, 43, 44, 45, 46, 47] …` twice and `both orders give the same set: True` | Remark 4A.11(1) |
 | `.venv/bin/python code/closure_sound.py 0 20000` (about 7 minutes) | `outside the closure: 0` and `not seen in this run: 17` | consistency check of Lemma 4A.1 |
 | `.venv/bin/python code/config_witness.py` | 17 lines with `OK` | the 17 configurations of $C_4$ not seen above, Computation 4A.2 |
-| `.venv/bin/python -W ignore code/rules.py check 5 2000` | `0 violations` (three times) and `0 configurations violate rule R, S or T` | cross-check of Lemmas 4A.6–4A.8 |
+| `.venv/bin/python -W ignore code/rules.py check 5 2000` | `0 violations` (three times), `0 hypothesis tuples with a repeated vertex`, `0 hypothesis tuples of rule T with a repeated vertex` and `0 configurations violate rule R, S or T` | cross-check of Lemmas 4A.6–4A.8 |
 | `.venv/bin/python code/rules.py graph 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable ((I0), (I2), rules R, S, T; host edges free)` | Corollary 4A.10: $\#65$ without the closure |
 | `.venv/bin/python code/rules.py graph 0-5,0-7,1-2,1-7,2-3,2-5,3-6,3-7,4-5,4-7,5-6 RS` | `NOT representable ((I0), (I2), rules R, S; host edges free)` | Corollary 4A.10: $\#58$ needs only R and S |
 | `.venv/bin/python -W ignore code/rules.py special8` (a few seconds) | `0 fail under R, S, T`; `#58`, `#75`, `#80` False and False; `#65` True, then False | Corollary 4A.10 |
 | `.venv/bin/python code/rules.py compare` (about a second) | for `k=4`: `0` and `0` differences; for `k=5`: `60` with R, S and `54` with R, S, T, and `closure but not rules: 0` | Proposition 4A.9 |
 | `.venv/bin/python code/rules.py need65` (about a minute) | `irredundant subset found greedily: 6 configurations; equal to the set removed by Rule T: True` | Remark 4A.11(1) |
 | `.venv/bin/python -W ignore code/rules.py cycles 5 1000 9` (about 2 minutes) | `340590 cycles with exactly two sources, 0 with different source pointers` and `0 cycles whose sources all have different pointers` | Lemma 4A.12 and Remark 4A.13(3) |
+| `.venv/bin/python -W ignore code/rules.py cycles 11 150 11` (about 1.5 minutes) | `36111 cycles with exactly two sources, 0 with different source pointers` and `0 cycles whose sources all have different pointers` | Remarks 4A.13(1) and (3) |
 | `.venv/bin/python -W ignore code/rules.py orient8` (a few seconds) | `0 have no compatible orientation`; `#58: 0`, `#65: 20`, `#75: 0`, `#80: 8` | Remark 4A.13(2) |
+| `.venv/bin/python -W ignore code/rules.py hand65` (under a second) | 44 lines, one per multitree orientation of `#65`, then `excluded by Rule T and increasing pointers: 24; by Rule R and (I2): 20; not excluded: 0; automorphism classes: 8` | Remark 4A.13(4): $\#65$ by hand |
+| `.venv/bin/python code/forced_edges.py check data/sh9_forced_colourings.json` (under a second) | `33 stored colourings verified: …; the forced graph K has 19 vertices and 33 edges`, the edges of K, `#65 embeds in K by the stored map: True`, `L (11 vertices, 16 edges) is a subgraph of K: True` and L with integer labels | Theorem G(1): every 4-chromatic subgraph of $\mathrm{Sh}_2(9)$ contains $\#65$ |
+| `.venv/bin/python code/forced_edges.py find 9 /tmp/sh9.json` (under a second) | `Sh_2(9): 36 vertices, 84 edges; forced edges (Sh_2(N) - e is 3-colourable): 33; …` | recomputes the 33 colourings |
+| `.venv/bin/python code/rules.py six` | six lines, each giving the arcs $Z\to a$, $Z\to b$, $Z'\to b$ and the reason ((I0) or Rule S), then `6 configurations with 4 vertices` | Theorem G(2): the 4-vertex conditions follow from Rules R and S |
+| `.venv/bin/python -W ignore code/rep5.py graph 0-3,0-4,1-3,1-4,1-5,2-6,2-7,3-6,3-7,4-8,4-9,5-10,6-8,6-9,7-10,9-10 4` | `NOT representable (eager encoding of the forbidden configurations with at most 4 vertices)` | Theorem G(2) for the graph $L$ |
+| `.venv/bin/python code/rules.py graph 0-3,0-4,1-3,1-4,1-5,2-6,2-7,3-6,3-7,4-8,4-9,5-10,6-8,6-9,7-10,9-10 RS` | `… NOT representable ((I0), (I2), rules R, S; host edges free)`; with `R` or `S` alone: `representable` | Theorem G(2), host-graph version |
+| `.venv/bin/python -W ignore code/rep5.py shift 9 3 4` (about 4 minutes) | `UNSAT after 3205 colourings: no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 has a representation satisfying the 4-vertex conditions` | Theorem G (Computation 4A.14) |
+| `.venv/bin/python -W ignore code/rules.py shift 9 none` (under a minute) | `FOUND after 1033 colourings: 25 vertices, 56 edges`, the graph, and `verified independently: 3-colourable False, minimum degree 3, representation valid with (I0) and (I2) True, orientation a multitree (special) True` | without the 4-vertex conditions a special 4-chromatic subgraph of $\mathrm{Sh}_2(9)$ passes |
+| `.venv/bin/python -W ignore code/rules.py shift 9 RS` (about 17 minutes) | `UNSAT after 3542 colourings: no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 lies in a host graph with a representation satisfying (I0), (I2) and rules R, S` | Theorem G, second proof (without $C_5$) |
+| `.venv/bin/python code/forced_edges.py avoid 10` (about 15 seconds) | `copies of #65 in Sh_2(10): 210`, `copies of #58 …: 0`, `copies of L …: 4280`, `FOUND after 6043 colourings: a 4-chromatic subgraph of Sh_2(10) with 38 vertices and 90 edges, …`, the edges, and `re-checked: subgraph of Sh_2(10) True, 3-colourable False, minimum degree 3, no copy of #65, #58 or L True` | Section 8: the short proof of Theorem G does not carry over to $N=10$ |
+| `.venv/bin/python code/forced_edges.py verify data/sh10_4vertex_example.json` (under a second) | `re-checked: subgraph of Sh_2(10) True, 3-colourable False, minimum degree 3, …` and `contains a copy of #65: True, of #58: False, of L: False` | Section 8: the stored 34-vertex graph is a 4-chromatic subgraph of $\mathrm{Sh}_2(10)$ |
+| `.venv/bin/python code/rep5.py checkrep data/sh10_4vertex_example.json 4` (under a second; no solver) | `34 vertices, 77 edges; representation valid True; (I0) True; (I2) True; sets of at most 4 vertices: 52955, not sub-realizable in C_5: 0` | Section 8: the 4-vertex conditions do not exclude every 4-chromatic subgraph of $\mathrm{Sh}_2(10)$ |
+| `.venv/bin/python code/rep5.py checkrep data/sh10_4vertex_example.json 5` (a few seconds) | `… sets of at most 5 vertices: 331211, not sub-realizable in C_5: 89` | the same representation fails the 5-vertex conditions (`data/sh10_4vertex_checks.log` also shows that no representation passes them) |
+| `.venv/bin/python -W ignore code/rules.py line 2 300 45` (a few seconds) | all failure and violation counts `0`, `5-sets not exactly in C_5: 1004`, `5-sets not sub-realizable: 0`, `... with different source pointers: 0` | Proposition 4A.15 and Remark 4A.16 |
 | `.venv/bin/python code/line_preimages.py` | `216 of them have a triangle` (#65), `136 of them have a triangle` (#58) | Remark 4A.11(2) |
 
 The other scripts in `code/` are exploration tools; their outputs are in `data/` and are described in
@@ -108,14 +145,21 @@ The other scripts in `code/` are exploration tools; their outputs are in `data/`
 
 ## Reviews
 
-Three independent reviews were done by fresh AI instances (Claude Opus 5.5), not by human
-mathematicians. The first two received only the proof text, the sources and the code, not our conclusions;
-the third checked Lemma C.5, which was added later.
+Six independent reviews and two independent re-implementations were done by fresh AI instances (Claude Opus
+5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
 - Review 1 found one serious error, now fixed: Theorem A(1) needs $2^{\aleph_0}<2^{\aleph_1}$ in the
   ground model.
 - Review 2 found no fatal error, confirmed the proofs and reproduced the computations. It refuted a
   conjecture of the earlier version with an explicit graph, and raised fifteen minor points, all handled.
 - Review 3 found Lemma C.5 correct, with touch-ups that were applied.
+- Review 4 (Section 4A and Theorem F) found no mathematical error and raised 13 minor points, all handled.
+- Review 5 (Rule T, Lemma 4A.12 and the hand proof for $\#58$) found no serious issue. One empirical sentence
+  was false as a general statement and has been corrected.
+- Review 6 (Theorem G) found no mathematical error. On its own it found the short proof of Theorem G through
+  $\#65$, and it suggested deriving the 4-vertex conditions from Rules R and S; both are now in the text.
+- A re-implementation of the closure $C_5$ from the definitions gave the same sets with four methods.
+- A re-implementation of the search behind Theorem G, with its own encoding and three SAT solvers, confirmed
+  it and found the 33 forced edges that give the short proof.
 
 Each review, and what was done about each point, is in [`notes/`](notes/).
 

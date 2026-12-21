@@ -10,16 +10,24 @@ If F is a subgraph of the graph of a structure of K^{2,0110}, the positions of t
 5-admissible representation (Lemma 4A.1, Lemma C.1, Lemma C.4).  So if F has none, F is not in G^{2,0110}.
 
 Modes:
-  graph EDGES        SAT with (C5) encoded eagerly through data/forbidden45.json (the minimal forbidden
+  graph EDGES [4]    SAT with (C5) encoded eagerly through data/forbidden45.json (the minimal forbidden
                      configurations computed by closure_forbidden.py), e.g. graph 0-1,0-4,0-7,...
+                     With the optional argument 4, only the six configurations with 4 vertices are used.
   cegar EDGES        independent method: SAT with (I0), (I2) only; every proposed representation is checked
                      against the closure itself on all sets of 5 vertices, and the order type of a failing
                      set is blocked; repeat.  Uses data/closure_C5.jsonl.gz, not the forbidden list.
-  shift N MINDEG     is there a 4-chromatic subgraph of Sh_2(N), with minimum degree >= MINDEG, that has a
+  shift N MINDEG [4] is there a 4-chromatic subgraph of Sh_2(N), with minimum degree >= MINDEG, that has a
                      5-admissible representation (eager encoding)?  CEGAR over 3-colourings: every
                      3-colourable candidate is excluded together with all graphs that a greedy extension of
                      its colouring colours properly.  Every 4-chromatic graph contains a 4-critical
-                     subgraph, of minimum degree >= 3, so MINDEG = 3 loses nothing.
+                     subgraph, of minimum degree >= 3, so MINDEG = 3 loses nothing.  With the optional
+                     argument 4, only the six forbidden configurations with 4 vertices are used (the
+                     4-vertex conditions alone).
+  checkrep FILE K    direct check, without a SAT solver, of a stored graph and representation (JSON with
+                     'edges' and 'rep', vertices written 'a,b'): l < r, distinct points, no pointer at a point,
+                     (I0), (I2), and sub-realizability in C_5 of every set of at most K vertices
+  need65             Remark 4A.11(1): #65 with the six 4-vertex configurations only, and an irredundant
+                     subset of the 48 configurations that still excludes #65 (greedy deletion, in two orders).
 """
 import sys, itertools, time, json
 from pysat.solvers import Cadical153
@@ -32,7 +40,7 @@ CLOSURE = HERE + '/../data/closure_C5.jsonl.gz'
 
 
 class Model:
-    def __init__(self, V, E, use_forb, mindeg=0, require_all=False):
+    def __init__(self, V, E, use_forb, mindeg=0, require_all=False, forb_idx=None):
         self.V, self.E = V, E
         self.K = K = 2 * len(V)
         self.pool = pool = IDPool(); self.cl = cl = []
@@ -69,7 +77,7 @@ class Model:
                 if len(inc[v]) < mindeg: cl.append([-self.s[v]]); continue
                 enc = CardEnc.atleast(lits=inc[v], bound=mindeg, vpool=pool, encoding=EncType.seqcounter)
                 for c in enc.clauses: cl.append([-self.s[v]] + c)
-        if use_forb: self.add_forbidden()
+        if use_forb: self.add_forbidden(forb_idx)
 
     def ge(self, a, i):
         if i <= 0: return True
@@ -99,8 +107,9 @@ class Model:
     def value(self, model, a):
         return sum(1 for i in range(1, self.K) if self.G[(a, i)] in model)
 
-    def add_forbidden(self):
+    def add_forbidden(self, forb_idx=None):
         forb = json.load(open(FORB))
+        if forb_idx is not None: forb = [forb[i] for i in forb_idx]   # a subset of the 48, by index
         adj = {v: set() for v in self.V}
         eid = {}
         for e in self.E:
@@ -171,12 +180,14 @@ def parse_edges(arg):
     return V, E
 
 
-def graph_mode(arg):
+def graph_mode(arg, maxk=5):
     V, E = parse_edges(arg)
-    M = Model(V, E, True, 0, require_all=True)
+    idx = None if maxk == 5 else [i for i, c in enumerate(json.load(open(FORB))) if len(c[1]) <= maxk]
+    M = Model(V, E, True, 0, require_all=True, forb_idx=idx)
     S = Cadical153(bootstrap_with=M.cl)
     ok = S.solve()
-    print('representable' if ok else 'NOT representable', '(eager encoding of the forbidden configurations)')
+    what = 'the forbidden configurations' if maxk == 5 else f'the forbidden configurations with at most {maxk} vertices'
+    print('representable' if ok else 'NOT representable', f'(eager encoding of {what})')
     if ok:
         model = set(l for l in S.get_model() if l > 0)
         print('REP', {v: (M.value(model, (v, 0)), M.value(model, (v, 1))) for v in V})
@@ -214,11 +225,12 @@ def cegar_mode(arg):
         if it % 200 == 0: print(it, 'order types blocked', round(time.time() - t0), 's', flush=True)
 
 
-def shift_mode(N, mindeg):
+def shift_mode(N, mindeg, maxk=5):
     V = [(a, b) for a in range(N) for b in range(a + 1, N)]
     E = [((a, b), (b, c)) for a in range(N) for b in range(a + 1, N) for c in range(b + 1, N)]
     t0 = time.time()
-    M = Model(V, E, True, mindeg)
+    idx = None if maxk == 5 else [i for i, c in enumerate(json.load(open(FORB))) if len(c[1]) <= maxk]
+    M = Model(V, E, True, mindeg, forb_idx=idx)
     S = Cadical153(bootstrap_with=M.cl)
     print(f'N={N}: {M.pool.top} vars, {len(M.cl)} clauses, built in {round(time.time()-t0)} s', flush=True)
     nbr = {v: [] for v in V}
@@ -226,8 +238,9 @@ def shift_mode(N, mindeg):
     it = 0
     while True:
         if not S.solve():
+            what = '5-admissible representation' if maxk == 5 else f'representation satisfying the {maxk}-vertex conditions'
             print(f'UNSAT after {it} colourings: no 4-chromatic subgraph of Sh_2({N}) with minimum degree >= {mindeg}'
-                  ' has a 5-admissible representation', round(time.time() - t0), 's', flush=True)
+                  f' has a {what}', round(time.time() - t0), 's', flush=True)
             return
         model = set(l for l in S.get_model() if l > 0)
         F = [e for e in E if M.x[e] in model]
@@ -255,9 +268,63 @@ def shift_mode(N, mindeg):
         if it % 200 == 0: print(it, 'colourings', round(time.time() - t0), 's', flush=True)
 
 
+def checkrep_mode(path, k):
+    sys.path.insert(0, HERE)
+    from closure import load
+    C = load(CLOSURE)
+    BY = {}
+    for c in C: BY.setdefault((c[0], c[1]), []).append(frozenset(c[2]))
+    D = json.load(open(path))
+    rep = {v: tuple(x) for v, x in D['rep'].items()}
+    E = [tuple(e) for e in D['edges']]
+    V = sorted(rep)
+    ok_rep = all(rep[v][0] < rep[v][1] for v in V) and len({rep[v][1] for v in V}) == len(V) and \
+        not ({rep[v][0] for v in V} & {rep[v][1] for v in V})
+    arcs = [(u, w) if rep[u][0] < rep[w][0] else (w, u) for (u, w) in E]
+    i0 = all(rep[u][0] < rep[w][0] < rep[w][1] < rep[u][1] for (u, w) in arcs)
+    out = {v: [] for v in V}
+    for (u, w) in arcs: out[u].append(w)
+    i2 = all(rep[a][1] < rep[b][0] or rep[b][1] < rep[a][0] for v in V for a, b in itertools.combinations(out[v], 2))
+    bad = 0; tot = 0
+    for r in range(1, k + 1):
+        for S_ in itertools.combinations(V, r):
+            c = conf_of(rep, E, S_); tot += 1
+            if not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())): bad += 1
+    print(f'{len(V)} vertices, {len(E)} edges; representation valid {ok_rep}; (I0) {i0}; (I2) {i2};'
+          f' sets of at most {k} vertices: {tot}, not sub-realizable in C_5: {bad}')
+
+
+def need65_mode():
+    """Remark 4A.11(1)."""
+    V, E = parse_edges('0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7')
+    forb = json.load(open(FORB))
+    four = [i for i, c in enumerate(forb) if len(c[1]) == 4]
+
+    import io, contextlib
+    def unsat(idx):
+        with contextlib.redirect_stdout(io.StringIO()):          # silence the clause counts
+            M = Model(V, E, True, 0, require_all=True, forb_idx=idx)
+        return not Cadical153(bootstrap_with=M.cl).solve()
+    print('#65 with the', len(four), '4-vertex configurations only:', 'NOT representable' if unsat(four) else 'representable')
+    print('#65 with all', len(forb), 'configurations:', 'NOT representable' if unsat(list(range(len(forb)))) else 'representable')
+    results = []
+    for name, order in (('forward', list(range(len(forb)))), ('backward', list(range(len(forb)))[::-1])):
+        keep = list(range(len(forb)))
+        for i in order:
+            trial = [j for j in keep if j != i]
+            if unsat(trial): keep = trial
+        irredundant = all(not unsat([j for j in keep if j != i]) for i in keep)
+        results.append(keep)
+        print(f'greedy deletion ({name}): {len(keep)} configurations still exclude #65, indices {keep};',
+              f'{sum(1 for i in keep if len(forb[i][1]) == 4)} with 4 vertices; none can be dropped: {irredundant}')
+    print('both orders give the same set:', results[0] == results[1])
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'graph': graph_mode(sys.argv[2])
+    if mode == 'graph': graph_mode(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 5)
     elif mode == 'cegar': cegar_mode(sys.argv[2])
-    elif mode == 'shift': shift_mode(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == 'shift': shift_mode(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 5)
+    elif mode == 'need65': need65_mode()
+    elif mode == 'checkrep': checkrep_mode(sys.argv[2], int(sys.argv[3]))
     else: raise SystemExit(__doc__)

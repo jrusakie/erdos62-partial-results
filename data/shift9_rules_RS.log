@@ -1,0 +1,19 @@
+N=9, rules RS: 11814 variables, 4478432 clauses, built in 5 s
+200 colourings 123 s
+400 colourings 214 s
+600 colourings 273 s
+800 colourings 334 s
+1000 colourings 406 s
+1200 colourings 465 s
+1400 colourings 507 s
+1600 colourings 544 s
+1800 colourings 603 s
+2000 colourings 656 s
+2200 colourings 700 s
+2400 colourings 742 s
+2600 colourings 782 s
+2800 colourings 827 s
+3000 colourings 868 s
+3200 colourings 919 s
+3400 colourings 986 s
+UNSAT after 3542 colourings: no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 lies in a host graph with a representation satisfying (I0), (I2) and rules R, S 1036 s

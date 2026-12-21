@@ -4,7 +4,7 @@ Status of this document: **partial results only. Problem #62 is not settled here
 Revised after three independent reviews (`notes/`). Review 1 found one serious error (the last sentence of
 Fact 1.1, used in Theorem A(1), is not a theorem of ZFC). Review 2 found that a conjecture of the previous
 version (C2) is false. Both are corrected below. Review 3 checked Lemma C.5, which was added afterwards.
-Section 4A (Theorem F) was added after the third review; see `notes/` for its separate checks.
+Section 4A (Theorems F and G) was added after the third review; see `notes/` for its separate checks.
 Every statement is marked:
 
 - **[proved]**: proved in this document;
@@ -73,25 +73,44 @@ Results of this document:
    long diagonals and a subgraph of $\mathrm{Sh}_2(6)$, is not in $\mathcal G^{2,0110}$; neither is the special
    graph $\#58$. So $\mathcal G^{2,0110}$ is a proper subclass of the special graphs and omits special members
    of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; of the $84$ connected non-bipartite special graphs on $8$ vertices
-   exactly $80$ lie in it. There are two proofs. The first combines a rigorous finite over-approximation
-   $C_5$ of all $5$-vertex "configurations" of the structures (Lemma 4A.1) with a SAT computation, done with
-   two different encodings. The second does not use $C_5$: three rules on arcs and pointers, proved by hand
-   (Lemmas 4A.6–4A.8), already exclude both graphs, and a small SAT check with one variable per possible
-   edge confirms it (Corollary 4A.10). Conditions on $4$ vertices at a time do not suffice for $\#65$; the
-   third rule involves $5$ vertices. Two of the rules are the cases of length $4$ and $5$ of a general fact
-   (Lemma 4A.12): in every cycle whose orientation has exactly two sources, the two sources have the same
-   pointer. These two cases also give a short proof for $\#58$ that uses no computer at all (Remark
-   4A.13(2)). So the fact that $\mathcal G^{2,0110}$ is not the class of all special graphs is checkable by
-   hand; that it omits a special subgraph of a shift graph ($\#65$) rests on the computer.
+   exactly $80$ lie in it. There are three proofs.
+   - The first combines a rigorous finite over-approximation $C_5$ of all $5$-vertex "configurations" of
+     the structures (Lemma 4A.1) with a SAT computation, done with two different encodings.
+   - The second does not use $C_5$. The invariants (I0) and (I2) and three rules on arcs and pointers,
+     proved by hand (Lemmas 4A.6–4A.8), exclude both graphs; a SAT search over host graphs and orders checks
+     this (Corollary 4A.10).
+   - The third is by hand. For $\#58$ it uses no computer at all (Remark 4A.13(2)); for $\#65$ the computer
+     only lists its 44 multitree orientations, and each is excluded in one line (Remark 4A.13(4)).
+
+   Conditions on $4$ vertices at a time do not suffice for $\#65$; the third rule involves $5$ vertices. Two
+   of the rules are the cases of length $4$ and $5$ of a general fact (Lemma 4A.12): in every cycle whose
+   orientation has exactly two sources, the two sources have the same pointer.
+9. **Theorem G (proved, computer-assisted).** No $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$, the smallest
+   $4$-chromatic $\mathrm{Sh}_2(N)$, lies in $\mathcal G^{2,0110}$. The graph $\mathrm{Sh}_2(9)$ itself is not
+   special (item 3), but it has special $4$-chromatic subgraphs. The proof is short: 33 edges of
+   $\mathrm{Sh}_2(9)$ lie in every $4$-chromatic subgraph, each certified by an explicit 3-colouring of the
+   rest, and these 33 edges contain a copy of $\#65$, so Theorem F applies. They also contain an 11-vertex
+   graph that the conditions on sets of 4 vertices already exclude; these conditions follow from Rules R and
+   S, proved by hand. Two SAT searches over all subgraphs confirm this without using the 33 edges.
+   Theorem G is the case $N=9$ of the statement "no $4$-chromatic subgraph of $\mathrm{Sh}_2(N)$ lies in
+   $\mathcal G^{2,0110}$". A proof of that statement for every $N$ would give, by Theorem A(1), the
+   consistency of a negative answer to #62 relative to ZFC. But the conditions on 4 vertices, and Rules R, S and T, are preserved by line
+   digraphs (Proposition 4A.15), so for large $N$ they no longer exclude all $4$-chromatic subgraphs of
+   $\mathrm{Sh}_2(N)$; the conditions on 4 vertices already fail to do so for $N=10$ (Section 8). Random
+   tests suggest the same for the conditions on 5 vertices (Remark 4A.16).
+   Theorem G is therefore a statement about $N=9$; it does not indicate what happens for large $N$.
 
 What remains open (Section 8): the finite statement $Q^*$. Its first open case is $Q^*_4(0101,0110)$: do the
 classes $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ share a $4$-chromatic finite subgraph? A sufficient
 condition is that $\mathcal K^{2,0110}$ contains a $4$-chromatic finite subgraph of $\mathrm{Sh}_2(\omega)$; if that
-condition fails, the negative answer to #62 is consistent. The condition would follow from Conjecture L
+condition provably fails, the negative answer to #62 is consistent (Theorem A(1)). The condition would follow from Conjecture L
 (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. The stronger conjecture that
 $\mathcal G^{2,0110}$ consists of *all* finite special graphs is false (Theorem F), and the class even omits
-special subgraphs of $\mathrm{Sh}_2(6)$; whether it omits all $4$-chromatic subgraphs of
-$\mathrm{Sh}_2(\omega)$ is the open question.
+special subgraphs of $\mathrm{Sh}_2(6)$ and every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ (Theorem G);
+whether it omits all $4$-chromatic subgraphs of $\mathrm{Sh}_2(\omega)$ is open. This is the question that
+matters for Theorem A(1): a proof that it does would give the consistency of a negative answer to #62, and a
+positive answer gives $Q^*_4(0101,0110)$ by Theorem B. Conditions on at most 4 vertices cannot show that it
+omits them all (Proposition 4A.15); for $\mathrm{Sh}_2(10)$ they already fail (Section 8).
 
 ## 1. Notation and cited facts
 
@@ -511,7 +530,7 @@ $\mathcal G^{2,0110}$. It implies $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, b
 in the proof of Lemma C.5(3). (The previous version derived it from the stronger Conjecture N2, which
 Theorem F refutes; Conjecture L is still open, see Remark 4A.11(2).)
 
-## 4A. Theorem F: the nested class omits special subgraphs of $\mathrm{Sh}_2(6)$
+## 4A. Theorems F and G: special subgraphs of $\mathrm{Sh}_2(6)$ and $4$-chromatic subgraphs of $\mathrm{Sh}_2(9)$
 
 Added after the third review. Throughout, $n=2$, $e=0110$, and $p(x)=h_1(x)$ is the *pointer* of the
 vertex $x$. Arcs are oriented as in Lemma C.1, from the outer interval $J(x)=[p(x),x]$ to the inner one.
@@ -543,7 +562,9 @@ vertices that contains the configuration of the vertex of $\mathcal K_0$ and is 
   vertices, for every phantom $(\pi,\eta)$.
 
 There are finitely many configurations with at most $k$ vertices, so $C_k$ is computed by applying the
-rules until nothing new appears.
+rules until nothing new appears. (`closure.py` skips the phantoms whose two points are new and lie in the
+same gap $g$ between points of $c$. For them $M$ contains no point of $c$, so $c*_{(\pi,\eta)}c$ is $c+_gc$
+with the two copies swapped, which rule (E) already gives.)
 
 **Lemma 4A.1 [proved].** For every $H\in\mathcal K^{2,0110}$ and every set $S$ of at most $k$ vertices of
 $H$, the configuration of $S$ lies in $C_k$.
@@ -611,22 +632,33 @@ $l_v=p(\varphi(v))$, $r_v=\varphi(v)$ (points of $H$). For $|T|\le5$, the config
 lies in $C_5$ by Lemma 4A.1. It has the order type of $T$ and contains the images of the edges of $F$ inside
 $T$. $\square$
 
-The invariants (I0) of Lemma C.1(1) and (I2) of Lemma C.4 are the cases $|T|=2$ and $|T|=3$:
-`closure_forbidden.py` checks that a configuration with at most 3 vertices is sub-realizable iff it
-satisfies them.
+The invariants (I0) of Lemma C.1(1) and (I2) of Lemma C.4 are the cases $|T|=2$ and $|T|=3$: a
+configuration with at most 3 vertices is sub-realizable iff it satisfies them. `closure_forbidden.py`
+checks one direction (every such configuration that satisfies them is sub-realizable); the other is the
+case $k\le3$ of Proposition 4A.9 below (no configuration of $C_5$ with at most 3 vertices violates them).
 
-**Theorem F [proved, computer-assisted: Lemma 4A.1, Computations 4A.2 and 4A.4; a second proof of item 1,
-without $C_5$, is Corollary 4A.10; for $\#58$ there is also a proof by hand, Remark 4A.13(2)].**
+**Theorem F.** Item 1 [proved, computer-assisted: Lemma 4A.1, Computations 4A.2 and 4A.4; a second proof
+without $C_5$ is Corollary 4A.10; for $\#58$ there is also a proof by hand, Remark 4A.13(2)]. Items 2 and 3
+[proved]. Item 4 [computer: item 1, the enumeration of Section 7 and stored witnesses].
 1. The graphs $\#58$, with edges $05,07,12,17,23,25,36,37,45,47,56$, and $\#65$, with edges
    $01,04,07,12,23,25,37,45,56,67$, have no 5-admissible representation. Hence they are not in
    $\mathcal G^{2,0110}$.
-2. Both graphs are special (Section 7), so $\mathcal G^{2,0110}$ is a proper subclass of the class of finite
-   special graphs: Conjecture N2 of the previous version is false.
+2. Both graphs are special, so $\mathcal G^{2,0110}$ is a proper subclass of the class of finite special
+   graphs: Conjecture N2 of the previous version is false. Indeed, orient $\#58$ by $0\to5$, $0\to7$,
+   $4\to5$, $4\to7$, $5\to2$, $5\to6$, $3\to2$, $3\to6$, $3\to7$, $1\to2$, $1\to7$. Its only directed paths
+   of length 2 are $0\to5\to2$, $0\to5\to6$, $4\to5\to2$ and $4\to5\to6$, there are none longer, and no arc
+   joins the ends of one of them; so the orientation is acyclic and has at most one directed path between any
+   two vertices (it is case (d) of Remark 4A.13(2)). Likewise
+   $\#65$ oriented by $0\to1$, $0\to4$, $0\to7$, $1\to2$, $3\to2$, $3\to7$, $5\to2$, $5\to4$, $5\to6$,
+   $6\to7$ has only the paths $0\to1\to2$ and $5\to6\to7$ of length 2, none longer, and neither $02$ nor $57$
+   is an edge.
 3. $\#65$ is a subgraph of $\mathrm{Sh}_2(6)$: map $0,\dots,7$ to $01,13,34,23,14,45,24,12$. So
    $\mathcal G^{2,0110}$ omits a special graph of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$.
 4. Of the 84 connected, non-bipartite, special graphs with 8 vertices, exactly 80 lie in
-   $\mathcal G^{2,0110}$: the 80 that random structures contain (Section 7). The other four are $\#58$,
-   $\#65$ and two supergraphs of them, $\#75$ and $\#80$.
+   $\mathcal G^{2,0110}$. The other four are $\#58$, $\#65$ and two supergraphs of them, $\#75$ and $\#80$.
+   For each of the 80, `special8_witness.py check data/special8_witnesses.json` rebuilds a structure of
+   $\mathcal K^{2,0110}$ from stored operations (at most 10) and verifies an embedding
+   (`data/special8_witnesses.log`).
 
 **Computation 4A.4 [computer].** Two methods, both in `rep5.py`.
 - `rep5.py graph EDGES` encodes the problem in SAT. Each of the $2|V(F)|$ endpoints gets an order
@@ -694,7 +726,7 @@ $y^1=\min V_3$, $p(y^0)=\min V_1$ and $p(y^1)=\min V_2$. By (F1):
 - (N2) The other in-neighbours of $y^1$ are the copies in $C_1$ of in-neighbours $u$ of $y$. They lie in
   $V_3$, because $u>y$, and their pointers lie in $V_0$, because $p(u)<p(y)$.
 
-The new arc cannot be one of the arcs in the hypothesis of Rule R; two of them cannot both be the new arc,
+We show that none of the three arcs in the hypothesis of Rule R is the new arc. At most one of them can be,
 since $a\ne b$ and $Z\ne Z'$.
 - If $Z\to a$ is the new arc, then $a=y^1\in V_3$, while $p(b)\in V_1$ by (N1). This contradicts
   $a<p(b)$.
@@ -751,12 +783,18 @@ Recall that $V_1$ and $V_4$ lie only in $C_0$, and $V_2$ and $V_3$ only in $C_1$
   two vertices coincide, $p(Z)=p(Z')$. $\square$
 
 [computer] As a cross-check, `rules.py check 5 2000` finds no violation of the three rules in 2000 random
-structures, with 174 vertices on average (430 986 instances of the hypothesis of Rule R, 336 665 of Rule S
-and 41 418 of Rule T), nor in any configuration of $C_5$ (`data/rules_check.log`). Three configurations of
-$C_5$ contain the hypothesis of Rule T, all with $p(Z)=p(Z')$.
+structures, with 174 vertices on average, nor in any configuration of $C_5$ (`data/rules_check.log`). The
+structures contain 430 986 tuples $(Z,Z',a,b)$ satisfying the hypothesis of Rule R, 153 568 pairs of vertices
+with two common out-neighbours (Rule S) and 41 418 tuples of five distinct vertices satisfying the hypothesis
+of Rule T. No tuple with a repeated vertex satisfies the hypothesis of Rule T, in the structures or in $C_5$.
+Three configurations of $C_5$ contain the hypothesis of Rule T, all with $p(Z)=p(Z')$. Each rule is a
+statement about the configuration of at most five vertices, so by Lemma 4A.1 this check of $C_5$ is by itself
+a second, computer-assisted proof of the three rules, independent of the proofs by hand (it rests on
+Lemma 4A.1 and Computation 4A.2 instead).
 
 **Proposition 4A.9 [computer].** For $k\le4$, a configuration with $k$ vertices lies in $C_k$ iff it
-satisfies (I0), (I2), Rule R and Rule S. For $k=5$, the configurations that satisfy (I0), (I2), R and S
+satisfies (I0), (I2), Rule R and Rule S. (The computation compares with the $k$-vertex part of $C_5$, which is
+$C_k$ by Computation 4A.2.) For $k=5$, the configurations that satisfy (I0), (I2), R and S
 number 27 799, and Rule T removes 6 of them; $C_5$ consists of 27 739 of the remaining 27 793
 (`rules.py compare`, `data/rules_vs_closure.log`).
 
@@ -764,34 +802,41 @@ So $C_4$ adds nothing to the four rules (I0), (I2), R and S, which are proved by
 4A.6, 4A.7). On five vertices the closure excludes 60 configurations that these four rules allow. Rule T
 accounts for 6 of them; rules that would explain the other 54 are not known.
 
-**Corollary 4A.10 (a second proof of Theorem F(1), without $C_5$) [proved, with a small SAT check].**
+**Corollary 4A.10 (a second proof of the exclusion in Theorem F(1), without $C_5$) [proved,
+computer-assisted: Lemmas C.1, C.4 and 4A.6–4A.8, and the SAT search of `rules.py graph`].**
 $\#58\notin\mathcal G^{2,0110}$ and $\#65\notin\mathcal G^{2,0110}$. Suppose a graph $F$ on eight vertices
-embedded in the graph of a structure. The edges of the structure among the eight image vertices would form a
-host graph on $V(F)$ that contains $F$. Together with the positions of the pointers and points, that host
+is embedded in the graph of a structure. The edges of the structure among the eight image vertices would form
+a host graph on $V(F)$ that contains $F$: the induced graph on the image, which is why Rule R, whose
+conclusion is an arc between two image vertices, may be imposed. The pointers and points of the image
+vertices form a representation in the sense of the Definition before Corollary 4A.3, and with it the host
 graph would satisfy (I0), (I2) and Rules R, S and T. `rules.py graph` encodes this in SAT, with one variable
 for each possible host edge, and finds it unsatisfiable for $\#58$, $\#65$, $\#75$ and $\#80$. For
 $\#58$, $\#75$ and $\#80$ Rules R and S suffice; $\#65$ needs Rule T as well. As they must be, all 80 graphs
 that occur are satisfiable (`rules.py special8`, `data/rules_special8.log`).
 
 **Remarks 4A.11.**
-1. *Four vertices do not suffice for $\#65$* [computer]. With the 4-vertex conditions alone, i.e.
-   sub-realizability in $C_4$ or, equivalently by Proposition 4A.9, the four rules (I0), (I2), R and S,
-   $\#65$ has a representation. In the encoding of Computation 4A.4, one set that excludes it consists of
-   the six 4-vertex configurations and 8 of the 42 five-vertex ones; none of these 14 can be dropped. In the
-   setting of Corollary 4A.10, the six configurations that Rule T removes are exactly what is missing:
+1. *Four vertices do not suffice for $\#65$* [computer]. With the 4-vertex conditions alone, $\#65$ has a
+   representation: both with sub-realizability in $C_4$ for every set of at most 4 vertices, and with the
+   stronger host-graph version of (I0), (I2), R and S used in Corollary 4A.10, where one host graph serves
+   all sets at once (`rules.py graph` with rules RS). In the encoding of Computation 4A.4, one set that excludes it
+   consists of the six 4-vertex configurations and 8 of the 42 five-vertex ones (indices 22, 23 and 42–47 of
+   `data/forbidden45.json`); none of these 14 can be dropped (`rep5.py need65`, `data/rep5_need65.log`). In the
+   setting of Corollary 4A.10, the six five-vertex configurations that Rule T removes are exactly what is missing:
    together with (I0), (I2), R and S they exclude $\#65$, and none of the six can be dropped (a check with
    the six forbidden as exact host configurations, `rules.py need65`, `data/rules_need65.log`; not needed
    for the corollary).
-2. *Theorem F does not decide Conjecture L.* Consider any orientation of $\#65$ (or of $\#58$) under which
+2. *Theorem F does not decide Conjecture L* [computer]. Consider any orientation of $\#65$ (or of $\#58$) under which
    it embeds in a line digraph $L(D)$. The forced identifications give a smallest $D_0$, and in every case
    $D_0$ contains a triangle (`line_preimages.py`). Any such $D$ contains a quotient of $D_0$ without loops,
    and such a quotient keeps the triangle. So neither graph is a subgraph of any $L(D_H)$, because $D_H$ is
-   triangle-free (Proposition E).
-3. *What the earlier sampling got wrong.* Section 7 reported nineteen 4-vertex configurations that had
+   triangle-free (Remark E.1).
+3. *What the earlier sampling got wrong* [computer]. Section 7 reported nineteen 4-vertex configurations that had
    never been seen in random structures. Ten of them indeed never occur: they are not in $C_4$. By
    Proposition 4A.9 each violates Rule R or Rule S, and eight of the ten contain one of the six minimal
-   forbidden configurations. Eight of the other nine occur in larger structures (`config_witness.py`). The
-   last one is the configuration left open in Computation 4A.2.
+   forbidden configurations. Eight of the other nine occur in larger structures (`config_witness.py`). One
+   of these eight, $(8,((3,4),(2,5),(1,6),(0,7)),((0,1),(0,2),(1,3)))$, is realized exactly by the last
+   witness of `config_witness.py`, the structure that realizes the configuration left open in Computation
+   4A.2 only with the extra edge $(0,1)$. The ninth is that open configuration.
 
 **Cycles with two sources.** Rules S and T are the first two cases of a statement about cycles of every
 length.
@@ -874,30 +919,194 @@ $p(Z)=p(Z')$. $\square$
 **Remarks 4A.13.**
 1. [computer] `rules.py cycles 5 1000 9` checks Lemma 4A.12 on 1000 random structures (169 vertices on
    average): 340 590 cycles of length at most 9 have exactly two sources, and in all of them the two sources
-   have the same pointer (`data/rules_cycles.log`).
+   have the same pointer (`data/rules_cycles.log`). With cycles of length at most 11, `rules.py cycles 11
+   150 11` finds 36 111 more in 150 structures, again without exception (`data/rules_cycles_L11.log`).
 2. *$\#58$ by hand* [proved]. The graph $\#58$ is the union of its three 4-cycles $0\,5\,4\,7$, $5\,2\,3\,6$
    and $7\,1\,2\,3$ (together they have the 11 edges), and the last two share the edge $23$. In a multitree
    orientation a 4-cycle has two sources and two sinks, which alternate around it, so its orientation is
    fixed by the choice of its two sources. In $5\,2\,3\,6$ the arc on $23$ is $2\to3$ iff the sources are
    $2,6$, and in $7\,1\,2\,3$ iff they are $7,2$; so these two choices go together. Hence $\#58$ has at most
-   four multitree orientations, with sources (a) $\{5,7\},\{2,6\},\{7,2\}$; (b) $\{0,4\},\{2,6\},\{7,2\}$;
+   four multitree orientations (exactly four, by the computation below), with sources (a) $\{5,7\},\{2,6\},\{7,2\}$; (b) $\{0,4\},\{2,6\},\{7,2\}$;
    (c) $\{5,7\},\{5,3\},\{1,3\}$; (d) $\{0,4\},\{5,3\},\{1,3\}$ in the three cycles. By Rule S the two sources
    of each 4-cycle have the same pointer. The 5-cycle $0\,5\,2\,1\,7$ has exactly two sources, $2,7$ in (a),
-   $0,2$ in (b), $5,1$ in (c) and $0,1$ in (d), and by Rule T they have the same pointer. So
+   $0,2$ in (b), $5,1$ in (c) and $0,1$ in (d), and by Rule T they have the same pointer (in (b), for
+   example, take $(Z,Z',a,m,b)=(2,0,5,7,1)$: $2\to5$, $2\to1$, $0\to5$, $0\to7$, $7\to1$). So
    $p(2)=p(5)=p(7)$ in (a), $p(0)=p(2)=p(7)$ in (b), $p(1)=p(3)=p(5)=p(7)$ in (c) and $p(0)=p(1)=p(3)=p(5)$
    in (d). But $2\to5$, $0\to7$, $1\to7$ and $0\to5$ are arcs of (a), (b), (c) and (d) respectively, and the
-   pointer increases strictly along arcs (Lemma C.1(1)). So $\#58\notin\mathcal G^{2,0110}$, without any
-   computation; this already refutes Conjecture N2.
+   pointer increases strictly along arcs (Lemma C.1(1)). (In (a) and (c) Rule S alone already gives
+   $p(2)=p(5)$, resp. $p(1)=p(7)$; Rule T is needed only in (b) and (d).) So $\#58\notin\mathcal G^{2,0110}$,
+   without any computation; with Theorem F(2), also proved by hand, this already refutes Conjecture N2.
    [computer] The same conditions, applied by `rules.py orient` to all orientations: none of the 2048
    orientations of $\#58$ is a multitree with strictly increasing pointers along arcs that satisfies Lemma
    4A.12 on every cycle (exactly four are multitrees, as above). These conditions concern only the edges of
    the graph, so extra edges of the structure do not matter. For $\#65$, 20 of its 1024 orientations pass,
    so more is needed there; Corollary 4A.10 also uses the points, (I2) and Rule R. As they must, all 80 graphs
    that occur pass (`rules.py orient8`, `data/rules_orient8.log`).
-3. *A conjecture* [heuristic]. In the run of item 1, about 16.6 million cycles have three or four sources,
-   and in none of them do all the sources have different pointers. We conjecture that in every cycle of a
+3. *A conjecture* [heuristic]. In the first run of item 1, about 16.6 million cycles have three or four
+   sources, and in none of them do all the sources have different pointers. In the second run, about 14.2
+   million cycles have three to five sources, again with none. (In that run no cycle with five sources had
+   more than three distinct source pointers; review 5 found 11-cycles with five sources and four distinct
+   source pointers, two of them still equal, so this is not general.) We conjecture that in every cycle of a
    structure of $\mathcal K^{2,0110}$ two of the sources have the same pointer. Lemma 4A.12 is the case of two
    sources.
+4. *$\#65$ by hand, up to an enumeration* [proved; the list of orientations by computer]. Of the 1024
+   orientations of $\#65$, exactly 44 are multitrees, in 8 classes under the 8 automorphisms of $\#65$. In
+   each of them, each of the four 5-cycles has exactly two sources, and Rule T gives them the same pointer.
+   In 24 orientations (four classes) these equalities give the two ends of an arc the same pointer, against
+   Lemma C.1(1). In each of the other 20 there is a vertex $Z$ with two out-neighbours $a,b$, and arcs
+   $Z_1\to b$ and $Z_2\to a$ with $p(Z_1)=p(Z_2)=p(Z)$ by these equalities. By (I2), $J(a)$ and $J(b)$ are
+   disjoint. If $J(a)<J(b)$, then $p(Z_1)=p(Z)<p(a)<a<p(b)$, and Rule R gives an arc $Z_1\to a$; if
+   $J(b)<J(a)$, it gives $Z_2\to b$. In every case this arc makes a second directed path between two vertices,
+   against Lemma C.1(2). For example, take the orientation of $\#65$ in Theorem F(2). Rule T on the 5-cycles
+   $0\,1\,2\,3\,7$, $0\,1\,2\,5\,4$ and $7\,3\,2\,5\,6$ gives $p(0)=p(3)=p(5)$. At $Z=3$, with $a=2$, $b=7$,
+   $Z_1=0$ and $Z_2=5$, Rule R gives $0\to2$, a second path besides $0\to1\to2$, or $5\to7$, besides
+   $5\to6\to7$. `rules.py hand65` prints the reason for each of the 44 orientations, one line each
+   (`data/rules_hand65.log`). Extra edges of the structure do not matter: Rules R and T need only the arcs
+   named, and a sub-digraph of a multitree is a multitree. This is a third proof that
+   $\#65\notin\mathcal G^{2,0110}$. It uses Lemmas C.1, C.4, 4A.6 and 4A.8 and a list of 44 lines, each
+   checkable by hand, but no SAT solver and not $C_5$.
+
+**Four-chromatic subgraphs of $\mathrm{Sh}_2(9)$.** Since $\chi(\mathrm{Sh}_2(N))=\lceil\log_2N\rceil$,
+$\mathrm{Sh}_2(9)$ is the smallest $4$-chromatic $\mathrm{Sh}_2(N)$. It is not special (Theorem C), so it is not in
+$\mathcal G^{2,0110}$. What matters for Theorem A(1) is whether its $4$-chromatic *subgraphs* are, and some of
+them are special. With (I0) and (I2) alone, `rules.py shift 9 none` finds a $4$-chromatic subgraph with 25
+vertices and 56 edges that has a representation (`data/shift9_rules_none.log`; the script re-checks the graph
+and the representation with independent code). Such a graph is special: two directed paths with the same
+ends would split at some vertex into two out-neighbours whose intervals are disjoint by (I2), but both
+contain the interval of the common end by (I0).
+
+**Theorem G [proved, computer-assisted: Theorem F(1) and 33 stored 3-colourings; for item 2, Lemmas C.1,
+C.4, 4A.6 and 4A.7 with a SAT check on 11 vertices; Computation 4A.14 checks item 2 again].** No
+$4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ lies in $\mathcal G^{2,0110}$. More precisely:
+1. every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ contains the graph $K$ below, with 19 vertices and 33
+   edges, and $K$ contains a copy of $\#65$;
+2. $K$ also contains a graph $L$ with 11 vertices and 16 edges that has no representation satisfying the
+   conditions on sets of at most 4 vertices. So these conditions already exclude every $4$-chromatic subgraph
+   of $\mathrm{Sh}_2(9)$, although they do not exclude $\#65$ (Remark 4A.11(1)).
+
+Write $ab$ for the vertex $(a,b)$ of $\mathrm{Sh}_2(9)$, so that the edges are the pairs $ab$-$bc$ with
+$a<b<c$. Then
+- $K$: 01-12 01-13 01-14 01-15 13-34 13-35 13-36 13-37 14-45 14-46 14-47 15-56 15-57 23-34 23-35 23-36 23-37
+  24-45 24-46 24-47 25-56 25-57 34-45 34-46 34-47 35-56 35-57 37-78 45-56 45-57 47-78 57-78 67-78;
+- $L$: 13-34 13-35 23-34 23-35 23-37 24-45 24-47 34-45 34-47 35-56 35-57 37-78 45-56 45-57 47-78 57-78.
+
+The independent verification (`notes/independent_verification_sh9.md`) found $K$ and $L$; we reproduced
+both with our own code.
+
+*Proof.* (1) An edge $e$ of $\mathrm{Sh}_2(9)$ lies in every $4$-chromatic subgraph iff
+$\mathrm{Sh}_2(9)-e$ is 3-colourable. Indeed, a subgraph without $e$ is a subgraph of $\mathrm{Sh}_2(9)-e$, and
+$\mathrm{Sh}_2(9)-e$ is itself such a subgraph. For each of the 33 edges of $K$,
+`data/sh9_forced_colourings.json` stores a 3-colouring of the 36 vertices under which that edge is the only
+monochromatic edge of $\mathrm{Sh}_2(9)$. `forced_edges.py check` verifies all 33 without a solver
+(`data/sh9_forced_check.log`). For each of the other 51 edges, $\mathrm{Sh}_2(9)-e$ is not 3-colourable (SAT,
+`forced_edges.py find 9`); this is not used. The map $0\mapsto01$, $1\mapsto14$, $2\mapsto45$, $3\mapsto34$,
+$4\mapsto15$, $5\mapsto56$, $6\mapsto35$, $7\mapsto13$ sends the ten edges $01,04,07,12,23,25,37,45,56,67$ of
+$\#65$ to the edges 01-14, 01-15, 01-13, 14-45, 34-45, 45-56, 13-34, 15-56, 35-56, 13-35 of $K$. So every
+$4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ contains a copy of $\#65$. Since $\mathcal G^{2,0110}$ is closed
+under subgraphs, Theorem F(1) gives the theorem.
+
+(2) The conditions on 4 vertices need no computation. Each of the six forbidden configurations with 4
+vertices is a path $a$–$Z$–$b$–$Z'$ with arcs $Z\to a$, $Z\to b$, $Z'\to b$ that satisfy the hypothesis of
+Rule R, while $Z'\to a$ is not an arc. In four of them $p(Z')\ge p(a)$, so the arc $Z'\to a$ that Rule R
+forces is impossible by Lemma C.1(1). In the other two it would give $Z$ and $Z'$ the two common
+out-neighbours $a,b$, although $p(Z)\ne p(Z')$, against Rule S (`rules.py six`, `data/rules_six.log`). The
+hypotheses of Rule R concern only these three arcs and the order, so extra edges of a structure do not help.
+So the conditions on at most 4 vertices, namely (I0), (I2) and no placement of the six configurations, hold
+for every graph in $\mathcal G^{2,0110}$ by Lemmas C.1, C.4, 4A.6 and 4A.7 alone, all proved by hand. (By
+Computation 4A.4 they are also exactly the sub-realizability of every set of at most 4 vertices.)
+
+$L\subseteq K$ by inspection. Number the vertices of $L$ as 13, 23, 24, 34, 35, 37, 45, 47, 56, 57, 78 $\mapsto$
+$0,\dots,10$, as `forced_edges.py check` prints. With the option 4, `rep5.py graph` finds no representation of
+$L$ that satisfies (I0) and (I2) and contains no placement of the six configurations. So
+$L\notin\mathcal G^{2,0110}$. In the host-graph setting of Corollary 4A.10, `rules.py graph` with Rules R and
+S also finds no host graph on $V(L)$ that contains $L$ and has a representation satisfying (I0), (I2), R and
+S. Neither rule suffices alone (`data/sh9_L_checks.log`). Every $4$-chromatic subgraph $F$ of
+$\mathrm{Sh}_2(9)$ contains $L$ by (1), and a representation of $F$ satisfying these conditions would restrict
+to one of $L$. $\square$
+
+Through $\#65$, Theorem G inherits each of the three proofs of Theorem F(1), including the one by hand up to
+a list of 44 orientations (Remark 4A.13(4)); the only further input is the 33 colourings, each of which can
+be checked by hand. Computation 4A.14 checks item 2 in two more ways, which do not use $K$.
+
+**Computation 4A.14 [computer]** (item 2 of Theorem G, without $K$; by item 2 of its proof, this too uses no
+$C_5$). Let $F'$ be a $4$-critical subgraph of a $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$. It has minimum degree at least $3$, since a vertex of degree
+at most $2$ could be coloured after the others, and every representation of the larger graph restricts to
+$F'$. Two searches show that no such $F'$ satisfies the conditions on 4 vertices.
+
+*First search.* `rep5.py shift 9 3 4` uses the encoding of Computation 4A.4. It has one variable for each of
+the 84 edges of $\mathrm{Sh}_2(9)$, saying whether the edge is in $F'$, and a representation of all 36
+vertices. Its clauses say:
+- every vertex that meets an edge of $F'$ meets at least 3;
+- the representation satisfies (I0) and (I2) on the edges of $F'$;
+- no placement of the six forbidden configurations with 4 vertices has all its edges in $F'$.
+
+Each forbidden configuration has an edge at every vertex, so a placement whose edges all lie in $F'$ uses only
+vertices of $F'$. The other vertices of $\mathrm{Sh}_2(9)$ need a pointer and a point each, for example two new
+points above all others; the $72$ positions of the order encoding always suffice. $4$-chromaticity is imposed
+lazily. Whenever the solver proposes an $F'$, the script computes a proper 3-colouring of $F'$ if there is
+one, extends it greedily to all 36 vertices, and adds the clause "$F'$ contains an edge whose ends have the
+same colour". Every $4$-chromatic $F'$ satisfies all these clauses. After 3 205 colourings the clauses are
+unsatisfiable (about 4 minutes, `data/shift9_rep5_4vertex.log`). With (I0) and (I2) alone a $4$-chromatic
+subgraph does have a representation (above), so the six configurations do the work.
+
+*Second search.* `rules.py shift 9 RS` uses neither $C_5$ nor the forbidden configurations. As in
+Corollary 4A.10, it has one variable for each of the 630 pairs of vertices of $\mathrm{Sh}_2(9)$, saying
+whether the pair is an edge of the host graph, one for its orientation, and a representation of all 36
+vertices. Its clauses say that the host edges satisfy (I0) and (I2) and that every four vertices satisfy
+Rules R and S. The edge variables of $F'$, the degree clauses and the loop over 3-colourings are as in the
+first search, with $F'$ contained in the host graph. Vertices of $\mathrm{Sh}_2(9)$ outside $F'$ can be
+isolated in the host graph, where no clause constrains them. After 3 542 colourings the clauses are
+unsatisfiable (about 17 minutes, `data/shift9_rules_RS.log`). The same search without Rules R and S,
+`rules.py shift 9 none`, finds the 25-vertex graph above.
+
+The independent verification reproduced both kinds of search with its own encoding (precedence variables
+instead of integer positions, the closure checked directly instead of the forbidden list) and three SAT
+solvers, for 4 and for 5 vertices: all runs are unsatisfiable.
+
+**Proposition 4A.15 [proved; item 1 uses Proposition 4A.9, which is computer-checked].** Let $D$ be a
+nest-representable digraph (Lemma C.5), with intervals $J(v)=[l_v,r_v]$. Since conditions (a) and (b) of
+Lemma C.5 are strict inequalities, we may assume that the $2|V(D)|$ endpoints are pairwise distinct. Let
+$\delta>0$ be the least gap between them, and choose distinct numbers $0<\varepsilon_a<\delta/2$, one for each
+vertex $a$ of $D$. Give the vertex $(a,b)$ of the line digraph $L(D)$ the pointer $l_b$ and the point
+$r_b+\varepsilon_a$. This is a representation of $L(D)$, the orientation of its edges by nesting is that of
+the line digraph, and with $L(D)$ as host graph it satisfies (I0), (I2) and Rules R, S and T. Consequently:
+1. for every set of at most 4 vertices of $L(D)$, the configuration lies in $C_4$; so every subgraph of $L(D)$
+   satisfies the conditions of Theorem G(2) and of both searches of Computation 4A.14;
+2. for every $k$, some $k$-chromatic subgraph of some $\mathrm{Sh}_2(N)$ satisfies these conditions. So they
+   cannot, even together with Rule T, extend Theorem G to every $N$. By Theorem G, the least such $N$ for
+   $k=4$ is at least $10$. For the conditions of Theorem G(2) alone it is exactly $10$ (Section 8).
+
+*Proof.* The points $r_b+\varepsilon_a$ are distinct: for $b\ne b'$ they differ by more than
+$\delta-\delta/2>0$, and for $b=b'$, $a\ne a'$ they differ by $\varepsilon_a-\varepsilon_{a'}\ne0$. No pointer
+$l_b$ equals a point, since $|l_b-r_c|\ge\delta>\varepsilon_a$. The edges of $L(D)$ are the pairs
+$(a,b)$, $(b,c)$ with $b\to c$ in $D$, so $l_b<l_c$ and $r_b-r_c\ge\delta$. Hence
+$l_b<l_c<r_c+\varepsilon_b<r_b+\varepsilon_a$: the interval of $(b,c)$ is strictly inside that of $(a,b)$.
+This is (I0), with the arc $(a,b)\to(b,c)$ of the line digraph. (I2): the out-neighbours of $(a,b)$ are the
+vertices $(b,c)$ with $c$ an out-neighbour of $b$. For two of them, $J(c)$ and $J(c')$ are disjoint by (b),
+say $r_c<l_{c'}$, and then $r_c+\varepsilon_b<l_{c'}$. Rule R: suppose $Z\to A$, $Z\to B$ and $Z'\to B$ are
+arcs of $L(D)$, and write $Z=(z,y)$. Then $A=(y,c)$ and $B=(y,c')$, and $Z'$, an in-neighbour of $B$, is an
+arc $(z',y)$ into $y$. So $Z'\to A$ is an arc, whatever the positions. Rules S and T: two vertices with a
+common out-neighbour $(y,c)$ are arcs into $y$, so both have the pointer $l_y$.
+
+(1) By Proposition 4A.9, the configuration of every set of at most 4 vertices, with the edges of $L(D)$, lies in
+$C_4$. For a subgraph, the configuration has fewer edges, so it is sub-realizable; and (I0), (I2) hold on its
+edges. For the second search, $L(D)$ itself is the host graph.
+
+(2) As in the proof of Lemma C.5(3), take $H\in\mathcal K^{2,0110}$ with $\chi(D_H)>2^{k-1}$. Then $D_H$ is
+nest-representable (Lemma C.5(1)), and $L(D_H)$ is a subgraph of $\mathrm{Sh}_2(|U|)$ (Remark C.3) of
+chromatic number at least $k$. Deleting vertices one at a time gives a $k$-chromatic subgraph, which
+satisfies the conditions by (1). $\square$
+
+**Remark 4A.16** [computer; the last sentence is heuristic]. `rules.py line 2 300 45` builds 300 random
+structures $H$ and the representation of Proposition 4A.15 for $L(D_H)$ (33 vertices on average). It finds no
+failure of (I0), (I2), R, S or T (`data/rules_line.log`). It also checks every set of 4 or 5 vertices that
+induces no isolated vertex, which is enough because no minimal forbidden configuration has an isolated vertex.
+All of them are sub-realizable in $C_5$: 1004 of the 272 436 five-vertex sets are not exactly in $C_5$, but
+each is contained in a configuration of $C_5$ with the same order type. Lemma 4A.12 holds on the 355 cycles of
+length at most 8 with two sources. A larger run, `rules.py line 7 1000 70` (1000 structures, $L(D_H)$ with 47
+vertices on average, about 3 million sets of 5 vertices), gives the same picture (`data/rules_line_large.log`).
+So, with this representation, these line digraphs pass the whole 5-vertex test of Section 4A. This agrees with the earlier test of Conjecture L (Section 7, `line_probe.py`).
+It suggests that tests on 5 vertices cannot extend Theorem G to every $N$ either.
 
 ## 5. Proposition D: a ZFC positive case
 
@@ -1017,7 +1226,8 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   $\mathcal K^{3,011010}$, 3000 samples found only the $7$-cycle and nothing containing a $5$-cycle, and
   $\mathcal K^{3,010110}$ behaves the same way, which suggests that some nested classes with $n=3$ have no
   $5$-cycles.
-- [computer for the 80 graphs found; the four missing ones are settled by Theorem F] `special8.py` (exact
+- [computer for the 80 graphs found, with stored witnesses, `special8_witness.py`; the four missing ones are
+  settled by Theorem F] `special8.py` (exact
   subgraph tests with `fastmatch.py`, which agrees with networkx VF2 on random instances,
   `fastmatch.py selftest`). There are 85 connected, non-bipartite, triangle-free graphs on
   8 vertices; 84 are special, the exception being the Wagner graph (the circulant $C_8(1,4)$). Five runs on
@@ -1039,8 +1249,11 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   it (Remark 4A.11(3)): ten of the nineteen never occur, eight occur in larger structures, and one is open.
 - [computer] Section 4A: `closure.py` (the closure $C_k$), `closure_forbidden.py` (the 48 minimal
   forbidden configurations), `rep5.py` (5-admissible representations: two encodings, and the search in
-  $\mathrm{Sh}_2(N)$), `special8_rep5.py`, `closure_sound.py`, `config_witness.py`, `rules.py` (Rules R, S,
-  T, Corollary 4A.10, Lemma 4A.12 and Remarks 4A.13), `line_preimages.py`.
+  $\mathrm{Sh}_2(N)$ of Theorem G), `special8_rep5.py`, `special8_witness.py` (stored witnesses for Theorem
+  F(4)), `closure_sound.py`, `config_witness.py`, `rules.py` (Rules R, S, T, Corollary 4A.10, Lemma 4A.12,
+  Remarks 4A.13, the search of Theorem G without the closure, and Proposition 4A.15 with Remark 4A.16),
+  `forced_edges.py` (the 33 forced edges of Theorem G, stored colourings, and the search for $N=10$ of
+  Section 8), `line_preimages.py`.
 - [heuristic] `line_probe.py 2 1500 150 60` tests Conjecture L against the 5-vertex test: for 1500 random
   structures $H$, the 189 non-bipartite components of $L(D_H)$ with at most 60 vertices all have
   5-admissible representations (`data/line_probe.log`). A failure would have refuted Conjecture L; passing
@@ -1064,12 +1277,28 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   four of the $84$ connected non-bipartite special graphs with $8$ vertices.
 - The previous version also conjectured $\mathcal G^{2,0101}=\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Conjecture C2).
   Review 2 refuted it with the graph $B$ of Section 7.
-- By Theorem F, $\mathcal G^{2,0110}$ misses special members of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$, so the failure of
-  $Q^*_{4,\mathrm{Sh}}(2,0110)$, and with it the consistency of a negative answer to #62, is a real possibility.
-  It would need a $4$-chromatic analogue of Theorem F for every $N$: no $4$-chromatic subgraph of
-  $\mathrm{Sh}_2(N)$ lies in $\mathcal G^{2,0110}$. The $5$-vertex test of Section 4A is a necessary condition that
-  can be run on subgraphs of $\mathrm{Sh}_2(N)$ (`rep5.py shift N 3`), but only for one $N$ at a time, and
-  passing it does not imply membership.
+- By Theorem F, $\mathcal G^{2,0110}$ misses special members of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$, and by Theorem G
+  it misses every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$. The failure of $Q^*_{4,\mathrm{Sh}}(2,0110)$ is the
+  same statement for every $N$: no $4$-chromatic subgraph of $\mathrm{Sh}_2(N)$ lies in $\mathcal G^{2,0110}$.
+  A proof of it would give, by Theorem A(1), the consistency of a negative answer to #62. Nothing proved here excludes this, and nothing proves it
+  beyond $N=9$. It would refute Conjecture L, which by the proof of Lemma C.5(3) puts a $4$-chromatic subgraph
+  of some $\mathrm{Sh}_2(N)$ into the class. Local conditions cannot prove it: the conditions on at most 4
+  vertices, and Rules R, S and T, are preserved by line digraphs (Proposition 4A.15), and in random tests so
+  are the conditions on 5 vertices (Remark 4A.16). The short proof of Theorem G does not carry over to $N=10$.
+  No edge of $\mathrm{Sh}_2(10)$ lies in every $4$-chromatic subgraph (`forced_edges.py find 10`,
+  `data/sh10_forced.log`). There is also a $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$, with 38 vertices
+  and minimum degree $3$, that contains no copy of $\#65$, $\#58$ or $L$ (`forced_edges.py avoid 10`,
+  `data/sh10_avoid.log`; the script re-checks it with independent code). The conditions on 4 vertices do
+  not exclude every $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$: `data/sh10_4vertex_example.json` stores
+  one with 34 vertices and 77 edges, together with a representation that satisfies (I0) and (I2) and in which
+  every set of at most 4 vertices is sub-realizable. `rep5.py checkrep data/sh10_4vertex_example.json 4`
+  checks this directly, without a solver (`data/sh10_4vertex_checks.log`). Review 6 found the graph with its
+  own encoding. So, for the conditions of Theorem G(2), the least $N$ in Proposition 4A.15(2) is exactly
+  $10$. This graph contains a copy of $\#65$, so it is not in the class (Theorem F(1)). It has no
+  $5$-admissible representation (`rep5.py graph`), and no representation that satisfies Rules R and S with
+  any host graph (`rules.py graph ... RS`). Whether some $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$ passes
+  the conditions on 5 vertices, or Rules R and S, is not decided here. A positive answer to either would not
+  put it in the class; a negative answer would extend Theorem G to $N=10$.
 - Remark 4A.13(3): in every cycle of a structure of $\mathcal K^{2,0110}$, do two of the sources have the same
   pointer? Lemma 4A.12 proves it for cycles with two sources.
 - The classes with $n\ge3$: Section 7 suggests that some nested classes with $n=3$ have no $5$-cycles, so

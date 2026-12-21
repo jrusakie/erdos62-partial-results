@@ -4,8 +4,8 @@ proof.md, Sections 4A and 7.  The closure C_4 has 977 configurations with 4 vert
 `closure_sound.py 0 20000` sees 960 of them.  For the other 17 this script rebuilds a structure from a
 stored sequence of amalgamations ('+', x) = H +_x H and ('*', y) = H *_y H, and checks that the stored
 vertices have the configuration (exactly, or for the last one up to an extra edge).  Configurations are
-(npts, V, E) as in closure.py.  The first five were candidates for new forbidden configurations; they
-are not forbidden.
+(npts, V, E) as in closure.py.  Some of them are among the nineteen 4-vertex configurations that the
+earlier random sampling had never seen (proof.md, Remark 4A.11(3)).
 Usage: config_witness.py
 """
 import sys

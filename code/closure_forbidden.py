@@ -6,7 +6,8 @@ configuration that is not sub-realizable occurs in no structure, and neither doe
 the same order type and more edges.  This script lists, for every order type with 2 to 5 vertices, the
 edge-minimal configurations that are not sub-realizable, and keeps those that are not already excluded
   - by (I0) edges only between strictly nested intervals (Lemma C.1(1)),
-  - by (I2) disjoint intervals for out-neighbours (Lemma C.4), or by (I1)/triangles, which follow,
+  - by (I2) disjoint intervals for out-neighbours (Lemma C.4), or by the multitree property or triangles,
+    which follow (forbidden_filter.py),
   - (for 5 vertices) by a 4-vertex sub-configuration that is not sub-realizable.
 For 2 and 3 vertices the list is empty, so (I0), (I2) and the 4- and 5-vertex lists together say exactly
 which representations are 5-admissible (rep5.py).

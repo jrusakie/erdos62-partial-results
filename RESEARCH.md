@@ -159,8 +159,69 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
    untouched. [heuristic] A probe in that direction (`line_probe.py 2 1500 150 60`, `data/line_probe.log`):
    for 1500 random structures H, the 189 non-bipartite components of L(D_H) with at most 60 vertices all
    have 5-admissible representations, consistent with Conjecture L (a failure would have refuted it).
-   Open: whether the 5-vertex test excludes all 4-chromatic subgraphs of Sh_2(9)
-   (`rep5.py shift 9 3`, CEGAR over 3-colourings).
+   Open at that point: whether the 5-vertex test excludes all 4-chromatic subgraphs of Sh_2(9)
+   (`rep5.py shift 9 3`, CEGAR over 3-colourings). Answered in item 13.
+
+13. **Theorem G and a third proof for #65 (after review 4, same day).**
+   - The search `rep5.py shift 9 3` (5-vertex test, all 48 configurations), started before review 4 in an
+     equivalent scratch copy, ended UNSAT after 8 330 colourings (82 minutes): no 4-chromatic subgraph of
+     Sh_2(9) passes. We then tried the 4-vertex conditions alone, i.e. only the six 4-vertex configurations
+     derived from C_4 (`rep5.py shift 9 3 4`): UNSAT as well, after 3 205 colourings, in 4 minutes. This is
+     Theorem G (proof.md, Section 4A).
+   - Why this is not the old mistake of item 12. There, ten 4-vertex configurations taken from sampling were
+     assumed forbidden, and five of them later turned out to occur. Now the six configurations come from the
+     closure, which over-approximates every structure (Lemma 4A.1). Earlier runs with weaker lists found
+     4-chromatic subgraphs: with five of the six configurations (all but
+     (8,((2,3),(4,5),(0,6),(1,7)),((0,2),(1,2),(1,3)))), a 30-vertex one; with (I0) and (I2) alone, a 25-vertex
+     one (`rules.py shift 9 none`, re-checked by independent code: not 3-colourable, valid representation,
+     special). So the decisive condition is that sixth configuration. Rules R and S exclude it together.
+     Call its vertices v0, …, v3 in the order of their points: then v2→v0, v2→v1, v3→v1 and
+     p(v2) < p(v3) < v0 < p(v1), so Rule R would force the arc v3→v0, and then v2 and v3 would have two
+     common out-neighbours with different pointers, against Rule S.
+   - Second proof of Theorem G, without the closure: `rules.py shift 9 RS` (host edges free; only (I0), (I2)
+     and Rules R and S) is UNSAT after 3 542 colourings, in 17 minutes (`data/shift9_rules_RS.log`). This was
+     expected: by Proposition 4A.9 a solution of this search would give one of the first search. But it uses
+     only Lemmas C.1, C.4, 4A.6 and 4A.7, all proved by hand, and not C_5.
+   - #65 by hand, up to an enumeration (proof.md, Remark 4A.13(4); `rules.py hand65`). #65 has 44 multitree
+     orientations in 8 classes under its 8 automorphisms. Rule T on the four 5-cycles kills 24 of them (equal
+     pointers at the ends of an arc). Each of the other 20 has a vertex Z with out-neighbours a, b and two
+     vertices with Z's pointer, one pointing to a and one to b; whichever of J(a), J(b) comes first, Rule R
+     forces an arc that creates a second directed path. The full Lemma 4A.12 adds nothing here: with it,
+     exactly the same 20 orientations survive.
+   - Review 4 (notes/independent_review_4.md): no mathematical error, 13 minor points, all handled; among
+     them stored witnesses for the 80 graphs of Theorem F(4) (`special8_witness.py`) and explicit multitree
+     orientations for #58 and #65 (Theorem F(2) is now proved by hand).
+
+14. **The short proof of Theorem G, and what it does not show (same day).**
+   - The independent verification of the Sh_2(9) search (notes/independent_verification_sh9.md) confirmed
+     Theorem G with its own encoding, and noticed that its shortened colouring cuts became single edges.
+     These are the 33 edges e with Sh_2(9) − e 3-colourable, which lie in every 4-chromatic subgraph. They
+     form a graph K with 19 vertices that contains #65. So Theorem G is a corollary of Theorem F plus 33
+     colourings. We reproduced this (`forced_edges.py`, stored colourings), and review 6 found the same fact
+     independently with two SAT searches. K also contains an 11-vertex graph L that the 4-vertex conditions
+     exclude; review 6 observed that each of the six 4-vertex configurations violates Rule R with (I0) or
+     with Rule S (`rules.py six`), so this part needs no C_5 either.
+   - N = 9 is special: no edge of Sh_2(10) is forced (`forced_edges.py find 10`), and Sh_2(10) has a
+     4-chromatic subgraph (38 vertices) with no copy of #65, #58 or L (`forced_edges.py avoid 10`).
+     Review 6's own search found a 4-chromatic subgraph of Sh_2(10) with 34 vertices and a representation
+     that passes the 4-vertex conditions; it is stored with its representation in
+     data/sh10_4vertex_example.json and checked without a solver (`rep5.py checkrep ... 4`). So for the
+     4-vertex conditions the least N is exactly 10. That graph contains #65, has no 5-admissible
+     representation and none satisfying Rules R and S with a host graph (data/sh10_4vertex_checks.log).
+     Whether the 5-vertex conditions, or Rules R and S, exclude every 4-chromatic subgraph of Sh_2(10) is not
+     decided.
+   - A limit of the method (proof.md, Proposition 4A.15). Giving the vertex (a,b) of a line digraph L(D) the
+     pointer of b and a point just right of b's point yields a representation that satisfies (I0), (I2) and
+     Rules R, S and T: in a line digraph, two vertices with a common out-neighbour are arcs into the same
+     vertex, so they get the same pointer, and the conclusion of Rule R is automatic. By Proposition 4A.9 the
+     4-vertex conditions then hold, so, as in Lemma C.5(3), some 4-chromatic subgraph of some Sh_2(N) passes
+     them. With this representation, the line digraphs of 1300 random structures also passed the whole
+     5-vertex test (`rules.py line`, Remark 4A.16). So the negative route of item 12 cannot be completed by
+     local tests, and Theorem G says nothing about large N. This agrees with Conjecture L, which would close
+     that route.
+   - Reviews 5 and 6 (notes/independent_review_5.md, notes/independent_review_6.md): no mathematical error.
+     Review 5 found one empirical sentence of Remark 4A.13(3) false in general (cycles with five sources and
+     four distinct pointers exist); it is corrected.
 
 ## Status checks before submission (2026-12-21, first check)
 
@@ -191,6 +252,18 @@ published submission on #62; mathmining.xyz still has only the title and topic o
   All handled; novelty judged "modest but real". See `notes/independent_review_2.md`.
 - Review 3 (fresh subagent; Lemma C.5 with the parts it depends on and `interval_rep.py`): correct with
   touch-ups, all applied. See `notes/independent_review_3.md`.
+- Re-implementation of C_5 (fresh subagent; definitions only): the same sets with four methods. See
+  `notes/independent_reimplementation_C5.md`.
+- Review 4 (fresh subagent; Section 4A and its code): no mathematical error; 13 minor points, all handled. See
+  `notes/independent_review_4.md`.
+- Review 5 (fresh subagent; Rule T, Proposition 4A.9, Corollary 4A.10, Lemma 4A.12, #58 by hand): no serious
+  issue; three minor points (one false empirical sentence, two about what a check tests), all handled. See
+  `notes/independent_review_5.md`.
+- Verification of Theorem G (fresh subagent; own encoding, three solvers): confirmed; found the 33 forced
+  edges. See `notes/independent_verification_sh9.md`.
+- Review 6 (fresh subagent; Theorem G, Computation 4A.14, Remark 4A.13(4), Sections 0 and 8): no
+  mathematical error; found the #65 shortcut independently; suggested deriving the 4-vertex conditions from
+  Rules R and S. All points handled. See `notes/independent_review_6.md`.
 
 ## Working ideas (not proved)
 
@@ -201,5 +274,7 @@ published submission on #62; mathmining.xyz still has only the title and topic o
 3. Conjecture C2: G^{2,0101} = Age(Sh_2(ω)). **Refuted by review 2** (item 11).
 4. G^{2,0110} is a proper subclass of the special graphs that misses even special members of
    Age(Sh_2(ω)) (Theorem F, item 12). So the failure of Q*_{4,Sh}(2,0110), which would give the
-   consistency of a negative answer to #62 by Theorem A(1), is a live possibility. It would need the
-   4-chromatic analogue of Theorem F for all N, which a computation can only check one N at a time.
+   consistency of a negative answer to #62 by Theorem A(1), is a live possibility. Theorem G (item 13) is
+   the case N = 9: no 4-chromatic subgraph of Sh_2(9) lies in the class. The failure of Q*_{4,Sh}(2,0110)
+   needs the same for every N. Item 14 shows that local tests cannot establish it, and the evidence there
+   agrees with Conjecture L, which would refute it.

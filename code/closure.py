@@ -97,6 +97,9 @@ def successors(conf, k):
     for py in pchoices:
         for g in range(npts + 1):
             qy = g - 0.5
+            # qy == py would be a phantom whose two new points lie in the same gap g.  Definition 4A.0
+            # allows it, but then M = [pi, eta) contains no point, the blocks are W < T^1 < T^0, and the
+            # result is c +_g c with the copies swapped, which rule (E) already produces.
             if qy <= py: continue
             V, E = oneedge(conf, py, qy, None)
             out |= restrictions(V, E, k)

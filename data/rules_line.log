@@ -1,0 +1,18 @@
+line digraphs L(D_H) of random structures (seed 2):
+  structures: 300
+  vertices of L(D_H): 9911
+  (I0) fails: 0
+  (I2) fails: 0
+  pointer = point: 0
+  R violations: 0
+  S violations: 0
+  T violations: 0
+  4-sets: 106205
+  4-sets not exactly in C_5: 0
+  4-sets not sub-realizable: 0
+  5-sets: 272436
+  5-sets not exactly in C_5: 1004
+  5-sets not sub-realizable: 0
+  cycles with two sources: 355
+  ... with different source pointers: 0
+6 s
