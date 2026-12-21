@@ -4,3 +4,8 @@ glucose4: UNSAT in 67.7 s
 minisat22: UNSAT in 126.8 s
 cadical195: UNSAT in 52.3 s
 maplechrono: UNSAT in 44.2 s
+
+$ python code/resolve_cnf.py data/shift10_independent_k5.cnf.gz lingeling cadical153
+formula: 3856 variables, 368956 clauses
+lingeling: UNSAT in 280.6 s
+cadical153: UNSAT in 53.3 s

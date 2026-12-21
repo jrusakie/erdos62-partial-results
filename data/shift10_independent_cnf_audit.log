@@ -1,0 +1,31 @@
+$ .venv/bin/python code/audit_cnf.py
+3-core: 39 vertices, 112 edges
+variables reconstructed: 3856
+clauses in the header 368956; read 368956
+  A three-literal: 301340
+  A two-literal: 741
+  A unit: 39
+  B cut: 1395
+  C degree: 1150
+  D pattern: 64291
+pattern clauses by number of vertices: {2: 672, 3: 3450, 4: 18124, 5: 42045}
+FAILURES: none
+3.7 s
+
+$ .venv/bin/python code/audit_cnf.py selftest
+3-core: 39 vertices, 112 edges
+variables reconstructed: 3856
+clauses in the header 368960; read 368960
+  A three-literal: 301340
+  A two-literal: 741
+  A unit: 40
+  B cut: 1396
+  C degree: 1151
+  D pattern: 64292
+pattern clauses by number of vertices: {2: 673, 3: 3450, 4: 18124, 5: 42045}
+FAILURES: {'B cut': 1, 'D: sub-realizable': 1, 'A unit': 1, 'C degree': 1}
+  example B [1]
+  example Dsub [-1, -129, -1184, 239]
+  example A unit [-113]
+  example C [-1, 2, 3, 4]
+3.6 s

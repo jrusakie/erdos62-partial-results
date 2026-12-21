@@ -56,7 +56,7 @@ $ cd SOME_EMPTY_DIRECTORY && python code/independent/run_shift.py --N 10 --mode 
 13:42:06 FOUND after 996 iterations: |E(F)|=75, |V(F)|=35; saved ./sh10_k4.solution.json; total 134.6s
 13:42:06 CNF written: 3856 variables, 323275 clauses
 
-$ python code/independent/verify_solution.py sh10_k4.solution.json
+$ python code/independent/verify_solution.py data/sh10_independent_k4_runshift.json   (the solution file written by run_shift.py, sh10_k4.solution.json)
 F: 35 vertices, 75 edges; checking sets of size <= 4
 subgraph of Sh_2(10): ok
 representation axioms: ok

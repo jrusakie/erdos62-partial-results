@@ -237,13 +237,22 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
    - `rep5.py learntcheck` re-checks with our code every clause that the independent search learned (1395
      colouring cuts, 60 169 admissibility clauses) and the patterns it adds from the start. The 48 patterns
      with 4 or 5 vertices that it derived from C_5 are exactly our list `data/forbidden45.json`.
+   - Review 8 (notes/independent_review_8.md): correct, with minor issues. It reproduced `rep5.py lazyshift
+     10` line by line and wrote two checks now in the repository: `code/audit_cnf.py`, which checks all
+     368 956 clauses of the final formula of the independent search semantically, and the exhaustive test
+     `rep5.py encodingcheck` of our encoding. With them, the independent search rests only on C_5, the audit
+     and the solvers (six of them now).
    - Controls: with the 5-vertex conditions left out, both codes find a 4-chromatic subgraph of Sh_2(10) that
      passes the 4-vertex conditions (32 and 35 vertices), and both graphs are re-checked without a solver.
    - Earlier attempts at the same questions were too slow: Rules R and S with one colouring clause per
      iteration (1.4 s per colouring), and the same with 944 clauses added in advance, one for each minimal
      set of 2 or 3 edges whose removal leaves Sh_2(10) 3-colourable (10 s per iteration). What helped was
      adding several strong colouring clauses per iteration.
-RS_RESEARCH
+   - Rules R and S alone, in the host-graph version and without C_5, also exclude every 4-chromatic subgraph
+     of Sh_2(10): `rules.py shift 10 RS 6 1` is UNSAT after 378 iterations, in 51 minutes (`data/shift10_rules_RS.log`).
+     A first run of the same search, from a scratch script with its own random sequence, had ended UNSAT
+     after 378 iterations, in 49 minutes. So for N = 10 the host-graph rules suffice while the 4-vertex
+     conditions on the subgraph alone do not; by Proposition 4A.15 they no longer suffice for some larger N.
    - Theorem G now covers N <= 10. It still says nothing about large N (Proposition 4A.15), and N = 11 was
      not tried.
 
@@ -269,6 +278,12 @@ Fourth check, after Theorem G and Proposition 4A.15 (2026-12-21): erdosproblems.
 erdosproblemaday.com/problem/62 still OPEN · 1 attempt; the submissions page reports "656 received · 200
 published", none of the published ones on #62; mathmining.xyz has no gem or entry for problem 62 beyond its
 title and topic.
+
+Fifth check, after Theorem G(3) (2026-12-21): erdosproblems.com/62 shows Comments (0) and Proof claims (0)
+("No proof claims have been submitted yet"), no proof expositions, last edited 23 January 2026 (the static
+page no longer shows a "Currently working on" field); erdosproblemaday.com/problem/62 still OPEN · 1 attempt;
+the submissions page reports "689 received · 200 published", none of the published ones on #62;
+mathmining.xyz still has only the title and topic of problem 62.
 
 ## Reviews
 
@@ -298,6 +313,10 @@ title and topic.
   stored 34-vertex example): the proposition and the paragraph correct; one error in Remark 4A.16 (the script
   kept the pointers of H, which the proposition's hypothesis then excluded) and twelve minor points, all
   handled. See `notes/independent_review_7.md`.
+- Review 8 (fresh subagent; Theorem G(3), Computation 4A.17 and the code of both searches): correct, with
+  minor issues; a placeholder left in the text, a gap without effect in `learntcheck`, and wording. It wrote
+  the audit `code/audit_cnf.py` and the test `rep5.py encodingcheck`. All points handled. See
+  `notes/independent_review_8.md`.
 
 ## Working ideas (not proved)
 

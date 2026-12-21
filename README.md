@@ -66,7 +66,10 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
    For $\mathrm{Sh}_2(10)$ no edge is forced, and the conditions on four vertices are not enough: a stored
    34-vertex 4-chromatic subgraph passes them. The conditions on five vertices are enough. Two SAT searches,
    with separately written code and different encodings, find no 4-chromatic subgraph of $\mathrm{Sh}_2(10)$
-   that passes them, and our code checks every clause that the other search learned (Computation 4A.17).RS_README
+   that passes them; an audit written by a reviewer checks every clause of the second search's final formula
+   (Computation 4A.17).
+   A third search shows that the two rules proved by hand, imposed on a host graph, are enough too, without
+   the closure $C_5$.
 
    Theorem G covers the cases $N\le10$ of the statement "the $0110$ class contains no 4-chromatic subgraph of
    $\mathrm{Sh}_2(N)$". A proof of that statement for every $N$ would give, through Theorem A, the consistency
@@ -147,8 +150,11 @@ python3 -m venv .venv && .venv/bin/pip install networkx python-sat
 | `.venv/bin/python -W ignore code/rep5.py lazyshift 9` (about 10 seconds) | `UNSAT after 12 iterations (…): no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 has a 5-admissible representation` | control for `rep5.py lazyshift` |
 | `.venv/bin/python -W ignore code/rep5.py lazyshift 10 6 1 4` (about 4 minutes) | `FOUND after 163 iterations: 32 vertices, 68 edges` (checks of the graph in `data/sh10_lazyshift_k4.log`) | Section 8: without the 5-vertex configurations a graph is found |
 | `.venv/bin/python -W ignore code/rep5.py lazyshift 10` (about 30 minutes) | `UNSAT after 419 iterations (5653 colouring clauses, 14931 placement clauses): no 4-chromatic subgraph of Sh_2(10) with minimum degree >= 3 has a 5-admissible representation` | Theorem G(3), first search (Computation 4A.17) |
-| `.venv/bin/python code/resolve_cnf.py data/shift10_independent_k5.cnf.gz glucose4 minisat22 cadical195 maplechrono` (about 5 minutes) | `formula: 3856 variables, 368956 clauses` and four lines `… UNSAT in … s` | Theorem G(3): the final formula of the independent search |
+| `.venv/bin/python code/audit_cnf.py` (a few seconds) | `clauses in the header 368956; read 368956`, the counts of each kind, `FAILURES: none`; with `selftest`, the 4 appended invalid clauses are flagged | Theorem G(3): every clause of the final formula of the second search is valid |
+| `.venv/bin/python code/resolve_cnf.py data/shift10_independent_k5.cnf.gz glucose4 minisat22 cadical195 maplechrono lingeling cadical153` (about 10 minutes) | `formula: 3856 variables, 368956 clauses` and six lines `… UNSAT in … s` | Theorem G(3): the final formula of the second search |
+| `.venv/bin/python -W ignore code/rep5.py encodingcheck` (about 40 seconds) | `configurations of C_5 by (number of vertices, accepted): {(1, True): 1, (2, True): 5, (3, True): 53, (4, True): 977, (5, True): 27739}` and `forbidden configurations by (number of vertices, accepted): {(4, False): 6, (5, False): 42}` | Theorem G(3): the clauses of the first search are valid |
 | `cd /tmp && /path/to/.venv/bin/python /path/to/code/independent/run_shift.py --N 10 --mode lazy --maxk 5 --mindeg 1 --tag sh10_k5` (about 30 minutes) | `UNSAT after 1396 iterations: 1395 colouring cuts, 60169 admissibility clauses; …` | Theorem G(3), second search (`code/independent/README.md`) |
+| `.venv/bin/python code/rules.py shift 10 RS 6 1` (about 51 minutes, 3 GB of memory) | `UNSAT after 378 iterations: no 4-chromatic subgraph of Sh_2(10) with minimum degree >= 3 lies in a host graph with a representation satisfying (I0), (I2) and rules R, S` | Theorem G(3), third search: without $C_5$ |
 | `.venv/bin/python code/rep5.py learntcheck data/shift10_independent_k5.learnt.jsonl.gz 10` (about a second) | `3-core of Sh_2(10): 39 vertices, 112 edges`, `1395 colouring cuts, invalid: 0; 60169 admissibility clauses (…), invalid: 0`, the patterns line with all counts `0`, and `its 48 patterns with 4 or 5 vertices are the 48 configurations of data/forbidden45.json: True` | Theorem G(3): every clause that the second search learned is valid |
 | the same `run_shift.py` command with `--maxk 4 --tag sh10_k4` (about 2 minutes), then `.venv/bin/python code/rep5.py checkrep data/sh10_independent_k4_solution.json 4` | `FOUND after 996 iterations: \|E(F)\|=75, \|V(F)\|=35`; `checkrep`: `… sets of at most 4 vertices: 59535, not sub-realizable in C_5: 0` (with `5`: `384167`, `136`) | control for the second search (`data/sh10_independent_k4.log`) |
 | `.venv/bin/python -W ignore code/rules.py line 2 300 45` (a few seconds) | all failure and violation counts `0`, `5-sets not exactly in C_5: 1004`, `5-sets not sub-realizable: 0`, `... with different source pointers: 0` | Proposition 4A.15 and Remark 4A.16 |
@@ -159,7 +165,7 @@ The other scripts in `code/` are exploration tools; their outputs are in `data/`
 
 ## Reviews
 
-Seven independent reviews and two independent re-implementations were done by fresh AI instances (Claude
+Eight independent reviews and two independent re-implementations were done by fresh AI instances (Claude
 Opus 5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
 - Review 1 found one serious error, now fixed: Theorem A(1) needs $2^{\aleph_0}<2^{\aleph_1}$ in the
   ground model.
@@ -175,10 +181,14 @@ Opus 5.5), not by human mathematicians. Each received the text and code it neede
   one error in Remark 4A.16: the script did not use the representation that the proposition then described.
   The hypothesis of the proposition was relaxed so that the script's representation is a case of it, and
   the remark now reports what happens with the other choice.
+- Review 8 (Theorem G for $\mathrm{Sh}_2(10)$) found no error that affects the result. It reproduced our
+  search line by line and audited every clause of the second search's final formula; its audit
+  (`code/audit_cnf.py`) and an exhaustive test of our encoding (`rep5.py encodingcheck`) are now in the
+  repository. It also found a placeholder left in the text and asked for some wording to be made precise.
 - A re-implementation of the closure $C_5$ from the definitions gave the same sets with four methods.
 - A re-implementation of the search behind Theorem G, with its own encoding and three SAT solvers, confirmed
   it and found the 33 forced edges that give the short proof. Its code, in `code/independent/`, is the second
-  search behind Theorem G(3); our `rep5.py learntcheck` checks every clause it learned.
+  search behind Theorem G(3).
 
 Each review, and what was done about each point, is in [`notes/`](notes/).
 

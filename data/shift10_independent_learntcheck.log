@@ -1,5 +1,5 @@
 $ .venv/bin/python code/rep5.py learntcheck data/shift10_independent_k5.learnt.jsonl.gz 10
 3-core of Sh_2(10): 39 vertices, 112 edges
-1395 colouring cuts, invalid: 0; 60169 admissibility clauses (configurations not sub-realizable in C_5), invalid: 0
-code/independent/patterns.json, patterns by number of vertices: {2: 3, 3: 3, 4: 6, 5: 42} ; sub-realizable in C_5 or malformed: {2: 0, 3: 0, 4: 0, 5: 0}
+1395 colouring cuts, invalid: 0; 60169 admissibility clauses (configurations without isolated vertices, not sub-realizable in C_5), invalid: 0
+code/independent/patterns.json, patterns by number of vertices: {2: 3, 3: 3, 4: 6, 5: 42} ; sub-realizable in C_5, with an isolated vertex, or malformed: {2: 0, 3: 0, 4: 0, 5: 0}
 its 48 patterns with 4 or 5 vertices are the 48 configurations of data/forbidden45.json: True

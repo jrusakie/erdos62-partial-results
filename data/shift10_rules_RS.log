@@ -1,0 +1,7 @@
+$ .venv/bin/python code/rules.py shift 10 RS 6 1
+N=10, rules RS: 18510 variables, 10788503 clauses, built in 12 s
+6 random colourings per iteration, seed 1
+100 iterations, 1384 clauses 496 s
+200 iterations, 2717 clauses 1188 s
+300 iterations, 4052 clauses 1914 s
+UNSAT after 378 iterations: no 4-chromatic subgraph of Sh_2(10) with minimum degree >= 3 lies in a host graph with a representation satisfying (I0), (I2) and rules R, S 3049 s

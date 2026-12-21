@@ -35,6 +35,8 @@ Modes:
   placecheck FILE    control for lazyshift on a stored graph and representation (as for checkrep): the sets of 5
                      vertices with a placement of a 5-vertex forbidden configuration against those that are not
                      sub-realizable in C_5 (meaningful when no set of at most 4 vertices fails)
+  encodingcheck      control for the eager encoding (and so for the clauses of lazyshift): every configuration
+                     of C_5 is accepted and each of the 48 forbidden configurations is rejected
   learntcheck FILE N checks every clause in the record FILE (.jsonl or .jsonl.gz) of a search on Sh_2(N) by
                      code/independent/run_shift.py: each colouring cut against its 3-colouring, each
                      admissibility clause against C_5 (not sub-realizable), with this script's code
@@ -485,8 +487,11 @@ def learntcheck_mode(path, N):
     Sh_2(N) lies in the 3-core of Sh_2(N) (iterated deletion of vertices of degree < 3).  A 'cut' is valid
     if its colouring 3-colours the whole 3-core and every monochromatic edge of the 3-core is in the cut.
     An 'adm' clause is valid if its configuration (order type V of the vertices in 'order', edges E) is a
-    configuration of a representation and is not sub-realizable in C_5; then no 5-admissible representation
-    has these edges and this order type on these vertices, since adding edges keeps it not sub-realizable."""
+    configuration of a representation, every vertex meets an edge of E, and it is not sub-realizable in C_5.
+    Then, if F' contains these edges, these vertices are vertices of F', and no 5-admissible representation
+    of F' has this order type on them, since adding edges keeps a configuration not sub-realizable.  (The
+    search also places vertices of the 3-core outside F', so a clause with a vertex outside E would not be
+    justified by this argument.)  The patterns of code/independent/patterns.json are checked the same way."""
     import gzip
     sys.path.insert(0, HERE)
     from closure import load
@@ -521,13 +526,14 @@ def learntcheck_mode(path, N):
                 L = {r[0] for r in rep.values()}; R = [r[1] for r in rep.values()]
                 c = conf_of(rep, edges, vs)
                 ok = (len(set(vs)) == len(vs) <= 5 and set(vs) <= core and all(frozenset(e) in E for e in edges)
+                      and set(vs) == {v for e in edges for v in e}
                       and all(l < r for l, r in rep.values()) and len(set(R)) == len(R) and not (L & set(R))
                       and not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())))
                 badadm += not ok
             else: raise SystemExit('unknown record ' + line[:80])
     print(f'3-core of Sh_2({N}): {len(core)} vertices, {len(host)} edges')
-    print(f'{ncut} colouring cuts, invalid: {badcut}; {nadm} admissibility clauses (configurations not '
-          f'sub-realizable in C_5), invalid: {badadm}')
+    print(f'{ncut} colouring cuts, invalid: {badcut}; {nadm} admissibility clauses (configurations without '
+          f'isolated vertices, not sub-realizable in C_5), invalid: {badadm}')
     # the patterns that run_shift.py adds eagerly (those with at most 3 vertices) must not be sub-realizable
     pats = json.load(open(HERE + '/independent/patterns.json'))
     bad = {}; tot = {}; big = set()
@@ -536,16 +542,46 @@ def learntcheck_mode(path, N):
         L = {r[0] for r in rep.values()}; R = [r[1] for r in rep.values()]
         c = conf_of(rep, [tuple(e) for e in PE], list(range(k)))
         ok = (all(l < r for l, r in rep.values()) and len(set(R)) == k and not (L & set(R)) and c[0] == m
+              and set(range(k)) == {v for e in PE for v in e}
               and not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())))
         tot[k] = tot.get(k, 0) + 1; bad[k] = bad.get(k, 0) + (not ok)
         if k >= 4: big.add(c)
     print('code/independent/patterns.json, patterns by number of vertices:', dict(sorted(tot.items())),
-          '; sub-realizable in C_5 or malformed:', dict(sorted(bad.items())))
+          '; sub-realizable in C_5, with an isolated vertex, or malformed:', dict(sorted(bad.items())))
     ours = set()
     for npts, CV, CE in json.load(open(FORB)):
         ours.add(conf_of({i: tuple(CV[i]) for i in range(len(CV))}, [tuple(e) for e in CE], list(range(len(CV)))))
     print(f'its {len(big)} patterns with 4 or 5 vertices are the {len(ours)} configurations of data/forbidden45.json:',
           big == ours)
+
+def encodingcheck_mode():
+    """Control for the eager encoding (Computation 4A.4), whose clauses lazyshift reuses; suggested and first
+    written by review 8.  Every configuration of C_5, taken as a graph with exactly its edges and with its
+    order type fixed by assumptions, must be accepted by Model with all 48 forbidden configurations; each of
+    the 48 must be rejected.  Every clause of the encoding involves at most 5 vertices and only negative edge
+    literals, so the first part shows that no clause rejects a sub-realizable situation: the clauses are
+    valid for every 5-admissible representation."""
+    import gzip, io, contextlib
+    def accepted(k, m, CV, CE):
+        vs = list(range(k)); E = [tuple(sorted(e)) for e in CE]
+        with contextlib.redirect_stdout(io.StringIO()):
+            M = Model(vs, E, True, 0, require_all=True)
+        assert m <= M.K
+        assum = [M.G[((v, h), i)] if i <= CV[v][h] else -M.G[((v, h), i)]
+                 for v in vs for h in (0, 1) for i in range(1, M.K)]
+        S = Cadical153(bootstrap_with=M.cl); r = S.solve(assumptions=assum); S.delete()
+        return r
+    t0 = time.time(); res = {}
+    with gzip.open(CLOSURE, 'rt') as f:
+        for line in f:
+            m, CV, CE = json.loads(line)
+            key = (len(CV), accepted(len(CV), m, CV, CE)); res[key] = res.get(key, 0) + 1
+    print('configurations of C_5 by (number of vertices, accepted):', dict(sorted(res.items())))
+    fr = {}
+    for m, CV, CE in json.load(open(FORB)):
+        key = (len(CV), accepted(len(CV), m, CV, CE)); fr[key] = fr.get(key, 0) + 1
+    print('forbidden configurations by (number of vertices, accepted):', dict(sorted(fr.items())),
+          round(time.time() - t0), 's')
 
 def need65_mode():
     """Remark 4A.11(1)."""
@@ -582,6 +618,7 @@ if __name__ == '__main__':
     elif mode == 'checkrep': checkrep_mode(sys.argv[2], int(sys.argv[3]))
     elif mode == 'placecheck': placecheck_mode(sys.argv[2])
     elif mode == 'learntcheck': learntcheck_mode(sys.argv[2], int(sys.argv[3]))
+    elif mode == 'encodingcheck': encodingcheck_mode()
     elif mode == 'lazyshift': lazyshift_mode(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 6,
                                              int(sys.argv[4]) if len(sys.argv) > 4 else 1,
                                              int(sys.argv[5]) if len(sys.argv) > 5 else 5)

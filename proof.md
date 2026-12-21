@@ -94,7 +94,9 @@ Results of this document:
    exclude; these conditions follow from Rules R and S, proved by hand. Two SAT searches over all subgraphs
    confirm this without using the 33 edges. For $\mathrm{Sh}_2(10)$ no edge is forced, and the conditions on
    sets of 4 vertices no longer suffice (Section 8). Two SAT searches with independent code show that the
-   conditions on sets of 5 vertices do (Computation 4A.17).
+   conditions on sets of 5 vertices do; these come from the computed closure $C_5$, not from rules proved by
+   hand. A third search shows that Rules R and S, imposed on a host graph as in Corollary 4A.10, do too,
+   without $C_5$ (Computation 4A.17).
    Theorem G covers the cases $N\le10$ of the statement "no $4$-chromatic subgraph of $\mathrm{Sh}_2(N)$ lies
    in $\mathcal G^{2,0110}$". A proof of that statement for every $N$ would give, by Theorem A(1), the
    consistency of a negative answer to #62 relative to ZFC. But the conditions on 4 vertices, and Rules R,
@@ -110,12 +112,12 @@ condition provably fails, the negative answer to #62 is consistent (Theorem A(1)
 (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. The stronger conjecture that
 $\mathcal G^{2,0110}$ consists of *all* finite special graphs is false (Theorem F), and the class even omits
 special subgraphs of $\mathrm{Sh}_2(6)$ and every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ and of
-$\mathrm{Sh}_2(10)$ (Theorem G);
-whether it omits all $4$-chromatic subgraphs of $\mathrm{Sh}_2(\omega)$ is open. This is the question that
-matters for Theorem A(1): a proof that it does would give the consistency of a negative answer to #62, and a
+$\mathrm{Sh}_2(10)$ (Theorem G); whether it omits all $4$-chromatic subgraphs of $\mathrm{Sh}_2(\omega)$ is
+open. This is the question that matters for Theorem A(1): a proof that it does would give the consistency of a negative answer to #62, and a
 positive answer gives $Q^*_4(0101,0110)$ by Theorem B. Conditions on at most 4 vertices cannot show that it
 omits them all (Proposition 4A.15). For $\mathrm{Sh}_2(10)$ the conditions on sets of 4 vertices of the
-subgraph already fail (Section 8), while those on 5 vertices still succeed (Theorem G(3)).
+subgraph no longer suffice (Section 8), while those on 5 vertices, and Rules R and S with a host graph,
+still do (Theorem G(3)).
 
 ## 1. Notation and cited facts
 
@@ -982,16 +984,17 @@ contain the interval of the common end by (I0).
 
 **Theorem G [proved, computer-assisted: Theorem F(1) and 33 stored 3-colourings; for item 2, Lemmas C.1,
 C.4, 4A.6 and 4A.7 with a SAT check on 11 vertices; Computation 4A.14 checks item 2 again; item 3 is
-Computation 4A.17, which uses $C_5$].** No $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$, or of
+Computation 4A.17: two searches with $C_5$, and one with Lemmas C.1, C.4, 4A.6 and 4A.7 only].** No $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$, or of
 $\mathrm{Sh}_2(10)$, lies in $\mathcal G^{2,0110}$. More precisely:
 1. every $4$-chromatic subgraph of $\mathrm{Sh}_2(9)$ contains the graph $K$ below, with 19 vertices and 33
    edges, and $K$ contains a copy of $\#65$;
 2. $K$ also contains a graph $L$ with 11 vertices and 16 edges that has no representation satisfying the
    conditions on sets of at most 4 vertices. So these conditions already exclude every $4$-chromatic subgraph
    of $\mathrm{Sh}_2(9)$, although they do not exclude $\#65$ (Remark 4A.11(1));
-3. no $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$ has a $5$-admissible representation, so none lies in
-   $\mathcal G^{2,0110}$ (Corollary 4A.3). Here no edge is forced, and the conditions on 4 vertices are not
-   enough (Section 8).
+3. no $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$ has a $5$-admissible representation, or a representation
+   that satisfies (I0), (I2) and Rules R and S with a host graph as in Corollary 4A.10. So none lies in
+   $\mathcal G^{2,0110}$ (Corollary 4A.3, or the argument of Corollary 4A.10). Here no edge is forced, and the
+   conditions on 4 vertices of the subgraph are not enough (Section 8).
 
 Write $ab$ for the vertex $(a,b)$ of $\mathrm{Sh}_2(9)$, so that the edges are the pairs $ab$-$bc$ with
 $a<b<c$. Then
@@ -1076,7 +1079,7 @@ instead of integer positions, the closure checked directly instead of the forbid
 solvers, for 4 and for 5 vertices: all runs are unsatisfiable.
 
 **Proposition 4A.15 [proved; item 1 uses Proposition 4A.9, which is computer-checked; the last two
-sentences of item 2 use Theorem G and the computations of Section 8].** Let $D$ be a finite
+sentences of item 2 use Theorem G, Computation 4A.17 and the computations of Section 8].** Let $D$ be a finite
 nest-representable digraph (Lemma C.5), with intervals $J(v)=[l_v,r_v]$ satisfying (a) and (b) of Lemma C.5,
 whose right endpoints are pairwise distinct and such that no left endpoint equals a right endpoint (left
 endpoints may coincide). Such intervals always exist, since (a) and (b) are strict inequalities and the
@@ -1090,8 +1093,9 @@ $L(D)$ as host graph it satisfies (I0), (I2) and Rules R, S and T. Consequently:
    $L(D)$ satisfies the conditions of Theorem G(2), and the clauses on the representation and the host graph
    in both searches of Computation 4A.14 (written for any $N$), with host graph $L(D)[V(F)]$;
 2. for every $k$, some $k$-critical subgraph of some $\mathrm{Sh}_2(N)$ satisfies these conditions, and Rule T.
-   So they cannot extend Theorem G to every $N$. By Theorem G, the least such $N$ for $k=4$ is at least
-   $10$. For the conditions of Theorem G(2) alone it is exactly $10$ (Section 8).
+   So they cannot extend Theorem G to every $N$. By Theorem G, and the third search of Computation 4A.17,
+   which excludes $N=10$ with Rules R and S alone, the least such $N$ for $k=4$ is at least $11$. For the
+   conditions of Theorem G(2) alone it is exactly $10$ (Section 8).
 
 *Proof.* The points $r_b+\varepsilon_a$ are distinct: for $b\ne b'$ they differ by more than
 $\delta-\delta/2>0$, and for $b=b'$, $a\ne a'$ they differ by $\varepsilon_a-\varepsilon_{a'}\ne0$. No pointer
@@ -1142,50 +1146,82 @@ about 4-chromatic subgraphs of shift graphs.
 **Computation 4A.17 [computer]** (item 3 of Theorem G). Let $F'$ be a $4$-critical subgraph of a
 $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$. As in Computation 4A.14, it has minimum degree at least $3$, and a
 $5$-admissible representation of the larger graph restricts to one of $F'$. The vertex $(a,b)$ of
-$\mathrm{Sh}_2(10)$ has degree $a+9-b$, so $F'$ avoids the six vertices with $b-a\ge7$ and lies in the
-3-core of $\mathrm{Sh}_2(10)$, with 39 vertices and 112 edges. Two searches, with different code, show that no
+$\mathrm{Sh}_2(10)$ has degree $a+9-b$, so the six vertices with $b-a\ge7$ have degree at most 2. Deleting
+them leaves a graph with 39 vertices, 112 edges and minimum degree 3, the 3-core of $\mathrm{Sh}_2(10)$, and
+$F'$ lies in it. Two searches, with different code, show that no
 such $F'$ has a $5$-admissible representation. Both rest on Lemma 4A.1 and Computation 4A.2, through
-Corollary 4A.3.
+Corollary 4A.3. A third search shows, without $C_5$, that no such $F'$ satisfies (I0), (I2) and Rules R and S
+with a host graph; it rests on Lemmas C.1, C.4, 4A.6 and 4A.7, as in Corollary 4A.10.
 
 *First search.* `rep5.py lazyshift 10` uses the encoding of the first search of Computation 4A.14, for the
-120 edges and 45 vertices of $\mathrm{Sh}_2(10)$, with the six forbidden configurations with 4 vertices. The 42
-with 5 vertices are added lazily. Whenever the solver proposes a graph and a representation, the script finds
+120 edges and 45 vertices of $\mathrm{Sh}_2(10)$, with the six forbidden configurations with 4 vertices encoded
+eagerly. The 42 with 5 vertices are added lazily. Whenever the solver proposes a graph and a representation, the script finds
 every placement of a 5-vertex forbidden configuration into the graph with the same order type, and adds the
-clause that the eager encoding has for that placement. By Computation 4A.4 the eager encoding describes
-exactly the $5$-admissible representations, so leaving out clauses that are never violated loses nothing.
-The colouring clauses are stronger than in Computation 4A.14. For each 3-colourable candidate, the script
+clause that the eager encoding has for that placement. Such a clause is valid: no $5$-admissible
+representation of $F'$ has a placement of a forbidden configuration with all its edges in $F'$ and the same
+order type, since the forbidden configurations are not sub-realizable and a configuration stays so when edges
+are added. (The completeness of the forbidden list, Computation 4A.4, matters only for a solution, not for an
+UNSAT answer.) `rep5.py encodingcheck`, suggested by review 8, tests this directly: with its order type
+fixed, each of the 28 775 configurations of $C_5$ is accepted by the eager encoding, and each of the 48
+forbidden configurations is rejected (`data/rep5_encodingcheck.log`). The clauses for the order, for (I0),
+for (I2) and for the forbidden configurations each involve at most 5 vertices, and all their edge literals
+are negative, so a clause that accepts a configuration also accepts it with edges removed. Hence none of them
+rejects a sub-realizable situation; the degree clauses hold because $F'$ has minimum degree 3. As
+in Computation 4A.14, the vertices outside $F'$ can get two new points above all others, and the 90 positions
+of the order encoding suffice. The colouring clauses are stronger than in Computation 4A.14. For each 3-colourable candidate, the script
 takes its SAT colouring and some random proper colourings. It extends each to all 45 vertices, and lowers by
 local search the number of monochromatic edges of $\mathrm{Sh}_2(10)$, keeping the colouring proper on the
 candidate. It then adds the clause "$F'$ contains one of these monochromatic edges", for the colouring and for
 its image under the automorphism $(a,b)\mapsto(9-b,9-a)$ of $\mathrm{Sh}_2(10)$. Every 3-colouring of the 45
 vertices gives a valid clause, since $F'$ is not 3-colourable. After 419 iterations the clauses are
-unsatisfiable (about 32 minutes, `data/sh10_lazyshift.log`). There are three controls. The same script proves
-the statement for $\mathrm{Sh}_2(9)$ in about 10 seconds. With the 5-vertex configurations left out
-(`rep5.py lazyshift 10 6 1 4`), it finds a $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$ that passes the
-4-vertex conditions (Section 8). And on the stored 34-vertex graph of Section 8, the sets of 5 vertices that
-carry a placement are exactly the 89 that are not sub-realizable in $C_5$ (`rep5.py placecheck`,
-`data/sh10_4vertex_checks.log`).
+unsatisfiable (about 32 minutes, `data/sh10_lazyshift.log`; review 8 re-ran it and got the same log, line by
+line). Besides `encodingcheck`, which tests the validity of the clauses, there are three checks of other
+kinds. The same script proves the statement for $\mathrm{Sh}_2(9)$ in about 10 seconds, a consistency check.
+With the 5-vertex configurations left out (`rep5.py lazyshift 10 6 1 4`), it finds a $4$-chromatic subgraph
+of $\mathrm{Sh}_2(10)$ that passes the 4-vertex conditions (Section 8): the base encoding, the 4-vertex
+conditions and the colouring clauses do not by themselves force the answer. And on the stored 34-vertex
+graph of Section 8, the sets of 5 vertices that carry a placement are exactly the 89 that are not
+sub-realizable in $C_5$ (`rep5.py placecheck`, `data/sh10_4vertex_checks.log`): the placement search is
+complete there, which matters for a solution rather than for an UNSAT answer.
 
 *Second search.* The code of the independent verification (`code/independent/`) has its own encoding:
 precedence variables instead of integer positions, the graph restricted to the 3-core, and the conditions on
 4 and 5 vertices checked against $C_5$ directly instead of through the forbidden list. It found the result
-first: UNSAT after 1396 iterations, in 28 minutes (`data/shift10_independent_k5.log`). It records every clause
-it adds with its justification (`data/shift10_independent_k5.learnt.jsonl.gz`), and `rep5.py learntcheck`
-checks all of them with our code: each of the 1395 colouring cuts against its 3-colouring of the 3-core, and
-each of the 60 169 admissibility clauses against $C_5$. It also checks the six patterns with 2 and 3 vertices
-that the search adds from the start, which encode (I0) and (I2), and finds that the 48 patterns with 4 or 5
+first: UNSAT after 1396 iterations, in 28 minutes (`data/shift10_independent_k5.log`). Its final formula has
+3856 variables and 368 956 clauses (`data/shift10_independent_k5.cnf.gz`). `code/audit_cnf.py`, written by
+review 8, checks every one of these clauses from the formula alone: each must hold for every $4$-chromatic
+subgraph of the 3-core with minimum degree 3 and every $5$-admissible representation of it. The 302 120 order
+axioms are checked on all weak orders of their at most 3 endpoints; for each of the 1395 colouring cuts, the
+3-core minus the cut is 3-colourable; each of the 1150 degree clauses follows from minimum degree 3; and each
+of the 64 291 pattern clauses fixes a unique order type on at most 5 vertices, has no isolated vertex, and is
+not sub-realizable in $C_5$. There is no failure, and 4 invalid clauses appended as a test are all flagged
+(`data/shift10_independent_cnf_audit.log`). The formula is unsatisfiable for five further solvers (Glucose 4,
+MiniSat 2.2, MapleChrono, Lingeling and CaDiCaL 1.5.3), and for CaDiCaL 1.9.5, the search's own solver, run
+again from scratch (`code/resolve_cnf.py`, `data/shift10_independent_resolve.log`). So the second search
+rests only on $C_5$, the audit and the solvers. The search also records every clause that its loop adds, with
+its justification (`data/shift10_independent_k5.learnt.jsonl.gz`; the 307 392 initial clauses are only in the
+formula). `rep5.py learntcheck` checks these records with our code, and finds that the 48 patterns with 4 or 5
 vertices that the verification derived from $C_5$ are exactly the forbidden list of Computation 4A.4
-(`data/shift10_independent_learntcheck.log`). The final formula, with 3856 variables and 368 956 clauses
-(`data/shift10_independent_k5.cnf.gz`), is unsatisfiable for four further solvers: Glucose 4, MiniSat 2.2,
-CaDiCaL 1.9.5 and MapleChrono (`code/resolve_cnf.py`, `data/shift10_independent_resolve.log`). As a control,
+(`data/shift10_independent_learntcheck.log`). As a control,
 with the 5-vertex conditions left out (`--maxk 4`), the same code finds a $4$-chromatic subgraph of
 $\mathrm{Sh}_2(10)$ with 35 vertices and 75 edges that passes the 4-vertex conditions. Its own checker confirms
-this, and so does `rep5.py checkrep`, which also finds 136 sets of 5 vertices that are not sub-realizable
-(`data/sh10_independent_k4.log`).
+this. `forced_edges.py verify` confirms that the graph is a $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$, and
+`rep5.py checkrep` that its representation passes the 4-vertex conditions but not the 5-vertex ones: 136 sets
+of 5 vertices are not sub-realizable (`data/sh10_independent_k4.log`).
 
-`learntcheck` does not re-check the base encoding of the second search; the first search, with a different
-encoding, reaches the same conclusion. As for the other UNSAT results here, no DRAT certificate was produced
-or checked.
+*Third search, without $C_5$.* `rules.py shift 10 RS 6 1` is the second search of Computation 4A.14 for $\mathrm{Sh}_2(10)$:
+host edges free, (I0) and (I2) on the host edges and Rules R and S on every four vertices, with the stronger
+colouring clauses of the first search above. It uses neither $C_5$ nor the forbidden list. After 378
+iterations the clauses are unsatisfiable (about 51 minutes, `data/shift10_rules_RS.log`). So Rules R and S,
+imposed on a host graph, already exclude every $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$ from
+$\mathcal G^{2,0110}$, although the conditions on sets of 4 vertices of the subgraph alone do not (Section 8).
+This search says nothing about $5$-admissible representations, and it does not use Rule T. Proposition 4A.15
+shows that Rules R and S no longer suffice for some larger $N$.
+
+For the first search, the parts not checked independently are the global part of the encoding (the order
+encoding and the degree clauses) and the solver; the second search, audited clause by clause, reaches the
+same conclusion with a different encoding. As for the other UNSAT results here, no DRAT certificate was
+produced or checked.
 
 ## 5. Proposition D: a ZFC positive case
 
@@ -1382,7 +1418,8 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   (Theorem F(1)). It has no $5$-admissible representation (`rep5.py graph`), and no representation that
   satisfies Rules R and S with any host graph (`rules.py graph ... RS`). The conditions on 5 vertices
   exclude every $4$-chromatic subgraph of $\mathrm{Sh}_2(10)$: this is Theorem G(3) (Computation 4A.17).
-  RS_SECTION8
+  Rules R and S, imposed on a host graph, also exclude them (third search of Computation 4A.17), although
+  the conditions on 4 vertices of the subgraph alone do not. $N=11$ is not decided here.
 - Remark 4A.13(3): in every cycle of a structure of $\mathcal K^{2,0110}$, do two of the sources have the same
   pointer? Lemma 4A.12 proves it for cycles with two sources.
 - The classes with $n\ge3$: Section 7 suggests that some nested classes with $n=3$ have no $5$-cycles, so
