@@ -285,6 +285,10 @@ page no longer shows a "Currently working on" field); erdosproblemaday.com/probl
 the submissions page reports "689 received · 200 published", none of the published ones on #62;
 mathmining.xyz still has only the title and topic of problem 62.
 
+Sixth check, just before publishing Theorem G(3) (2026-12-21): unchanged. erdosproblems.com/62 shows
+Comments (0) and Proof claims (0); erdosproblemaday.com/problem/62 is OPEN · 1 attempt; the submissions page
+reports "709 received · 200 published", and none of the 200 published ones is on #62.
+
 ## Reviews
 
 - Review 1 (fresh subagent, proof text only): no fatal error; one serious error (Fact 1.1's last
