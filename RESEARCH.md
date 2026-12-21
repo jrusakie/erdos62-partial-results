@@ -32,7 +32,13 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
   argument against shift graphs (p. 51), and their conjecture on obligatory families (p. 48).
 - [Er85] Erdős, *Problems and results on chromatic numbers in finite and infinite graphs* (Wiley 1985):
   Hajnal's product theorem (p. 201), Galvin's observation on ℵ1-chromatic subgraphs (p. 203).
-- [K11], [K13] Komjáth's surveys: #62 open ("a question we do not even have a reasonable guess about").
+- [K11] Komjáth's survey (2011): #62 stated as open (p. 1449); Erdős–Hajnal: uncountably chromatic graphs
+  contain all finite bipartite graphs (p. 1449), and K_{n,ℵ1} in every graph of uncountable colouring number
+  (p. 1448).
+- [K13] Komjáth, *Erdős's work on infinite graphs* (2013), p. 8: #62 stated as an open conjecture ("Any two
+  uncountably chromatic graphs have a common 4-chromatic subgraph"). Komjáth's phrase "a question we do not
+  even have a reasonable guess about" refers to *which* 4-chromatic subgraphs must occur, not to #62 itself
+  (corrected after review 2). p. 10: Galvin's observation.
 
 ## Key literature found
 
@@ -72,9 +78,42 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
      random deep structures; not explained.
    - Line-digraph closure test (`line_closure.py`): too slow, inconclusive.
    - Periodic amalgamation rules for 0110 stay 3-colourable up to ~290 vertices.
-   - Random search for Sh_2(6) inside K^{2,0110} (`random_shift_search.py`, 1 h): nothing found.
+   - Random search for Sh_2(6) inside K^{2,0110} (`random_shift_search.py`): stopped by its 1-hour time limit
+     before completing 500 trials (the networkx subgraph test became too slow on large structures). No
+     conclusion either way; `data/random_sh2_6_in_0110.log` only has the start line.
 
-## Status checks before submission (2026-12-21, about 06:30 CET)
+9. **Special graphs on 8 vertices** (`special8.py`, after switching to the exact matcher `fastmatch.py`,
+   which agrees with networkx VF2 on 2 009 random instances). There are 85 connected, non-bipartite,
+   triangle-free graphs on 8 vertices; 84 are special (the exception is the Wagner graph). Three runs on
+   K^{2,0110} (100 000 random structures with at most 90 vertices; 100 000 with at most 200; 30 000 with at
+   most 400; logs `data/special8_0110_seed*_maxv*.log`) found the same 80 graphs, and the same four graphs
+   were never found: #58, #65, #75, #80 (#75 contains #58 and #80 contains #65). #65 is C_8 plus two
+   crossing antipodal chords, a subgraph of the Wagner graph and of Sh_2(6). **Heuristic evidence that
+   Conjecture N2 is false**: the nested class seems to be a proper subclass of the special graphs, and to
+   miss a special member of Age(Sh_2(ω)). The first runs, with networkx VF2 and maxv 80, were too slow and
+   were stopped (56 of 84 after 100 samples). Two more runs with other proportions of the two operations
+   (30 000 structures each, at most 300 vertices, one-edge probability 0.2–0.4 and 0.85–0.95) missed the same
+   four, so about 290 000 random structures in all.
+   Attempts to prove that #58 or #65 is not in the class: the necessary conditions tried so far are all
+   satisfied by the four graphs: nest-representability (item 10); the same plus "two vertices with two
+   common out-neighbours have the same pointer" (true in the class by an easy induction, not written up);
+   and a graph-level "splitting" condition from a structure of least level (`split_nc.py`). Configuration-
+   level invariants (item 8) would be needed.
+10. **Lemma C.5 (proved, added after review 2 was commissioned; checked by review 3).** Lemmas C.1 and C.4 give a
+   "nest representation" (strictly nested intervals along arcs, disjoint intervals for out-neighbours);
+   this class is closed under line digraphs, so these invariants alone cannot refute Q*_{4,Sh}(2,0110).
+   All 84 special 8-vertex graphs are nest-representable (`interval_rep.py check8`), so the four graphs of
+   item 9 are not explained by C.1 and C.4. Conjecture L (closure of G^{2,0110} under line digraphs) is
+   weaker than N2 and still implies Q*_{k,Sh}(2,0110) for all k.
+11. **Conjecture C2 refuted (review 2).** The graph B (10 vertices, edges 01 02 04 15 17 23 29 34 36 38 56 58
+   67 78 79) lies in G^{2,0101} (reviewer's witness, `data/witness_B_in_0101.json`, a structure of level 5
+   with 12 vertices) and is not in Age(Sh_2(ω)) (`witness_special.py shift … 11` and `shift_age.py`; for a
+   connected graph with n vertices, Sh_2(n+1) suffices). So G^{2,0101} ⊋ Age(Sh_2(ω)). We found that B also
+   lies in G^{2,0110} (`data/witness_B_in_0110.json`, 10 operations, 378 vertices). Consequence: the two
+   non-sequential classes with n = 2 share graphs outside Age(Sh_2(ω)), so Q*_4(0101,0110) is the first open
+   case of Q* and might hold even if Q*_{4,Sh}(2,0110) fails.
+
+## Status checks before submission (2026-12-21, first check)
 
 - erdosproblems.com/62: Comments (0), Proof claims (0), Proof expositions (0), Currently working on:
   None; last edited 23 January 2026.
@@ -85,18 +124,33 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
   commits of 2026-09-06). `Presencis-com/erdos-62-large-girth-disproof` (2026-12-17/20) is a Lean disproof of
   the `large_girth` variant only (Erdős's 1987 large-girth prediction), not of #62.
 
+Later checks the same day, after the reviews and just before publishing, gave the same picture:
+erdosproblems.com/62 still shows Comments (0), Proof claims (0), Proof expositions (0), Currently working on
+None, last edited 23 January 2026; erdosproblemaday.com/problem/62 still shows OPEN · 1 attempt; the
+submissions page reported "593 received · 200 published" and then "598 received · 200 published", with no
+published submission on #62; mathmining.xyz still has only the title and topic of problem 62.
+
 ## Reviews
 
 - Review 1 (fresh subagent, proof text only): no fatal error; one serious error (Fact 1.1's last
   sentence is not a ZFC theorem; Theorem A(1) needs 2^ℵ0 < 2^ℵ1 in the ground model) and minor issues.
   All fixed; see `notes/independent_review_1.md`.
-- Review 2 (fresh subagent, revised text only): see `notes/independent_review_2.md`.
+- Review 2 (fresh subagent; proof text, sources and code, not our notes): no fatal error; all [proved]
+  proofs correct given KS96 Theorems 1–2; all [computer] claims reproduced. One serious finding: Conjecture C2
+  is false (item 11). Fifteen minor points (A(4) uniformity, Σ/Π wording, ccc of the product, the upper bound
+  for χ(Sh_2(N)), the HK84 equivalence, citations, a script that did not check ties, a missing log, typos).
+  All handled; novelty judged "modest but real". See `notes/independent_review_2.md`.
+- Review 3 (fresh subagent; Lemma C.5 with the parts it depends on and `interval_rep.py`): correct with
+  touch-ups, all applied. See `notes/independent_review_3.md`.
 
 ## Working ideas (not proved)
 
 1. Tuple restriction ("deflation") should give inclusions between classes with different n; not checked.
 2. Conjecture N2: G^{2,0110} = all finite special graphs. It would give Q*_{k,Sh}(2,0110) for all k, via
-   Remark C.3 (line digraphs of multitrees), and so Q* for all classes with n ≤ 2.
-3. Conjecture C2: G^{2,0101} = Age(Sh_2(ω)).
-4. The earlier guess "nested and crossing classes share no 4-chromatic graph" now looks unlikely for
-   n = 2 (it would contradict Conjecture N2).
+   Remark C.3 (line digraphs of multitrees), and so Q* for all classes with n ≤ 2. **Probably false** on
+   the evidence of item 9. Conjecture L (item 10) is the weaker statement that would still suffice.
+3. Conjecture C2: G^{2,0101} = Age(Sh_2(ω)). **Refuted by review 2** (item 11).
+4. Since G^{2,0110} seems to be a proper subclass of the special graphs that misses even special members of
+   Age(Sh_2(ω)), the failure of Q*_{4,Sh}(2,0110), which would give the consistency of a negative answer to
+   #62 by Theorem A(1), is a live possibility. Next step: find and prove the invariants that exclude #58
+   and #65 (the 4-vertex configurations of item 8 are the natural candidates).

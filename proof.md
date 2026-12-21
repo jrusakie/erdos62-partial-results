@@ -1,8 +1,9 @@
 # Erdős Problem #62: a finite combinatorial shadow of the problem, and structural results
 
 Status of this document: **partial results only. Problem #62 is not settled here.**
-Revised after an independent review (`notes/independent_review_1.md`), which found one serious error
-(the last sentence of Fact 1.1, used in Theorem A(1), is not a theorem of ZFC); it is corrected below.
+Revised after three independent reviews (`notes/`). Review 1 found one serious error (the last sentence of
+Fact 1.1, used in Theorem A(1), is not a theorem of ZFC). Review 2 found that a conjecture of the previous
+version (C2) is false. Both are corrected below. Review 3 checked Lemma C.5, which was added afterwards.
 Every statement is marked:
 
 - **[proved]**: proved in this document;
@@ -31,8 +32,8 @@ Results of this document:
      model of ZFC $+\ 2^{\aleph_0}<2^{\aleph_1}$ (for example of $L$).
    - If two classes $\mathcal G^{n,e},\mathcal G^{n',e'}$ have no $4$-chromatic member in common, the
      negative answer holds in a ccc forcing extension of any model of ZFC.
-   - Consequently, if ZFC proves #62 then ZFC proves the finite (arithmetical) statement $Q^*$ below and all
-     its shift-graph variants.
+   - Consequently, if ZFC proves #62 then ZFC proves the arithmetical statement $Q^*$ below and all its
+     shift-graph variants.
    - Conversely, $Q^*$ implies, in ZFC, the *analogue* of #62 for graphs with $|G|=\chi(G)=\lambda^+$ where
      $\lambda^{\aleph_0}=\lambda$. Such $\lambda^+$ are at least $\aleph_2$, so this is an analogue of #62, not a
      case of it.
@@ -40,29 +41,42 @@ Results of this document:
 2. **Theorem B.** The class $\mathcal G^{2,0101}$ contains every finite subgraph of
    $\mathrm{Sh}_2(\omega)$ (indeed $\mathrm{Sh}_2(\{0,\dots,k\})$ is an induced subgraph of an explicit
    member). So this class cannot witness the negative answer through the first item of Theorem A. Together
-   with Proposition E, the single question "$Q^*_{4,\mathrm{Sh}}(2,0110)$" decides the whole case $n\le2$: a
-   negative answer gives the consistency of the negative answer to #62, and a positive answer gives $Q^*$
-   for all pairs of classes with $n,n'\le 2$.
+   with Proposition E: a positive answer to the single question "$Q^*_{4,\mathrm{Sh}}(2,0110)$" gives $Q^*_4$
+   for all pairs of classes with $n,n'\le 2$, and a negative answer gives the consistency of the negative
+   answer to #62. The only pair with $n,n'\le2$ that is not trivial is $(0101,0110)$. The inclusion of
+   Theorem B is strict (Section 7), so a negative answer to $Q^*_{4,\mathrm{Sh}}(2,0110)$ would not decide
+   $Q^*_4(0101,0110)$.
 3. **Theorem C.** For every "nested" pattern $e$ (first symbol equal to last symbol, e.g. $0110$), every
    graph in $\mathcal G^{n,e}$ is *special* in the sense of Hajnal–Komjáth: it has an acyclic orientation
    with at most one directed path between any two vertices. Consequently such a class omits all
    sufficiently large finite shift graphs $\mathrm{Sh}_r(N)$; for $r=2$ exactly: $\mathrm{Sh}_2(N)$ is special
-   iff $N\le 8$, so the smallest $4$-chromatic $\mathrm{Sh}_2(N)$, namely $\mathrm{Sh}_2(9)$, lies in no nested
-   class. So no argument of the form "every Komjáth–Shelah class contains all finite subgraphs of some
-   shift graph $\mathrm{Sh}_r(\omega)$" can prove $Q^*$.
+   iff $N\le 8$ (the case $N\le8$ by computer), so the smallest $4$-chromatic $\mathrm{Sh}_2(N)$, namely
+   $\mathrm{Sh}_2(9)$, lies in no nested class. So no argument of the form "every Komjáth–Shelah class
+   contains all finite subgraphs of some shift graph $\mathrm{Sh}_r(\omega)$" can prove $Q^*$.
 4. **Proposition D (ZFC, positive).** If $G_i = \Gamma_i \times K_{\aleph_1}$ with
    $\chi(\Gamma_i)=\aleph_1$ (more generally, if both graphs are closed under countable homomorphic
    preimages), then $G_1,G_2$ have common subgraphs of every chromatic number $k\le\aleph_0$.
-5. **Proposition E** (supplied by the independent review). For the "sequential" patterns $0^n1^n$ the class
+5. **Proposition E** (supplied by review 1). For the "sequential" patterns $0^n1^n$ the class
    $\mathcal G^{n,e}$ contains every finite graph; for all other patterns every graph in $\mathcal G^{n,e}$
    is triangle-free.
 6. **[computer]** A $7$-vertex special graph $A$ lies in $\mathcal G^{2,0110}$ but not in
-   $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. All $18$ connected non-bipartite special graphs with at most $7$
-   vertices occur in $\mathcal G^{2,0110}$ (bipartite graphs occur in every class).
+   $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. A $10$-vertex graph $B$, found by review 2, lies in both
+   $\mathcal G^{2,0101}$ and $\mathcal G^{2,0110}$ but not in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; so the inclusion of
+   Theorem B is strict. All $18$ connected non-bipartite special graphs with at most $7$ vertices occur in
+   $\mathcal G^{2,0110}$ (finite bipartite graphs occur in every class, Section 2). [heuristic] Of the $84$ on
+   $8$ vertices, $80$ occur, and four never occurred in about $290\,000$ random structures; one of the four is a
+   subgraph of $\mathrm{Sh}_2(6)$. So $\mathcal G^{2,0110}$ seems to be a proper subclass of the special graphs.
+7. **Lemma C.5.** For $e=0110$, the interval properties behind Theorem C and Lemma C.4 (intervals strictly
+   nested along arcs, disjoint intervals for out-neighbours) hold for every member of $\mathcal G^{2,0110}$,
+   suitably oriented, and define a class of digraphs that is closed under line digraphs. So by themselves
+   they cannot refute $Q^*_{k,\mathrm{Sh}}(2,0110)$ for any $k$.
 
-What remains open (Section 7): the finite statement $Q^*$; its first open case is whether the nested
-class $\mathcal K^{2,0110}$ contains a $4$-chromatic finite subgraph of $\mathrm{Sh}_2(\omega)$. A positive answer
-would follow from the conjecture that $\mathcal G^{2,0110}$ consists of *all* finite special graphs.
+What remains open (Section 8): the finite statement $Q^*$. Its first open case is $Q^*_4(0101,0110)$: do the
+classes $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ share a $4$-chromatic finite subgraph? A sufficient
+condition is that $\mathcal K^{2,0110}$ contains a $4$-chromatic finite subgraph of $\mathrm{Sh}_2(\omega)$; if that
+condition fails, the negative answer to #62 is consistent. The condition would follow from Conjecture L
+(Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. The stronger conjecture that
+$\mathcal G^{2,0110}$ consists of *all* finite special graphs is probably false (Section 7).
 
 ## 1. Notation and cited facts
 
@@ -79,7 +93,8 @@ Harner–Entringer 1972).
 
 **Fact 1.1 [proved; classical, Erdős–Hajnal].** Let $\mu$ be an infinite cardinal and $\kappa$ a linear order.
 Then $\chi(\mathrm{Sh}_2(\kappa)) \le \mu$ iff $|\kappa| \le 2^\mu$. The same argument shows that for finite
-$N$ and $m$, $\chi(\mathrm{Sh}_2(N))\le m$ implies $N\le 2^m$. Consequently $\chi(\mathrm{Sh}_2(\kappa))=\aleph_1$
+$N$ and $m$, $\chi(\mathrm{Sh}_2(N))\le m$ implies $N\le 2^m$; conversely $\chi(\mathrm{Sh}_2(N))\le\lceil\log_2N\rceil$,
+so $\chi(\mathrm{Sh}_2(N))=\lceil\log_2N\rceil$ for $N\ge2$. Consequently $\chi(\mathrm{Sh}_2(\kappa))=\aleph_1$
 iff $2^{\aleph_0}<|\kappa|\le 2^{\aleph_1}$. In particular, **if $2^{\aleph_0}<2^{\aleph_1}$** then
 $\chi(\mathrm{Sh}_2((2^{\aleph_0})^+)) = \aleph_1$; if $2^{\aleph_0}=2^{\aleph_1}$, no $\mathrm{Sh}_2(\kappa)$ has chromatic
 number $\aleph_1$.
@@ -89,8 +104,11 @@ $(\xi, f_\alpha(\xi))$ where $\xi$ is least with $f_\alpha(\xi)\ne f_\beta(\xi)$
 the same colour $(\xi,i)$ then $f_\beta(\xi)\ne i = f_\beta(\xi)$. Conversely, if $c$ is a proper colouring with
 $\mu$ (or $m$) colours, put $S(\alpha)=\{c(\alpha,\beta):\beta>\alpha\}$; for $\alpha<\beta$ the colour $c(\alpha,\beta)$ lies
 in $S(\alpha)$ but not in $S(\beta)$ (it would equal some $c(\beta,\gamma)$), so $\alpha\mapsto S(\alpha)$ is injective and
-$|\kappa|\le 2^\mu$ (resp. $N\le 2^m$). The rest follows by applying this with $\mu=\aleph_0$ and $\mu=\aleph_1$.
-$\square$
+$|\kappa|\le 2^\mu$ (resp. $N\le 2^m$). For the finite upper bound, write $0,\dots,N-1$ in binary with
+$\lceil\log_2N\rceil$ digits and colour $(a,b)$ by the position of the most significant digit in which $a$ and
+$b$ differ; since $a<b$, $b$ has a $1$ there. If $(a,b)$ and $(b,c)$ had the same colour $i$, then $b$ would
+have a $1$ in position $i$ (from $a<b$) and a $0$ there (from $b<c$). The rest follows by applying the first
+statement with $\mu=\aleph_0$ and $\mu=\aleph_1$. $\square$
 
 (Without the hypothesis $2^{\aleph_0}<2^{\aleph_1}$ even induced subgraphs of shift graphs cannot help:
 Galvin observed that it is consistent that a graph of chromatic number $\aleph_2$ has no induced subgraph of
@@ -152,9 +170,10 @@ $\lambda^{<\lambda}=\lambda$, hence over an arbitrary ground model (Lemma 8, pp.
 
 ## 2. Theorem A: a finite shadow of #62
 
-Define the finite statements (all quantifiers range over finite objects, so each is a $\Sigma^0_1$
-sentence of arithmetic, and its truth value is the same in a model of ZFC, in its constructible universe
-and in its forcing extensions):
+Define the following finite statements. All their quantifiers range over finite objects:
+$Q^*_k(n,e;n',e')$ and $Q^*_{k,\mathrm{Sh}}(n,e)$ are $\Sigma^0_1$ sentences of arithmetic, and $Q^*$, $Q^*_\omega$
+are $\Pi^0_2$. Like every arithmetic sentence, each has the same truth value in a model of ZFC, in its
+constructible universe and in its forcing extensions (they have the same natural numbers).
 
 - $Q^*_k(n,e;n',e')$: some graph of chromatic number $k$ lies in $\mathcal G^{n,e}\cap\mathcal G^{n',e'}$.
 - $Q^*_{k,\mathrm{Sh}}(n,e)$: some graph of chromatic number $k$ lies in $\mathcal G^{n,e}\cap\mathrm{Age}(\mathrm{Sh}_2(\omega))$.
@@ -164,6 +183,12 @@ and in its forcing extensions):
 in $V^{Q_{n,e,\omega}}$ the graph $Y_{n,e}$ has finite subgraphs of every finite chromatic number, all in
 $\mathcal G^{n,e}$, and "$\mathcal G^{n,e}$ has a $k$-chromatic member" is $\Sigma^0_1$, hence true in the
 ground model. [proved from cited])
+
+(Likewise every finite bipartite graph lies in every $\mathcal G^{n,e}$. By Erdős–Hajnal, every graph of
+uncountable chromatic number contains every finite bipartite graph [cited: KS96 p. 217, "every finite
+bipartite graph must be contained"; K11 p. 1449, "uncountably chromatic graphs must contain all finite
+bipartite graphs", and p. 1448, $K_{n,\aleph_1}$ for every $n<\omega$ when the colouring number is uncountable].
+Apply this to $Y_{n,e}$ and use absoluteness as above. [proved from cited])
 
 **Theorem A [proved, using Theorems 1.5 and 1.6].**
 
@@ -180,8 +205,8 @@ ground model. [proved from cited])
    $|G_i|=\chi(G_i)=\lambda^+$ have a common $4$-chromatic subgraph; if $Q^*_\omega$ holds they have a
    common $\aleph_0$-chromatic subgraph. This applies to $\lambda=2^{\aleph_0}$. (Note $\lambda\ge2^{\aleph_0}$,
    so $\lambda^+\ge\aleph_2$: this is an analogue of #62, not a case of it.)
-4. If $\mathrm{ZFC}\vdash\#62$, then ZFC proves $Q^*$ and every $Q^*_{4,\mathrm{Sh}}(n,e)$ (resp., for the
-   $\aleph_0$ version, $Q^*_\omega$ and every $Q^*_{k,\mathrm{Sh}}(n,e)$). In particular, a proof in ZFC that
+4. If $\mathrm{ZFC}\vdash\#62$, then ZFC proves $Q^*$ and $\forall n,e\;Q^*_{4,\mathrm{Sh}}(n,e)$ (resp., for the
+   $\aleph_0$ version, $Q^*_\omega$ and $\forall k,n,e\;Q^*_{k,\mathrm{Sh}}(n,e)$). In particular, a proof in ZFC that
    some pair of classes, or some class and $\mathrm{Age}(\mathrm{Sh}_2(\omega))$, has no common $4$-chromatic
    member would show that #62 is not provable in ZFC (if ZFC is consistent).
 
@@ -201,7 +226,9 @@ $\aleph_0$-chromatic subgraph would contain a finite $k$-chromatic common subgra
 For the consistency statement: if $M\models\mathrm{ZFC}+\neg Q^*_{4,\mathrm{Sh}}(n,e)$ then $L^M$ satisfies
 ZFC $+$ GCH and, having the same natural numbers, also $\neg Q^*_{4,\mathrm{Sh}}(n,e)$; force over it.
 
-(2) Let $g_1\times g_2$ be generic for $Q_{n,e,\omega}\times Q_{n',e',\omega}$. By the product lemma $g_1$ is
+(2) The product is ccc: $Q_{n,e,\omega}$ is the same poset in $V^{Q_{n',e',\omega}}$ (see below) and is ccc there
+by Theorem 1.6 applied in that model, so $Q_{n',e',\omega}\times Q_{n,e,\omega}\cong
+Q_{n',e',\omega}*\check Q_{n,e,\omega}$ is ccc. Let $g_1\times g_2$ be generic for $Q_{n,e,\omega}\times Q_{n',e',\omega}$. By the product lemma $g_1$ is
 $Q_{n,e,\omega}$-generic over $V[g_2]$, and $Q_{n,e,\omega}$ is defined in the same way in $V[g_2]$ (its
 conditions are finite structures on finite subsets of $\omega_1$, and $\omega_1$ is preserved because
 $Q_{n',e',\omega}$ is ccc). Applying Theorem 1.6 in $V[g_2]$ gives $\chi(Y_{n,e})=\aleph_1$ in
@@ -216,9 +243,16 @@ subgraph. Under $Q^*_\omega$ the two graphs have common finite subgraphs of ever
 hence a common $\aleph_0$-chromatic subgraph by Remark 1.3. $(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}$, so
 $\lambda=2^{\aleph_0}$ is allowed.
 
-(4) If ZFC does not prove $Q^*_{4,\mathrm{Sh}}(n,e)$ (resp. $Q^*_4(n,e;n',e')$), then
-ZFC $+\neg Q^*_{4,\mathrm{Sh}}(n,e)$ (resp. ZFC $+\neg Q^*_4(n,e;n',e')$) is consistent, so by (1) (resp. (2))
-ZFC $+\neg\#62$ is consistent and ZFC does not prove #62. $\square$
+(4) The proofs of (1) and (2) are carried out in ZFC uniformly in the parameters. So ZFC proves: for all
+$n,e,n',e'$, if $Q^*_4(n,e;n',e')$ fails then $1\Vdash\neg\#62$ in $Q_{n,e,\omega}\times Q_{n',e',\omega}$. And
+ZFC $+\ 2^{\aleph_0}<2^{\aleph_1}$ proves: for all $n,e$, if $Q^*_{4,\mathrm{Sh}}(n,e)$ fails then $1\Vdash\neg\#62$ in
+$Q_{n,e,\omega}$. If ZFC proves #62, it proves $1\Vdash_P\#62$ for every poset $P$ (forcing theorem). Hence ZFC
+proves $\forall n,e,n',e'\;Q^*_4(n,e;n',e')$, which is $Q^*$; this also covers non-standard parameters in a
+model of ZFC. Likewise ZFC $+\ 2^{\aleph_0}<2^{\aleph_1}$ proves $\forall n,e\;Q^*_{4,\mathrm{Sh}}(n,e)$. Relativising
+this proof to $L$, where GCH holds, ZFC proves that the arithmetic sentence $\forall n,e\;Q^*_{4,\mathrm{Sh}}(n,e)$
+holds in $L$, hence that it holds. The $\aleph_0$ version is the same with all $k$. For standard parameters
+this gives the simpler statement: if ZFC does not prove $Q^*_4(n,e;n',e')$, then ZFC $+\neg\#62$ is
+consistent. $\square$
 
 **Remark A.1.** Komjáth–Shelah also state Theorem 3 (p. 224): a GCH-preserving class forcing doing
 Theorem 1.6 for all $n,e$ and all regular $\lambda$ at once; its proof in KS96 is a sketch. In such a model, for
@@ -262,7 +296,7 @@ new edge is $y^0y^1=(k,k+1)(k+1,k+2)$. Collecting: all $(a,b)(b,c)$ with $c\le k
 and $b<k$ (copy $1$), with $c=k+1$, $b=k$ (the old edges $(a,k)y$ of copy $0$, since $y^0=(k,k+1)$), plus
 $(i,k+1)y_{k+1}$ for $i<k$ (copy $1$) and $i=k$ (new edge). No other edges arise. $\square$
 
-**Theorem B [proved].** For every $N$, $\mathrm{Sh}_2(N)$ is an induced subgraph of the graph of
+**Theorem B [proved].** For every $N\ge2$, $\mathrm{Sh}_2(N)$ is an induced subgraph of the graph of
 $Z_{N-1}\in\mathcal K^{2,0101}$; hence $\mathrm{Age}(\mathrm{Sh}_2(\omega))\subseteq\mathcal G^{2,0101}$ and
 $Q^*_{k,\mathrm{Sh}}(2,0101)$ holds for every $k$. Moreover, for every $k$, $Q^*_{k,\mathrm{Sh}}(2,0110)$
 implies $Q^*_k(0101,0110)$.
@@ -278,11 +312,22 @@ first $Z_k$ that is not $3$-colourable.
 ## 4. Theorem C: nested classes are special
 
 For $n\ge1$ and a structure $H$ orient each edge $\{x,y\}$ from the endpoint with the smaller $h_1$-value
-to the other (we show below that $h_1(x)\ne h_1(y)$ for adjacent $x,y$). A digraph is a **multitree** if it
-is acyclic and has at most one directed path between any two vertices. A graph is **special** (Hajnal–
-Komjáth 1984, Combinatorica 4, p. 49) if it has a multitree orientation; their definition is phrased with a
-partial order $\prec$ such that every edge joins comparable vertices and no cycle is the union of two
-$\prec$-increasing paths, which is the same thing (take for $\prec$ a linear extension of the orientation).
+to the other. This is well defined for every pattern $e$: the new edge of $H*_xH$ joins $x^0$ and $x^1$, with
+$h_1(x^0)=\min V_{a_1}\ne\min V_{b_1}=h_1(x^1)$, and all other edges are copies of edges under order
+isomorphisms. A digraph is a **multitree** if it is acyclic and has at most one directed path between any
+two vertices. A finite graph is **special** if it has a multitree orientation.
+
+Hajnal–Komjáth (1984, Combinatorica 4, p. 49) define the notion for a graph whose vertex set is split into
+independent levels $T_\alpha$. Such a graph is special if no circuit $x_0,\dots,x_{t-1}$ with $x_i\in T_{\alpha_i}$
+has $\alpha_0<\alpha_1<\dots<\alpha_l>\alpha_{l+1}>\dots>\alpha_{t-1}>\alpha_0$, i.e. no circuit is the union of
+two paths increasing in level. For finite graphs the two notions agree.
+- Given such levels, orient every edge upwards. Two distinct directed paths with the same ends would
+  contain two internally disjoint increasing paths with common ends: run from the vertex where the paths
+  part to the first later vertex of the first path that lies on the second. These two paths form a
+  forbidden circuit.
+- Conversely, given a multitree orientation, put each vertex in its own level, following a linear extension
+  of the orientation. A forbidden circuit would then consist of two distinct directed paths with the same
+  ends.
 
 **Lemma C.1 [proved; computer-checked on all structures of levels $\le5$ for $0110$, and levels
 $\le3$ for the four nested patterns with $n=3$, by `code/verify_multitree.py`].** Let $e$ be nested. In every
@@ -385,7 +430,7 @@ $uv$ is in the set of $u$ and not in the set of $v$; see also Poljak–Rödl 198
 multitrees of every chromatic number exist (e.g. by Lemma C.1, Theorem 1.6 and absoluteness, or directly:
 Zykov's construction, with every new vertex oriented towards its transversal, gives multitrees), so some
 $L(D)$ is a special, $4$-chromatic member of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. Hence Theorem C alone does not
-decide $Q^*_{4,\mathrm{Sh}}(2,0110)$.
+decide $Q^*_{4,\mathrm{Sh}}(2,0110)$ (see also Lemma C.5).
 
 **Lemma C.4 [proved; computer-consistent].** For $e=0110$, in every $H\in\mathcal K^{2,0110}$ the
 out-neighbours of any vertex (in the orientation of Lemma C.1) have pairwise disjoint intervals $J(\cdot)$.
@@ -398,6 +443,57 @@ order-isomorphic copies. The edgeless amalgamation only copies. $\square$
 
 (For in-neighbours the analogue fails trivially: by Lemma C.1(1) the intervals of all in-neighbours of $v$
 contain $J(v)$.)
+
+**Lemma C.5 [proved; added after review 2 and checked by review 3, `notes/independent_review_3.md`].** Call a
+digraph $D$ *nest-representable* if there are real intervals $J(v)=[l_v,r_v]$, $l_v<r_v$, such that
+(a) $l_u<l_v$ and $r_v<r_u$ for every arc $u\to v$, and (b) $J(w_1)\cap J(w_2)=\emptyset$ for any two
+distinct out-neighbours $w_1,w_2$ of a common vertex.
+
+1. A nest-representable digraph is a multitree, and every subdigraph of a nest-representable digraph is
+   nest-representable. For every $H\in\mathcal K^{2,0110}$, the graph of $H$ with the orientation of Lemma C.1
+   is nest-representable: identify the points of $H$ with $0,1,\dots,|V|-1$ and put $J(v)=[h_1(v),v]$.
+   Hence every graph in $\mathcal G^{2,0110}$ has a nest-representable orientation. (This property is exactly
+   what Lemma C.1(1) and Lemma C.4 give; Lemma C.1(2) follows from it.)
+2. If $D$ is nest-representable, so is its line digraph $L(D)$ (vertices: the arcs of $D$; arcs
+   $(a,b)\to(b,c)$).
+3. For every $k$ there is a graph of chromatic number exactly $k$ that lies in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$
+   and has a nest-representable orientation. So the property in (1) cannot by itself refute
+   $Q^*_{k,\mathrm{Sh}}(2,0110)$ for any $k$.
+
+*Proof.* (1) By (a), $J$ strictly shrinks along arcs, so there is no directed cycle. Suppose there were two
+distinct directed paths from $u$ to $w$. Neither is an initial segment of the other, because both end at $w$
+and $D$ is acyclic. So they leave the last vertex $x$ of their common initial segment through distinct
+out-neighbours $w_1\ne w_2$. By (a), $J(w)\subseteq J(w_1)\cap J(w_2)$, contradicting (b). Conditions (a)
+and (b) survive passing to a subdigraph. For a structure: Lemma C.1(1) says that an edge joins $x,y$ with
+$h_1(x)<h_1(y)$ and $y<x$, oriented $x\to y$; with $h_1(y)<y$ this is (a). Lemma C.4 is (b): disjointness of
+the point intervals $[h_1(w),w]$ of $H$ is the same as disjointness of the real intervals.
+
+(2) Give the vertex $(a,b)$ of $L(D)$ the interval $J(b)$. For an arc $(a,b)\to(b,c)$ we have $b\to c$ in $D$,
+so (a) for $L(D)$ is (a) for the arc $b\to c$. The out-neighbours of $(a,b)$ are the vertices $(b,c)$ with
+$c$ an out-neighbour of $b$; for two of them, $(b,c)$ and $(b,c')$ with $c\ne c'$, (b) for $L(D)$ is (b) for
+$c,c'$ in $D$. (If one wants distinct right endpoints, as in a structure, replace $J(b)$ by
+$[l_b-\varepsilon_a,\,r_b+\varepsilon_a]$ with distinct $\varepsilon_a$ smaller than half the least gap between
+the numbers $l_v,r_v$; this is not needed.)
+
+(3) By Theorem 1.6, Fact 1.2 and absoluteness (as in the proof of Theorem A(1)) there is
+$H\in\mathcal K^{2,0110}$ whose graph has chromatic number greater than $2^{k-1}$.
+Let $D_H$ be that graph with the orientation of Lemma C.1. By (1) and (2), $L(D_H)$ is nest-representable.
+By Remark C.3, it is a subgraph of $\mathrm{Sh}_2(|U|)$ ($U$ the vertex set of $H$), and
+$2^{k-1}<\chi(D_H)\le 2^{\chi(L(D_H))}$, so $\chi(L(D_H))\ge k$. Deleting vertices one at a time gives a subgraph
+of chromatic number exactly $k$, still in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$ and still nest-representable by
+(1). $\square$
+
+[computer] `interval_rep.py linedigraph SEED` builds a random structure $H$ of $\mathcal K^{2,0110}$. It checks
+(a) and (b) for $J(v)=[h_1(v),v]$, then for the intervals of $L(D_H)$ given in (2), and checks the embedding of
+$L(D_H)$ into $\mathrm{Sh}_2$. Separately, `interval_rep.py check8` decides nest-representability exactly: it
+tries all orientations, and for each one it runs a backtracking search over the disjointness alternatives;
+each branch is a system of strict inequalities, which is solvable iff it is acyclic. All $84$ connected,
+non-bipartite, special graphs on $8$ vertices turn out to be nest-representable. So among connected,
+non-bipartite graphs on $8$ vertices, Lemma C.4 excludes nothing that Lemma C.1 does not already exclude.
+
+**Conjecture L (weaker than N2).** For every $H\in\mathcal K^{2,0110}$, the graph of $L(D_H)$ lies in
+$\mathcal G^{2,0110}$. This follows from N2, because $L(D_H)$ is special (Remark C.3). It implies
+$Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, by Section 2 and Remark C.3, as in the proof of Lemma C.5(3).
 
 ## 5. Proposition D: a ZFC positive case
 
@@ -431,6 +527,12 @@ blow-ups $\Gamma[\overline{K}_{\aleph_1}]$). Also, by Fact 5.1, any two graphs o
 admit a common *homomorphic preimage* of chromatic number $k$ for every $k\le\aleph_0$ (a subgraph of
 $G_1\times G_2$, with the two projections); this is the relaxation of #62 in which "common subgraph" is
 replaced by "graph with homomorphisms into both". [proved]
+
+**Remark 5.2 [cited].** The conclusion of Proposition D stops at $\aleph_0$, and it cannot be pushed to
+$\aleph_1$ in general. Hajnal constructed $\aleph_1$ graphs of size $2^{\aleph_0}$ and chromatic number $\aleph_1$, no two
+of which contain a common subgraph of chromatic number $\aleph_1$ [Er85 p. 203]. More directly, if
+$\chi(G_0\times G_1)\le\aleph_0$ then $G_0$ and $G_1$ have no common $\aleph_1$-chromatic subgraph, because a common
+subgraph maps homomorphically into $G_0\times G_1$ [So15, Problem 4.1].
 
 ## 6. Proposition E: the sequential classes, and triangles
 
@@ -473,26 +575,56 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   for $n=2$: $1,3,17,167,2868,85868$ ($0110$) and $1,3,17,167,2870,86191$ ($0101$).
 - `verify_shift_0101.py`: Lemma B.1 for $k\le12$; $Z_7$ is not $3$-colourable.
 - `verify_multitree.py`: Lemma C.1 on all structures up to level $5$ ($n=2$, $e=0110$: 88 924
-  structures) and level $3$ ($n=3$, all four nested patterns); for comparison $56$ of the $3\,058$
+  structures) and level $3$ ($n=3$, all four nested patterns), including the strictness of
+  $h_1(x)\ne h_1(y)$ on edges; for comparison $56$ of the $3\,058$
   structures of $\mathcal K^{2,0101}$ of level $\le4$ are not multitrees.
 - `sh2_orientation_witness.py`: the multitree orientation of $\mathrm{Sh}_2(8)$ (Lemma C.2′).
 - **The graph $A$** with edges $01,03,06,12,14,23,35,45,46$ (7 vertices, 9 edges, chromatic number 3).
   - $A\in\mathcal G^{2,0110}$: `witness_special.py check data/witness_A_in_0110.json` rebuilds, from 8
     stored operations, a structure of $\mathcal K^{2,0110}$ (95 vertices) and verifies an embedding of $A$.
     (So $A$ is special, by Lemma C.1.)
-  - $A\notin\mathrm{Age}(\mathrm{Sh}_2(\omega))$: an embedding would use at most $14$ coordinates, and
-    `witness_special.py shift data/witness_A_in_0110.json 14` reports that $A$ is not a subgraph of
-    $\mathrm{Sh}_2(14)$. Independently, `shift_age.py` applies an exact criterion (an orientation whose forced
-    identifications of arc ends give an acyclic simple digraph; proof in its docstring) to all $2^9$
-    orientations and reports `False`; it agrees with subgraph matching on 300 random small graphs.
+  - $A\notin\mathrm{Age}(\mathrm{Sh}_2(\omega))$. A connected graph with $n$ vertices that embeds in
+    $\mathrm{Sh}_2(\omega)$ already embeds in $\mathrm{Sh}_2(n+1)$: along a spanning tree each vertex shares a
+    coordinate with an earlier neighbour, so at most $n+1$ coordinates are used, and they can be renumbered in
+    increasing order. `witness_special.py shift data/witness_A_in_0110.json 14` reports that $A$ is not a
+    subgraph of $\mathrm{Sh}_2(14)\supseteq\mathrm{Sh}_2(8)$. Independently, `shift_age.py` applies an exact
+    criterion (an orientation whose forced identifications of arc ends give an acyclic simple digraph; proof
+    in its docstring) to all $2^9$ orientations and reports `False`. `cmp_shift_age.py 600 1` compares this
+    criterion with subgraph matching in $\mathrm{Sh}_2(n+1)$ on 543 random connected triangle-free graphs
+    (465 positive, 78 negative); they always agree (`data/cmp_shift_age.log`).
   - Hence $\mathcal G^{2,0110}\not\subseteq\mathrm{Age}(\mathrm{Sh}_2(\omega))$.
-- `special_small.py e 7 N 1 90` (reproducible, seed 1): among the 18 connected, non-bipartite, special
+- **The graph $B$** with edges $01,02,04,15,17,23,29,34,36,38,56,58,67,78,79$ (10 vertices, 15 edges,
+  chromatic number 3), found by review 2.
+  - $B\in\mathcal G^{2,0101}$: `witness_special.py check data/witness_B_in_0101.json` (5 operations, a structure
+    with 12 vertices).
+  - $B\in\mathcal G^{2,0110}$: `witness_special.py check data/witness_B_in_0110.json` (10 operations, a structure
+    with 378 vertices).
+  - $B\notin\mathrm{Age}(\mathrm{Sh}_2(\omega))$: `witness_special.py shift data/witness_B_in_0101.json 11` reports
+    `False` ($n+1=11$ suffices), and `shift_age.py` agrees. Its subgraph with edges
+    $01,02,14,16,23,28,35,37,47,56,67,68$ (9 vertices) is not in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$ either.
+  - Hence $\mathcal G^{2,0101}\supsetneq\mathrm{Age}(\mathrm{Sh}_2(\omega))$: the inclusion of Theorem B is strict. The
+    two non-sequential classes with $n=2$ share graphs outside $\mathrm{Age}(\mathrm{Sh}_2(\omega))$, so
+    $Q^*_4(0101,0110)$ could hold even if $Q^*_{4,\mathrm{Sh}}(2,0110)$ fails.
+- `special_small.py e 7 N 1 90` (pattern $e$, $N$ samples, seed 1, at most 90 vertices; reproducible): among the 18 connected, non-bipartite, special
   graphs with at most 7 vertices, all 18 occur in random structures of $\mathcal K^{2,0110}$ (within 408
   samples) and of $\mathcal K^{3,011100}$. [heuristic] In $\mathcal K^{2,0101}$, 4000 samples found 16 of them;
-  the two missing ones are $A$ and a supergraph of $A$, consistent with Conjecture C2 below. In
+  the two missing ones are $A$ and a supergraph of $A$. This is not explained: $A$ lies in no structure of
+  level $\le5$ of $\mathcal K^{2,0101}$ (all 89 249 checked), but that decides nothing. In
   $\mathcal K^{3,011010}$, 3000 samples found only the $7$-cycle and nothing containing a $5$-cycle, and
   $\mathcal K^{3,010110}$ behaves the same way, which suggests that some nested classes with $n=3$ have no
   $5$-cycles.
+- [heuristic] `special8.py` (exact subgraph tests with `fastmatch.py`, which agrees with networkx VF2 on
+  random instances, `fastmatch.py selftest`). There are 85 connected, non-bipartite, triangle-free graphs on
+  8 vertices; 84 are special, the exception being the Wagner graph (the circulant $C_8(1,4)$). Five runs on
+  $\mathcal K^{2,0110}$ used about $290\,000$ random structures in all, with at most 90, 200, 300 and 400
+  vertices and different proportions of the two operations (`data/special8_0110_seed*.log`). All five found
+  the same 80 graphs and missed the same four. Two of the four contain the other two. The minimal ones are
+  $\#58$, with edges $05,07,12,17,23,25,36,37,45,47,56$, and $\#65$, with edges $01,04,07,12,23,25,37,45,56,67$.
+  The graph $\#65$ is an $8$-cycle with two crossing long diagonals, a subgraph of the Wagner graph, and a
+  subgraph of $\mathrm{Sh}_2(6)$ (map $0,\dots,7$ to $01,13,34,23,14,45,24,12$). This suggests that
+  $\mathcal G^{2,0110}$ is a proper subclass of the special graphs which misses some special members of
+  $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. All 84 graphs are nest-representable (Lemma C.5), so Lemmas C.1 and C.4 do
+  not explain the four missing ones.
 - [heuristic] All graphs of levels $\le5$ of $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ are $3$-colourable
   (up to 32 vertices); the top iteration of $0101$ reaches $\chi=4$ at 29 vertices; for $0110$ every periodic
   amalgamation rule we tried stayed $3$-colourable up to about 290 vertices.
@@ -506,13 +638,23 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
 
 ## 8. What is open
 
-- $Q^*$ and $Q^*_\omega$ in general. For $n\le2$ everything reduces to $Q^*_{k,\mathrm{Sh}}(2,0110)$
-  (Section 6): *does the nested class $\mathcal K^{2,0110}$ contain a $4$-chromatic subgraph of
-  $\mathrm{Sh}_2(\omega)$?* A negative answer gives, by Theorem A(1), the consistency of a negative answer to
-  #62; a positive answer gives $Q^*$ for all classes with $n\le2$.
-- **Conjecture N2.** $\mathcal G^{2,0110}$ is the class of all finite special graphs. By Remark C.3 this would
-  give $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$. Evidence: Section 7 (all small special graphs occur).
-- **Conjecture C2.** $\mathcal G^{2,0101}=\mathrm{Age}(\mathrm{Sh}_2(\omega))$ ($\supseteq$ is Theorem B).
+- $Q^*$ and $Q^*_\omega$ in general. For $n\le2$ the only open pair is $(0101,0110)$ (Section 6). Consider
+  the question $Q^*_{k,\mathrm{Sh}}(2,0110)$: *does the nested class $\mathcal K^{2,0110}$ contain a $k$-chromatic
+  subgraph of $\mathrm{Sh}_2(\omega)$?* A positive answer gives $Q^*_k$ for all classes with $n\le2$. A negative
+  answer for $k=4$ gives, by Theorem A(1), the consistency of a negative answer to #62. Since
+  $\mathcal G^{2,0101}$ is strictly larger than $\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Section 7), $Q^*_4(0101,0110)$
+  itself might be easier.
+- **Conjecture L** (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. It implies
+  $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$.
+- **Conjecture N2** (stronger than L): $\mathcal G^{2,0110}$ is the class of all finite special graphs. It holds for
+  connected graphs with at most $7$ vertices (Section 7). But on $8$ vertices four special graphs were never
+  found, so it is probably false.
+- The previous version also conjectured $\mathcal G^{2,0101}=\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Conjecture C2).
+  Review 2 refuted it with the graph $B$ of Section 7.
+- Suppose $\mathcal G^{2,0110}$ really misses special members of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. Then the failure
+  of $Q^*_{4,\mathrm{Sh}}(2,0110)$, and with it the consistency of a negative answer to #62, is a real
+  possibility. A proof that $\#58$ or $\#65$ is not in $\mathcal G^{2,0110}$ would need invariants beyond
+  Lemmas C.1 and C.4. The configurations of four vertices that never occur (Section 7) are natural candidates.
 - The classes with $n\ge3$: Section 7 suggests that some nested classes with $n=3$ have no $5$-cycles, so
   Conjecture N2 does not extend verbatim.
 - #62 itself (both the $4$ and the $\aleph_0$ version) remains open in ZFC; nothing here decides it.
@@ -523,7 +665,8 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   relations*, Indag. Math. 13 (1951) 371–373.
 - [Er85] P. Erdős, *Problems and results on chromatic numbers in finite and infinite graphs*, in: Graph
   Theory with Applications to Algorithms and Computer Science, Wiley 1985, pp. 201–213 (Hajnal's product
-  theorem p. 201; Galvin's observation p. 203).
+  theorem p. 201; #62, Hajnal's $\aleph_1$ graphs without a common $\aleph_1$-chromatic subgraph, and Galvin's
+  observation, p. 203).
 - [Er87] P. Erdős, *Some problems on finite and infinite graphs*, Contemp. Math. 65 (1987) 223–228, p. 224,
   Problem 4.
 - [HE72] C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
@@ -534,7 +677,12 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   (arXiv math/9402213): definition p. 218, Theorem 1 p. 218, Lemma 7 p. 223, Theorem 2 p. 223, Lemma 8
   pp. 223–224, Theorem 3 p. 224.
 - [K11] P. Komjáth, *The chromatic number of infinite graphs — a survey*, Discrete Math. 311 (2011),
-  pp. 1448–1450 (#62 open, p. 1449). [K13] P. Komjáth, *Erdős's work on infinite graphs* (2013), p. 8 (#62 open,
-  "a question we do not even have a reasonable guess about") and p. 10 (Galvin's observation).
+  pp. 1448–1450 (Erdős–Hajnal, $K_{n,\aleph_1}$, p. 1448; finite bipartite graphs and #62 open, p. 1449).
+- [K13] P. Komjáth, *Erdős's work on infinite graphs* (2013), p. 8 (#62 stated as an open conjecture; Komjáth
+  adds that it "states a hard claim without telling what 4-chromatic subgraphs must be contained in
+  uncountably chromatic graphs, a question we do not even have a reasonable guess about") and p. 10
+  (Galvin's observation).
 - [PR81] S. Poljak, V. Rödl, *On the arc-chromatic number of a digraph*, J. Combin. Theory Ser. B 31 (1981)
   190–198.
+- [So15] D. T. Soukup, *Open problems around uncountable graphs*, handout, University of East Anglia
+  workshop, November 2015, Problem 4.1.

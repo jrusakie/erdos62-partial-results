@@ -15,6 +15,7 @@ import networkx as nx
 from networkx.algorithms import isomorphism as iso
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from kne import base, edgeless, oneedge
+from fastmatch import find_subgraph, plan
 
 
 def build(e, ops):
@@ -36,6 +37,7 @@ def parse(edges):
 
 def find(e, seed, maxv, samples, out, edges):
     H = parse(edges)
+    pl = plan(H)
     rng = random.Random(seed)
     for it in range(samples):
         S = base(len(e) // 2); ops = []
@@ -48,9 +50,9 @@ def find(e, seed, maxv, samples, out, edges):
             else:
                 x = rng.randrange(m); S = edgeless(S, x); ops.append(('+', x))
         G = graph(S)
-        GM = iso.GraphMatcher(G, H)
-        if GM.subgraph_is_monomorphic():
-            emb = {int(h): int(g) for g, h in GM.mapping.items()}
+        found = find_subgraph({v: set(G[v]) for v in G}, H, pl)   # exact (fastmatch.py selftest)
+        if found is not None:
+            emb = {int(h): int(g) for h, g in found.items()}
             json.dump({'pattern': e, 'ops': ops, 'target_edges': sorted(map(list, H.edges())),
                        'embedding_target_to_structure': emb, 'sample': it, 'seed': seed}, open(out, 'w'))
             print('found in sample', it, 'structure with', len(S[1]), 'vertices,', len(ops), 'operations ->', out)

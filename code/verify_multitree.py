@@ -45,7 +45,8 @@ def check_class(n, e, T):
             arcs = []
             for (u, v) in edges:
                 x, y = (u, v) if tup[u][0] < tup[v][0] else (v, u)
-                if not (y < x): bad_shape += 1
+                # Lemma C.1(1): distinct h_1 values (strict), and the inner end is the smaller point
+                if tup[u][0] == tup[v][0] or not (y < x): bad_shape += 1
                 arcs.append((x, y))
             if not multitree(list(tup), arcs): bad_mt += 1
     return total, bad_shape, bad_mt

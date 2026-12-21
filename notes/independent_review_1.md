@@ -39,7 +39,8 @@ No fatal error. One serious error and several minor ones, listed below with what
    "a finite combinatorial shadow" instead of "a reduction".
 5. "Cannot witness the negative answer through Theorem A" is only true for A(1). **Fix:** done. The
    reviewer's suggestion that $Q^*_{4,\mathrm{Sh}}(2,0110)$ decides the whole case $n\le2$ is now stated
-   (Theorem B, last sentence; Section 0; Section 6).
+   (Theorem B, last sentence; Section 0; Section 6). (Review 2 later showed that this holds in one direction
+   only; see `independent_review_2.md`, point 2.)
 6. The claim that $(0101,0110)$ is the only non-trivial pair with $n\le2$ was true but unproved. The
    reviewer supplied the argument for the sequential patterns and checked clique numbers $2,\dots,8$ by
    computer. **Fix:** new Proposition E, plus Remark E.1 (non-sequential classes are triangle-free), with
