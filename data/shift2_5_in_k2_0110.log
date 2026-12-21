@@ -1,0 +1,9 @@
+target 9 vertices 10 edges
+level 0 structures 1 distinct graphs tested 0 found 0
+level 1 structures 3 distinct graphs tested 0 found 0
+level 2 structures 17 distinct graphs tested 0 found 0
+level 3 structures 167 distinct graphs tested 0 found 0
+./.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+level 4 structures 2868 distinct graphs tested 174 found 0
+FOUND at level 5 structure (30, ((2, (1, 2)), (5, (4, 5)), (8, (7, 8)), (9, (6, 9)), (12, (11, 12)), (15, (14, 15)), (18, (17, 18)), (19, (16, 19)), (20, (10, 20)), (21, (13, 21)), (22, (10, 22)), (23, (0, 23)), (24, (3, 24)), (25, (0, 25)), (26, (10, 26)), (27, (0, 27)), (28, (3, 28)), (29, (0, 29))), ((2, 23), (2, 25), (2, 27), (2, 29), (5, 24), (5, 28), (8, 9), (9, 23), (9, 24), (9, 27), (9, 28), (12, 20), (12, 22), (12, 26), (15, 21), (18, 19), (19, 20), (19, 21), (20, 23), (20, 27), (21, 22), (21, 26), (24, 25), (28, 29)))

@@ -6,3 +6,7 @@ sources/*.pdf
 sources/png/
 sources/*.html
 sources/txt/
+
+# local working documents for the submission (not published)
+COMPROBACIONES.md
+SUBMISSION.md

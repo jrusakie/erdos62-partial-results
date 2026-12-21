@@ -1,0 +1,16 @@
+nested patterns (Lemma C.1 predicts 0 violations):
+  n=2 e=0110 levels<=5: 88924 structures, edge-shape violations 0, non-multitree 0
+  n=2 e=1001 levels<=5: 88924 structures, edge-shape violations 0, non-multitree 0
+  n=3 e=001110 levels<=3: 395 structures, edge-shape violations 0, non-multitree 0
+  n=3 e=010110 levels<=3: 396 structures, edge-shape violations 0, non-multitree 0
+  n=3 e=011010 levels<=3: 396 structures, edge-shape violations 0, non-multitree 0
+  n=3 e=011100 levels<=3: 395 structures, edge-shape violations 0, non-multitree 0
+crossing patterns (no such property expected):
+  n=2 e=0101 levels<=4: 3058 structures, non-multitree 56
+  n=3 e=010101 levels<=3: 396 structures, non-multitree 0
+  n=3 e=011001 levels<=3: 396 structures, non-multitree 0
+Sh_2(3) has a multitree orientation: True
+Sh_2(4) has a multitree orientation: True
+Sh_2(5) has a multitree orientation: True
+Sh_2(6) has a multitree orientation: True
+Sh_2(7) has a multitree orientation: True

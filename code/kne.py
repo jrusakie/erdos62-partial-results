@@ -66,7 +66,8 @@ def oneedge(S, y, e):
                 f[c][q] = cur
             cur += 1
     nt, ne = remap(S, f)
-    ne.add((f[0][y], f[1][y]))
+    a0, a1 = f[0][y], f[1][y]
+    ne.add((min(a0, a1), max(a0, a1)))
     return (cur, nt, frozenset(ne))
 
 def generate(n, e, T, cap=None):

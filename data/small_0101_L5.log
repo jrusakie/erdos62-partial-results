@@ -1,0 +1,3 @@
+ordered induced connected subgraphs: 11812 28.1 s
+iso classes (induced): 81 29.7 s
+iso classes (closed under edge deletion, connected): 88 29.8 s
