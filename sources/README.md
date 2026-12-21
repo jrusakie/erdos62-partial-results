@@ -35,3 +35,7 @@ PDFs and HTML pages were downloaded locally for reading and are not committed. L
   https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/62.lean
   (copy in `62.lean`, Apache-2.0)
 - Site report: https://erdosproblemaday.com/report/62
+- Third-party Lean disproof of the Formal Conjectures variant `erdos_62.variants.large_girth` (Erdős's 1987
+  large-girth prediction), not checked by us: pull request 2 (merged 2026-12-18) of
+  https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth, and
+  https://github.com/Presencis-com/erdos-62-large-girth-disproof

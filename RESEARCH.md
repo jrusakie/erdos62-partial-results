@@ -330,6 +330,14 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
     `erdos_62`. Nothing here does. Theorems F and G are ZFC theorems, but about the Komjáth–Shelah classes;
     formalising them would mean formalising the two amalgamations, the closure C_5 and the SAT certificates,
     far beyond the time available, and it would not touch the statement of `erdos_62`.
+20. **Neither half of #62 is settled (recorded at the start of proof.md Section 8).** The brief asked, in
+    case of a model-based "no", to settle the other half or to justify completeness. There is no
+    model-based "no" here: no finite statement of Theorems A and A′ is known to fail, and Proposition 4A.15
+    and Computation L.4 weakly suggest that the n = 2 route fails. Nor is there a "yes": a ZFC proof would give ZFC
+    proofs of Q* and of every Q*_{4,Sh_r}(n,e); Erdős's large-girth prediction (Er87 p. 224), which would
+    give it, has been reported disproved (above, unchecked); and Lambie-Hanson's ZFC Theorem A (Adv. Math.
+    369, 2020; `sources/arxiv_1902.08177.pdf` p. 2) rules out a uniform bound on the size of the common
+    subgraph. So the brief's fallback applies: the result is partial. Checked by review 10.
 
 ## Status checks before submission (2026-12-21, first check)
 
@@ -340,7 +348,10 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
 - mathmining.xyz: no entry for problem 62 in the embedded data.
 - GitHub: `vibemathing/problem-um-ep-62-erd-s-problem-62-2bab8763` is an empty scaffold (no results, two
   commits of 2026-09-06). `Presencis-com/erdos-62-large-girth-disproof` (2026-12-17/20) is a Lean disproof of
-  the `large_girth` variant only (Erdős's 1987 large-girth prediction), not of #62.
+  the `large_girth` variant only (Erdős's 1987 large-girth prediction), not of #62. The same disproof was
+  merged on 2026-12-18 as pull request 2 of
+  `lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth` (local snapshot, not
+  committed: `sources/txt/lean4human_large_girth_PR2_snapshot_2026-12-21.txt`). We did not check it.
 
 Later checks the same day, after the reviews and just before publishing, gave the same picture:
 erdosproblems.com/62 still shows Comments (0), Proof claims (0), Proof expositions (0), Currently working on
@@ -421,6 +432,11 @@ erdosproblems.com/62 shows Comments (0), Proof claims (0), "No proof expositions
 - Verification of Computation L.4 (fresh subagent; definitions and data files only, own code): confirmed
   every number; one wording point (88 924 counts structures with repetitions). See
   `notes/independent_verification_L4.md`; code in `code/independent_L4/`.
+- Review 10 (fresh subagent; the opening of Section 8, which says why neither half of #62 is settled):
+  accurate in essence, every cross-reference right; one overstatement (Proposition 4A.15 covers the
+  4-vertex conditions and Rules R, S, T, not the 5-vertex ones; the same in a later Section 8 bullet), a
+  heuristic with weak support stated too strongly, and precision points. All handled. See
+  `notes/independent_review_10.md`.
 
 ## Working ideas (not proved)
 

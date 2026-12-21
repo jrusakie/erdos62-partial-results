@@ -187,7 +187,7 @@ The other scripts in `code/` are exploration tools; their outputs are in `data/`
 
 ## Reviews
 
-Nine independent reviews and three independent re-implementations were done by fresh AI instances (Claude
+Ten independent reviews and three independent re-implementations were done by fresh AI instances (Claude
 Opus 5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
 - Review 1 found one serious error, now fixed: Theorem A(1) needs $2^{\aleph_0}<2^{\aleph_1}$ in the
   ground model.
@@ -211,6 +211,9 @@ Opus 5.5), not by human mathematicians. Each received the text and code it neede
   reproduced Computation L.4 with its own code. It asked for clearer labels, a correct account of how the
   witnesses were found, and witnesses for the bipartite 2-cores too, so that the computation needs no cited
   fact; all done.
+- Review 10 (the opening of Section 8, which says why neither half of #62 is settled) found it accurate in
+  essence, with every cross-reference right. It flagged one overstatement about which conditions
+  Proposition 4A.15 covers, a heuristic stated too strongly, and points of precision; all handled.
 - A re-implementation of the closure $C_5$ from the definitions gave the same sets with four methods.
 - A re-implementation of the search behind Theorem G, with its own encoding and three SAT solvers, confirmed
   it and found the 33 forced edges that give the short proof. Its code, in `code/independent/`, is the second
