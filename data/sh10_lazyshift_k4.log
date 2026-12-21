@@ -1,0 +1,18 @@
+$ python code/rep5.py lazyshift 10 6 1 4
+forbidden-configuration clauses: 364084
+N=10: 16490 vars, 1503207 clauses, built in 1 s; 0 configurations with 5 vertices added lazily; 6 random colourings per iteration, seed 1
+50 iterations, 690 colouring clauses, 0 placement clauses 67 s
+100 iterations, 1382 colouring clauses, 0 placement clauses 135 s
+150 iterations, 2056 colouring clauses, 0 placement clauses 206 s
+FOUND after 163 iterations: 32 vertices, 68 edges 219 s
+EDGES [[[0, 1], [1, 2]], [[0, 1], [1, 3]], [[0, 1], [1, 4]], [[0, 1], [1, 5]], [[0, 1], [1, 6]], [[0, 2], [2, 3]], [[0, 2], [2, 6]], [[0, 2], [2, 7]], [[0, 2], [2, 8]], [[0, 3], [3, 5]], [[0, 3], [3, 6]], [[0, 3], [3, 9]], [[1, 2], [2, 4]], [[1, 2], [2, 5]], [[1, 2], [2, 6]], [[1, 2], [2, 7]], [[1, 2], [2, 8]], [[1, 3], [3, 6]], [[1, 3], [3, 7]], [[1, 3], [3, 8]], [[1, 3], [3, 9]], [[1, 4], [4, 5]], [[1, 4], [4, 6]], [[1, 4], [4, 7]], [[1, 4], [4, 8]], [[1, 5], [5, 6]], [[1, 5], [5, 9]], [[1, 6], [6, 7]], [[1, 6], [6, 8]], [[2, 3], [3, 4]], [[2, 3], [3, 6]], [[2, 3], [3, 7]], [[2, 3], [3, 8]], [[2, 3], [3, 9]], [[2, 4], [4, 5]], [[2, 4], [4, 6]], [[2, 4], [4, 7]], [[2, 4], [4, 8]], [[2, 5], [5, 8]], [[2, 5], [5, 9]], [[2, 6], [6, 7]], [[2, 6], [6, 8]], [[2, 7], [7, 8]], [[2, 8], [8, 9]], [[3, 4], [4, 5]], [[3, 4], [4, 6]], [[3, 4], [4, 7]], [[3, 4], [4, 8]], [[3, 5], [5, 6]], [[3, 5], [5, 7]], [[3, 5], [5, 8]], [[3, 6], [6, 7]], [[3, 6], [6, 8]], [[3, 7], [7, 8]], [[3, 8], [8, 9]], [[4, 5], [5, 7]], [[4, 5], [5, 9]], [[4, 6], [6, 7]], [[4, 6], [6, 8]], [[4, 7], [7, 8]], [[4, 8], [8, 9]], [[5, 6], [6, 7]], [[5, 6], [6, 8]], [[5, 7], [7, 8]], [[5, 8], [8, 9]], [[6, 7], [7, 8]], [[6, 8], [8, 9]], [[7, 8], [8, 9]]]
+REP {'(0, 1)': (58, 59), '(0, 2)': (74, 78), '(0, 3)': (10, 26), '(1, 2)': (52, 60), '(1, 3)': (56, 61), '(1, 4)': (56, 62), '(1, 5)': (49, 64), '(1, 6)': (7, 86), '(2, 3)': (63, 79), '(2, 4)': (54, 55), '(2, 5)': (7, 68), '(2, 6)': (7, 87), '(2, 7)': (7, 84), '(2, 8)': (7, 89), '(3, 4)': (65, 66), '(3, 5)': (9, 27), '(3, 6)': (7, 81), '(3, 7)': (7, 82), '(3, 8)': (7, 88), '(3, 9)': (7, 80), '(4, 5)': (7, 77), '(4, 6)': (7, 67), '(4, 7)': (7, 85), '(4, 8)': (7, 72), '(5, 6)': (7, 76), '(5, 7)': (8, 48), '(5, 8)': (8, 43), '(5, 9)': (50, 51), '(6, 7)': (38, 39), '(6, 8)': (40, 46), '(7, 8)': (28, 47), '(8, 9)': (41, 42)}
+
+# The graph and representation above, written to a JSON file (N, edges, rep) and checked:
+$ python code/forced_edges.py verify FOUND.json
+re-checked: subgraph of Sh_2(10) True, 3-colourable False, minimum degree 3, no copy of #65, #58 or L False
+contains a copy of #65: True, of #58: False, of L: False
+$ python code/rep5.py checkrep FOUND.json 4
+32 vertices, 68 edges; representation valid True; (I0) True; (I2) True; sets of at most 4 vertices: 41448, not sub-realizable in C_5: 0
+$ python code/rep5.py checkrep FOUND.json 5
+32 vertices, 68 edges; representation valid True; (I0) True; (I2) True; sets of at most 5 vertices: 242824, not sub-realizable in C_5: 71

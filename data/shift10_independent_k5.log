@@ -1,0 +1,72 @@
+12:35:40 args {'N': 10, 'mode': 'lazy', 'maxk': 5, 'solver': 'cadical195', 'mindeg': 1, 'eagerk': 3, 'checkall': 1, 'tag': 'sh10_k5', 'plaincuts': 0}
+12:35:40 dropping vertices of degree < 3: [(0, 7), (0, 8), (0, 9), (1, 8), (1, 9), (2, 9)]
+12:35:41 model: 39 vertices, 112 edges, 78 endpoints, 741 pointer pairs, 301340 weak-order clauses, vars 3856 (0.6s)
+12:35:41 min-degree>=3 clauses: 1150
+12:35:41 eager patterns (k<=3): 4122 clauses (0.0s)
+12:35:41 setup done in 0.7s; clauses so far 307392
+12:35:41 it 1: |E(F)|=0 cut=2 viol=0 cuts=1 adm=0 solve 0.0s check 0.0s
+12:35:41 it 2: |E(F)|=9 cut=2 viol=9 cuts=2 adm=9 solve 0.0s check 0.0s
+12:35:41 it 3: |E(F)|=35 cut=2 viol=47 cuts=3 adm=56 solve 0.0s check 0.1s
+12:35:41 it 4: |E(F)|=36 cut=2 viol=27 cuts=4 adm=83 solve 0.0s check 0.1s
+12:35:42 it 5: |E(F)|=49 cut=3 viol=62 cuts=5 adm=145 solve 0.0s check 0.5s
+12:35:42 it 6: |E(F)|=55 cut=3 viol=38 cuts=6 adm=183 solve 0.0s check 1.3s
+12:35:43 it 7: |E(F)|=54 cut=3 viol=36 cuts=7 adm=219 solve 0.0s check 2.1s
+12:35:44 it 8: |E(F)|=50 cut=6 viol=43 cuts=8 adm=262 solve 0.0s check 2.6s
+12:35:44 it 9: |E(F)|=49 cut=2 viol=23 cuts=9 adm=285 solve 0.0s check 3.1s
+12:36:01 it 25: |E(F)|=60 cut=2 viol=49 cuts=25 adm=1223 solve 0.1s check 19.7s
+12:36:25 it 50: |E(F)|=58 cut=3 viol=55 cuts=50 adm=2524 solve 0.3s check 43.0s
+12:36:55 it 75: |E(F)|=57 cut=5 viol=42 cuts=75 adm=3906 solve 0.4s check 73.5s
+12:37:24 it 100: |E(F)|=64 cut=5 viol=55 cuts=100 adm=5343 solve 0.6s check 102.2s
+12:37:56 it 125: |E(F)|=57 cut=4 viol=82 cuts=125 adm=6975 solve 0.8s check 133.3s
+12:38:23 it 150: |E(F)|=48 cut=4 viol=39 cuts=150 adm=8763 solve 1.1s check 159.7s
+12:38:50 it 175: |E(F)|=67 cut=2 viol=73 cuts=175 adm=10251 solve 1.3s check 186.5s
+12:39:20 it 200: |E(F)|=63 cut=2 viol=41 cuts=200 adm=12040 solve 1.6s check 216.2s
+12:39:48 it 225: |E(F)|=64 cut=4 viol=54 cuts=225 adm=13817 solve 1.8s check 243.8s
+12:40:17 it 250: |E(F)|=64 cut=4 viol=74 cuts=250 adm=15716 solve 2.1s check 272.5s
+12:40:45 it 275: |E(F)|=63 cut=3 viol=64 cuts=275 adm=17650 solve 2.4s check 299.7s
+12:41:11 it 300: |E(F)|=63 cut=4 viol=74 cuts=300 adm=19250 solve 3.0s check 325.4s
+12:41:42 it 325: |E(F)|=73 cut=2 viol=93 cuts=325 adm=21317 solve 3.5s check 355.6s
+12:42:09 it 350: |E(F)|=70 cut=4 viol=65 cuts=350 adm=22920 solve 3.9s check 382.0s
+12:42:39 it 375: |E(F)|=72 cut=3 viol=59 cuts=375 adm=24477 solve 4.2s check 411.4s
+12:43:06 it 400: |E(F)|=74 cut=2 viol=47 cuts=400 adm=25977 solve 4.6s check 437.9s
+12:43:38 it 425: |E(F)|=73 cut=4 viol=85 cuts=425 adm=27642 solve 5.2s check 469.3s
+12:44:11 it 450: |E(F)|=76 cut=3 viol=46 cuts=450 adm=29228 solve 5.7s check 502.0s
+12:44:45 it 475: |E(F)|=71 cut=6 viol=75 cuts=475 adm=30755 solve 6.0s check 534.8s
+12:45:15 it 500: |E(F)|=69 cut=3 viol=101 cuts=500 adm=32180 solve 7.0s check 564.1s
+12:45:46 it 525: |E(F)|=74 cut=4 viol=77 cuts=525 adm=33414 solve 7.5s check 594.1s
+12:46:18 it 550: |E(F)|=70 cut=2 viol=66 cuts=550 adm=34729 solve 8.0s check 625.6s
+12:46:47 it 575: |E(F)|=71 cut=4 viol=84 cuts=575 adm=35681 solve 8.6s check 654.4s
+12:47:19 it 600: |E(F)|=66 cut=3 viol=37 cuts=600 adm=36956 solve 9.2s check 685.7s
+12:47:52 it 625: |E(F)|=78 cut=6 viol=82 cuts=625 adm=38296 solve 10.4s check 717.3s
+12:48:24 it 650: |E(F)|=76 cut=4 viol=35 cuts=650 adm=39500 solve 11.4s check 748.0s
+12:48:54 it 675: |E(F)|=66 cut=2 viol=55 cuts=675 adm=40434 solve 12.4s check 776.5s
+12:49:24 it 700: |E(F)|=72 cut=3 viol=36 cuts=700 adm=41396 solve 13.0s check 805.9s
+12:49:54 it 725: |E(F)|=74 cut=3 viol=59 cuts=725 adm=42345 solve 13.6s check 835.6s
+12:50:26 it 750: |E(F)|=72 cut=4 viol=16 cuts=750 adm=43093 solve 14.4s check 866.6s
+12:50:57 it 775: |E(F)|=73 cut=5 viol=41 cuts=775 adm=44170 solve 15.2s check 896.4s
+12:51:27 it 800: |E(F)|=80 cut=5 viol=0 cuts=800 adm=44966 solve 16.0s check 925.9s
+12:51:58 it 825: |E(F)|=74 cut=3 viol=49 cuts=825 adm=45783 solve 17.3s check 955.5s
+12:52:30 it 850: |E(F)|=74 cut=3 viol=56 cuts=850 adm=46661 solve 18.3s check 986.0s
+12:53:00 it 875: |E(F)|=73 cut=5 viol=75 cuts=875 adm=47482 solve 19.3s check 1015.3s
+12:53:32 it 900: |E(F)|=71 cut=3 viol=25 cuts=900 adm=48174 solve 20.9s check 1045.1s
+12:54:03 it 925: |E(F)|=68 cut=3 viol=23 cuts=925 adm=48762 solve 21.7s check 1075.6s
+12:54:34 it 950: |E(F)|=73 cut=3 viol=17 cuts=950 adm=49641 solve 22.8s check 1104.8s
+12:55:03 it 975: |E(F)|=68 cut=3 viol=15 cuts=975 adm=50374 solve 23.3s check 1133.4s
+12:55:32 it 1000: |E(F)|=75 cut=4 viol=50 cuts=1000 adm=51230 solve 24.7s check 1161.0s
+12:56:01 it 1025: |E(F)|=74 cut=4 viol=11 cuts=1025 adm=52024 solve 25.4s check 1189.1s
+12:56:31 it 1050: |E(F)|=79 cut=4 viol=72 cuts=1050 adm=52801 solve 27.1s check 1217.2s
+12:57:00 it 1075: |E(F)|=76 cut=4 viol=25 cuts=1075 adm=53423 solve 28.5s check 1244.5s
+12:57:28 it 1100: |E(F)|=74 cut=4 viol=42 cuts=1100 adm=54130 solve 29.7s check 1271.1s
+12:57:58 it 1125: |E(F)|=68 cut=4 viol=15 cuts=1125 adm=54782 solve 31.3s check 1299.8s
+12:58:28 it 1150: |E(F)|=72 cut=4 viol=22 cuts=1150 adm=55395 solve 33.0s check 1328.5s
+12:58:56 it 1175: |E(F)|=78 cut=4 viol=15 cuts=1175 adm=55880 solve 34.8s check 1353.9s
+12:59:30 it 1200: |E(F)|=79 cut=5 viol=34 cuts=1200 adm=56416 solve 38.2s check 1385.1s
+13:00:03 it 1225: |E(F)|=77 cut=4 viol=11 cuts=1225 adm=56928 solve 40.7s check 1415.2s
+13:00:32 it 1250: |E(F)|=76 cut=3 viol=9 cuts=1250 adm=57431 solve 42.6s check 1442.0s
+13:01:01 it 1275: |E(F)|=71 cut=4 viol=31 cuts=1275 adm=58000 solve 45.5s check 1468.3s
+13:01:31 it 1300: |E(F)|=71 cut=5 viol=19 cuts=1300 adm=58437 solve 49.1s check 1494.1s
+13:02:03 it 1325: |E(F)|=77 cut=4 viol=15 cuts=1325 adm=58931 solve 55.4s check 1520.3s
+13:02:34 it 1350: |E(F)|=74 cut=4 viol=15 cuts=1350 adm=59240 solve 59.0s check 1547.1s
+13:03:11 it 1375: |E(F)|=78 cut=6 viol=29 cuts=1375 adm=59766 solve 68.7s check 1574.2s
+13:03:40 UNSAT after 1396 iterations: 1395 colouring cuts, 60169 admissibility clauses; solve 75.6s, check 1596.3s, total 1679.6s
+13:03:40 CNF written: 3856 variables, 368956 clauses

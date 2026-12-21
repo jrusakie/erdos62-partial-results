@@ -1,6 +1,6 @@
 {
 "N": 10,
-"note": "4-chromatic subgraph of Sh_2(10) with a representation satisfying the 4-vertex conditions (proof.md, Section 8); found by the independent search of review 6, representation from rep5.py graph EDGES 4",
+"note": "4-chromatic subgraph of Sh_2(10) with a representation satisfying the 4-vertex conditions (proof.md, Section 8); found by running, for N = 10, the search code that review 6 wrote for its own checks; representation from rep5.py graph EDGES 4",
 "edges": [
 [
 "0,1",

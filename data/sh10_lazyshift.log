@@ -1,0 +1,12 @@
+$ .venv/bin/python code/rep5.py lazyshift 10
+forbidden-configuration clauses: 364084
+N=10: 16490 vars, 1503207 clauses, built in 1 s; 42 configurations with 5 vertices added lazily; 6 random colourings per iteration, seed 1
+50 iterations, 694 colouring clauses, 1578 placement clauses 97 s
+100 iterations, 1386 colouring clauses, 3713 placement clauses 231 s
+150 iterations, 2068 colouring clauses, 5769 placement clauses 366 s
+200 iterations, 2731 colouring clauses, 8000 placement clauses 540 s
+250 iterations, 3392 colouring clauses, 9747 placement clauses 756 s
+300 iterations, 4076 colouring clauses, 11345 placement clauses 962 s
+350 iterations, 4747 colouring clauses, 12845 placement clauses 1232 s
+400 iterations, 5407 colouring clauses, 14450 placement clauses 1653 s
+UNSAT after 419 iterations (5653 colouring clauses, 14931 placement clauses): no 4-chromatic subgraph of Sh_2(10) with minimum degree >= 3 has a 5-admissible representation 1891 s

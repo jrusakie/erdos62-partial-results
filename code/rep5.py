@@ -23,9 +23,21 @@ Modes:
                      subgraph, of minimum degree >= 3, so MINDEG = 3 loses nothing.  With the optional
                      argument 4, only the six forbidden configurations with 4 vertices are used (the
                      4-vertex conditions alone).
+  lazyshift N [K [SEED [MAXK]]]  the question of shift N 3, with the six 4-vertex configurations encoded eagerly and
+                     the 42 with 5 vertices lazily (only the placements that a proposed graph and representation
+                     violate); for each 3-colourable candidate, colouring clauses from the SAT colouring and K
+                     random colourings (default 6), each improved by local search, and their images under the
+                     automorphism (a,b) -> (N-1-b, N-1-a) of Sh_2(N).  Used for Sh_2(10).  MAXK = 4 leaves the
+                     5-vertex configurations out (control: then a graph is found for N = 10).
   checkrep FILE K    direct check, without a SAT solver, of a stored graph and representation (JSON with
                      'edges' and 'rep', vertices written 'a,b'): l < r, distinct points, no pointer at a point,
                      (I0), (I2), and sub-realizability in C_5 of every set of at most K vertices
+  placecheck FILE    control for lazyshift on a stored graph and representation (as for checkrep): the sets of 5
+                     vertices with a placement of a 5-vertex forbidden configuration against those that are not
+                     sub-realizable in C_5 (meaningful when no set of at most 4 vertices fails)
+  learntcheck FILE N checks every clause in the record FILE (.jsonl or .jsonl.gz) of a search on Sh_2(N) by
+                     code/independent/run_shift.py: each colouring cut against its 3-colouring, each
+                     admissibility clause against C_5 (not sub-realizable), with this script's code
   need65             Remark 4A.11(1): #65 with the six 4-vertex configurations only, and an irredundant
                      subset of the 48 configurations that still excludes #65 (greedy deletion, in two orders).
 """
@@ -164,6 +176,58 @@ def three_colour(F):
     return {v: next(c for c in range(3) if col(v, c) in m) for v in vs}
 
 
+
+def random_colouring(F, rng):
+    """a random proper 3-colouring of the graph F (randomized backtracking), or None"""
+    adj = {}
+    for (u, w) in F: adj.setdefault(u, set()).add(w); adj.setdefault(w, set()).add(u)
+    order = list(adj); rng.shuffle(order); order.sort(key=lambda v: -len(adj[v]))
+    col = {}
+    def bt(i):
+        if i == len(order): return True
+        v = order[i]; cs = [0, 1, 2]; rng.shuffle(cs)
+        for k in cs:
+            if all(col.get(w) != k for w in adj[v]):
+                col[v] = k
+                if bt(i + 1): return True
+                del col[v]
+        return False
+    return dict(col) if bt(0) else None
+
+
+def improve(c, Fadj, V, nbr, rng):
+    """extend the colouring c to all of V, then lower the number of monochromatic edges of the host graph (nbr)
+    by local search, keeping c proper on the graph F (Fadj)"""
+    cf = dict(c)
+    for v in V:
+        if v not in cf: cf[v] = rng.randrange(3)
+    for _ in range(6):
+        changed = False
+        vs = list(V); rng.shuffle(vs)
+        for v in vs:
+            cnt = [0, 0, 0]
+            for w in nbr[v]: cnt[cf[w]] += 1
+            ok = [k for k in range(3) if all(cf[w] != k for w in Fadj.get(v, ()))]
+            best = min(ok, key=lambda k: (cnt[k], k != cf[v]))
+            if best != cf[v]: cf[v] = best; changed = True
+        if not changed: break
+    return cf
+
+
+def colouring_clauses(F, V, E, nbr, sigma, extra, rng):
+    """edge sets of colouring clauses for a 3-colourable F: for the SAT colouring of F and `extra` random ones,
+    the edges of the host graph E that are monochromatic under the improved colouring and under its image by
+    the automorphism sigma.  Each set is a valid clause for every graph that is not 3-colourable."""
+    Fadj = {}
+    for (u, w) in F: Fadj.setdefault(u, set()).add(w); Fadj.setdefault(w, set()).add(u)
+    out = []
+    for c0 in [three_colour(F)] + [random_colouring(F, rng) for _ in range(extra)]:
+        if c0 is None: continue
+        cf = improve(c0, Fadj, V, nbr, rng)
+        for cc in (cf, {v: cf[sigma[v]] for v in V}):
+            out.append(tuple(sorted(e for e in E if cc[e[0]] == cc[e[1]])))
+    return out
+
 def conf_of(rep, edges, S):
     pts = sorted(set(x for v in S for x in rep[v]))
     idx = {x: j for j, x in enumerate(pts)}
@@ -268,6 +332,101 @@ def shift_mode(N, mindeg, maxk=5):
         if it % 200 == 0: print(it, 'colourings', round(time.time() - t0), 's', flush=True)
 
 
+
+def placements(conf, Fadj, rep):
+    """placements of the configuration conf = (npts, CV, CE) into the graph F (adjacency Fadj) whose vertices
+    have, under rep, exactly the order type of conf: all edges of conf are edges of F"""
+    npts, CV, CE = conf
+    k = len(CV)
+    nb = {i: [] for i in range(k)}
+    for (i, j) in CE: nb[i].append(j); nb[j].append(i)
+    slots = sorted([(i, 0, CV[i][0]) for i in range(k)] + [(i, 1, CV[i][1]) for i in range(k)], key=lambda t: t[2])
+    seq = [max(range(k), key=lambda i: len(nb[i]))]
+    while len(seq) < k:
+        rest = [i for i in range(k) if i not in seq]
+        seq.append(next((i for i in rest if any(j in seq for j in nb[i])), rest[0]))
+    def rec(t, sig):
+        if t == k:
+            vals = [rep[sig[i]][h] for (i, h, _) in slots]
+            if all((vals[j] == vals[j + 1]) if slots[j][2] == slots[j + 1][2] else (vals[j] < vals[j + 1])
+                   for j in range(2 * k - 1)):
+                yield dict(sig)
+            return
+        i = seq[t]
+        placed = [j for j in nb[i] if j in sig]
+        cands = set.intersection(*(Fadj.get(sig[j], set()) for j in placed)) if placed else set(Fadj)
+        used = set(sig.values())
+        for v in cands:
+            if v not in used:
+                sig[i] = v
+                yield from rec(t + 1, sig)
+                del sig[i]
+    yield from rec(0, {})
+
+
+def lazyshift_mode(N, extra=6, seed=1, maxk=5):
+    """Is there a 4-chromatic subgraph of Sh_2(N), of minimum degree >= 3, with a 5-admissible representation?
+    The six forbidden configurations with 4 vertices are encoded eagerly, as in shift; the 42 with 5 vertices
+    lazily: whenever the solver proposes a graph F and a representation, every placement of a 5-vertex
+    forbidden configuration into F with the same order type is found, and the clause that the eager encoding
+    has for that placement is added.  Colouring clauses: those of colouring_clauses.  With maxk = 4 the
+    5-vertex configurations are left out (a control: the 4-vertex conditions alone)."""
+    import random
+    rng = random.Random(seed)
+    V = [(a, b) for a in range(N) for b in range(a + 1, N)]
+    E = [((a, b), (b, c)) for a in range(N) for b in range(a + 1, N) for c in range(b + 1, N)]
+    forb = json.load(open(FORB))
+    F5 = [c for c in forb if len(c[1]) == 5] if maxk == 5 else []
+    t0 = time.time()
+    M = Model(V, E, True, 3, forb_idx=[i for i, c in enumerate(forb) if len(c[1]) <= 4])
+    S = Cadical153(bootstrap_with=M.cl)
+    print(f'N={N}: {M.pool.top} vars, {len(M.cl)} clauses, built in {round(time.time()-t0)} s; {len(F5)} '
+          f'configurations with 5 vertices added lazily; {extra} random colourings per iteration, seed {seed}', flush=True)
+    nbr = {v: [] for v in V}
+    for (u, w) in E: nbr[u].append(w); nbr[w].append(u)
+    sigma = {(a, b): (N - 1 - b, N - 1 - a) for (a, b) in V}
+    eid = {frozenset(e): e for e in E}
+    added = set(); nplace = 0; it = 0
+    while True:
+        if not S.solve():
+            what = '5-admissible representation' if maxk == 5 else 'representation satisfying the 4-vertex conditions'
+            print(f'UNSAT after {it} iterations ({len(added)} colouring clauses, {nplace} placement clauses): no '
+                  f'4-chromatic subgraph of Sh_2({N}) with minimum degree >= 3 has a {what}',
+                  round(time.time() - t0), 's', flush=True)
+            return
+        model = set(l for l in S.get_model() if l > 0)
+        F = [e for e in E if M.x[e] in model]
+        rep = {v: (M.value(model, (v, 0)), M.value(model, (v, 1))) for v in V}
+        Fadj = {}
+        for (u, w) in F: Fadj.setdefault(u, set()).add(w); Fadj.setdefault(w, set()).add(u)
+        n0 = len(M.cl); new = []
+        for (npts, CV, CE) in F5:
+            for sig in placements((npts, CV, CE), Fadj, rep):
+                c = [-M.x[eid[frozenset((sig[i], sig[j]))]] for (i, j) in CE]
+                slots = sorted([(i, 0, CV[i][0]) for i in range(5)] + [(i, 1, CV[i][1]) for i in range(5)],
+                               key=lambda t: t[2])
+                for s1, s2 in zip(slots, slots[1:]):
+                    a = (sig[s1[0]], s1[1]); b = (sig[s2[0]], s2[1])
+                    if s1[2] == s2[2]: c += [M.LT(a, b), M.LT(b, a)]
+                    else: c.append(-M.LT(a, b))
+                new.append(c)
+        for c in M.cl[n0:]: S.add_clause(c)        # clauses of newly created LT literals
+        for c in new: S.add_clause(c)
+        nplace += len(new)
+        if three_colour(F) is not None:
+            for cl in colouring_clauses(F, V, E, nbr, sigma, extra, rng):
+                if cl not in added: added.add(cl); S.add_clause([M.x[e] for e in cl])
+        elif not new:
+            vs = sorted(set(v for e in F for v in e))
+            print(f'FOUND after {it} iterations: {len(vs)} vertices, {len(F)} edges', round(time.time() - t0), 's')
+            print('EDGES', [[list(u), list(w)] for (u, w) in F])
+            print('REP', {str(v): rep[v] for v in vs})
+            return
+        it += 1
+        if it % 50 == 0:
+            print(it, 'iterations,', len(added), 'colouring clauses,', nplace, 'placement clauses',
+                  round(time.time() - t0), 's', flush=True)
+
 def checkrep_mode(path, k):
     sys.path.insert(0, HERE)
     from closure import load
@@ -293,6 +452,100 @@ def checkrep_mode(path, k):
     print(f'{len(V)} vertices, {len(E)} edges; representation valid {ok_rep}; (I0) {i0}; (I2) {i2};'
           f' sets of at most {k} vertices: {tot}, not sub-realizable in C_5: {bad}')
 
+
+
+def placecheck_mode(path):
+    """Control for lazyshift: on a stored graph and representation (as for checkrep), the sets of 5 vertices
+    that carry a placement of a 5-vertex forbidden configuration (the search of lazyshift) against the sets of
+    5 vertices whose configuration is not sub-realizable in C_5 (checked directly, as in checkrep)."""
+    sys.path.insert(0, HERE)
+    from closure import load
+    C = load(CLOSURE)
+    BY = {}
+    for c in C: BY.setdefault((c[0], c[1]), []).append(frozenset(c[2]))
+    D = json.load(open(path))
+    rep = {v: tuple(x) for v, x in D['rep'].items()}
+    E = [tuple(e) for e in D['edges']]
+    Fadj = {}
+    for (u, w) in E: Fadj.setdefault(u, set()).add(w); Fadj.setdefault(w, set()).add(u)
+    by_place = set()
+    for conf in json.load(open(FORB)):
+        if len(conf[1]) == 5:
+            for sig in placements(conf, Fadj, rep): by_place.add(frozenset(sig.values()))
+    by_closure = set()
+    for S_ in itertools.combinations(sorted(rep), 5):
+        c = conf_of(rep, E, S_)
+        if not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())): by_closure.add(frozenset(S_))
+    print(f'sets of 5 vertices with a placement of a 5-vertex forbidden configuration: {len(by_place)}; '
+          f'not sub-realizable in C_5: {len(by_closure)}; the same sets: {by_place == by_closure}')
+
+def learntcheck_mode(path, N):
+    """Check with this script's code every clause recorded by code/independent/run_shift.py (its file
+    <tag>.learnt.jsonl, vertices numbered as (a, b) in lexicographic order).  A 4-critical subgraph of
+    Sh_2(N) lies in the 3-core of Sh_2(N) (iterated deletion of vertices of degree < 3).  A 'cut' is valid
+    if its colouring 3-colours the whole 3-core and every monochromatic edge of the 3-core is in the cut.
+    An 'adm' clause is valid if its configuration (order type V of the vertices in 'order', edges E) is a
+    configuration of a representation and is not sub-realizable in C_5; then no 5-admissible representation
+    has these edges and this order type on these vertices, since adding edges keeps it not sub-realizable."""
+    import gzip
+    sys.path.insert(0, HERE)
+    from closure import load
+    C = load(CLOSURE)
+    BY = {}
+    for c in C: BY.setdefault((c[0], c[1]), []).append(frozenset(c[2]))
+    V = [(a, b) for a in range(N) for b in range(a + 1, N)]
+    E = {frozenset(((a, b), (b, c))) for a in range(N) for b in range(a + 1, N) for c in range(b + 1, N)}
+    core = set(V)
+    while True:
+        deg = {v: sum(1 for e in E if v in e and e <= core) for v in core}
+        drop = {v for v in core if deg[v] < 3}
+        if not drop: break
+        core -= drop
+    host = [tuple(e) for e in E if e <= core]
+    ncut = nadm = badcut = badadm = 0
+    with (gzip.open if path.endswith('.gz') else open)(path, 'rt') as f:
+        for line in f:
+            d = json.loads(line)
+            if d['kind'] == 'cut':
+                ncut += 1
+                col = {V[int(k)]: c for k, c in d['col'].items()}
+                cut = {frozenset((V[a], V[b])) for a, b in d['edges']}
+                mono = {frozenset(e) for e in host if col.get(e[0]) == col.get(e[1])}
+                ok = set(col) >= core and set(col.values()) <= {0, 1, 2} and cut <= E and mono <= cut
+                badcut += not ok
+            elif d['kind'] == 'adm':
+                nadm += 1
+                vs = [V[i] for i in d['order']]
+                rep = {vs[i]: tuple(d['V'][i]) for i in range(len(vs))}
+                edges = [(vs[i], vs[j]) for i, j in d['E']]
+                L = {r[0] for r in rep.values()}; R = [r[1] for r in rep.values()]
+                c = conf_of(rep, edges, vs)
+                ok = (len(set(vs)) == len(vs) <= 5 and set(vs) <= core and all(frozenset(e) in E for e in edges)
+                      and all(l < r for l, r in rep.values()) and len(set(R)) == len(R) and not (L & set(R))
+                      and not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())))
+                badadm += not ok
+            else: raise SystemExit('unknown record ' + line[:80])
+    print(f'3-core of Sh_2({N}): {len(core)} vertices, {len(host)} edges')
+    print(f'{ncut} colouring cuts, invalid: {badcut}; {nadm} admissibility clauses (configurations not '
+          f'sub-realizable in C_5), invalid: {badadm}')
+    # the patterns that run_shift.py adds eagerly (those with at most 3 vertices) must not be sub-realizable
+    pats = json.load(open(HERE + '/independent/patterns.json'))
+    bad = {}; tot = {}; big = set()
+    for k, m, PV, PE in pats:
+        rep = {i: tuple(PV[i]) for i in range(k)}
+        L = {r[0] for r in rep.values()}; R = [r[1] for r in rep.values()]
+        c = conf_of(rep, [tuple(e) for e in PE], list(range(k)))
+        ok = (all(l < r for l, r in rep.values()) and len(set(R)) == k and not (L & set(R)) and c[0] == m
+              and not any(set(c[2]) <= M for M in BY.get((c[0], c[1]), ())))
+        tot[k] = tot.get(k, 0) + 1; bad[k] = bad.get(k, 0) + (not ok)
+        if k >= 4: big.add(c)
+    print('code/independent/patterns.json, patterns by number of vertices:', dict(sorted(tot.items())),
+          '; sub-realizable in C_5 or malformed:', dict(sorted(bad.items())))
+    ours = set()
+    for npts, CV, CE in json.load(open(FORB)):
+        ours.add(conf_of({i: tuple(CV[i]) for i in range(len(CV))}, [tuple(e) for e in CE], list(range(len(CV)))))
+    print(f'its {len(big)} patterns with 4 or 5 vertices are the {len(ours)} configurations of data/forbidden45.json:',
+          big == ours)
 
 def need65_mode():
     """Remark 4A.11(1)."""
@@ -327,4 +580,9 @@ if __name__ == '__main__':
     elif mode == 'shift': shift_mode(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 5)
     elif mode == 'need65': need65_mode()
     elif mode == 'checkrep': checkrep_mode(sys.argv[2], int(sys.argv[3]))
+    elif mode == 'placecheck': placecheck_mode(sys.argv[2])
+    elif mode == 'learntcheck': learntcheck_mode(sys.argv[2], int(sys.argv[3]))
+    elif mode == 'lazyshift': lazyshift_mode(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 6,
+                                             int(sys.argv[4]) if len(sys.argv) > 4 else 1,
+                                             int(sys.argv[5]) if len(sys.argv) > 5 else 5)
     else: raise SystemExit(__doc__)

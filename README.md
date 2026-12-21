@@ -53,8 +53,9 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
    orientation has exactly two sources, the two sources have the same pointer. Theorem F refutes the
    conjecture of the earlier version that the class consists of all special graphs.
 9. **Theorem G (new to our knowledge; proved, computer-assisted).** The $0110$ class contains no 4-chromatic
-   subgraph of $\mathrm{Sh}_2(9)$, the smallest 4-chromatic $\mathrm{Sh}_2(N)$. Some of these subgraphs are
-   special, so Theorem C does not exclude them. The proof is short.
+   subgraph of $\mathrm{Sh}_2(9)$, the smallest 4-chromatic $\mathrm{Sh}_2(N)$, and none of $\mathrm{Sh}_2(10)$.
+   Some of these subgraphs are special, so Theorem C does not exclude them. For $\mathrm{Sh}_2(9)$ the proof is
+   short.
    - 33 edges of $\mathrm{Sh}_2(9)$ lie in every 4-chromatic subgraph; each is certified by a stored
      3-colouring of the rest of the graph.
    - These 33 edges contain a copy of $\#65$, so Theorem F applies.
@@ -62,12 +63,17 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
      those conditions follow from two rules proved by hand. Two SAT searches over all subgraphs confirm this
      without using the 33 edges.
 
-   Theorem G is the case $N=9$ of the statement "the $0110$ class contains no 4-chromatic subgraph of
+   For $\mathrm{Sh}_2(10)$ no edge is forced, and the conditions on four vertices are not enough: a stored
+   34-vertex 4-chromatic subgraph passes them. The conditions on five vertices are enough. Two SAT searches,
+   with separately written code and different encodings, find no 4-chromatic subgraph of $\mathrm{Sh}_2(10)$
+   that passes them, and our code checks every clause that the other search learned (Computation 4A.17).RS_README
+
+   Theorem G covers the cases $N\le10$ of the statement "the $0110$ class contains no 4-chromatic subgraph of
    $\mathrm{Sh}_2(N)$". A proof of that statement for every $N$ would give, through Theorem A, the consistency
-   of a negative answer to #62. Theorem G is no evidence that it holds. The conditions on four vertices are
-   preserved by line digraphs (Proposition 4A.15), so they cannot exclude these subgraphs for every $N$; they
-   already fail for $N=10$, where a stored 34-vertex 4-chromatic subgraph passes them. Random tests suggest
-   the same for five vertices (Remark 4A.16). The question remains open.
+   of a negative answer to #62. Theorem G is no evidence that it holds. The conditions on four vertices, and
+   the rules, hold in the line digraph of every nest-representable digraph (Proposition 4A.15), so they
+   cannot exclude these subgraphs for every $N$. Random tests, with a particular choice of pointers, suggest
+   that line digraphs also pass the conditions on five vertices (Remark 4A.16). The question remains open.
 
 ## Layout
 
@@ -137,6 +143,14 @@ python3 -m venv .venv && .venv/bin/pip install networkx python-sat
 | `.venv/bin/python code/forced_edges.py verify data/sh10_4vertex_example.json` (under a second) | `re-checked: subgraph of Sh_2(10) True, 3-colourable False, minimum degree 3, …` and `contains a copy of #65: True, of #58: False, of L: False` | Section 8: the stored 34-vertex graph is a 4-chromatic subgraph of $\mathrm{Sh}_2(10)$ |
 | `.venv/bin/python code/rep5.py checkrep data/sh10_4vertex_example.json 4` (under a second; no solver) | `34 vertices, 77 edges; representation valid True; (I0) True; (I2) True; sets of at most 4 vertices: 52955, not sub-realizable in C_5: 0` | Section 8: the 4-vertex conditions do not exclude every 4-chromatic subgraph of $\mathrm{Sh}_2(10)$ |
 | `.venv/bin/python code/rep5.py checkrep data/sh10_4vertex_example.json 5` (a few seconds) | `… sets of at most 5 vertices: 331211, not sub-realizable in C_5: 89` | the same representation fails the 5-vertex conditions (`data/sh10_4vertex_checks.log` also shows that no representation passes them) |
+| `.venv/bin/python code/rep5.py placecheck data/sh10_4vertex_example.json` (a few seconds) | `sets of 5 vertices with a placement of a 5-vertex forbidden configuration: 89; not sub-realizable in C_5: 89; the same sets: True` | control for `rep5.py lazyshift` |
+| `.venv/bin/python -W ignore code/rep5.py lazyshift 9` (about 10 seconds) | `UNSAT after 12 iterations (…): no 4-chromatic subgraph of Sh_2(9) with minimum degree >= 3 has a 5-admissible representation` | control for `rep5.py lazyshift` |
+| `.venv/bin/python -W ignore code/rep5.py lazyshift 10 6 1 4` (about 4 minutes) | `FOUND after 163 iterations: 32 vertices, 68 edges` (checks of the graph in `data/sh10_lazyshift_k4.log`) | Section 8: without the 5-vertex configurations a graph is found |
+| `.venv/bin/python -W ignore code/rep5.py lazyshift 10` (about 30 minutes) | `UNSAT after 419 iterations (5653 colouring clauses, 14931 placement clauses): no 4-chromatic subgraph of Sh_2(10) with minimum degree >= 3 has a 5-admissible representation` | Theorem G(3), first search (Computation 4A.17) |
+| `.venv/bin/python code/resolve_cnf.py data/shift10_independent_k5.cnf.gz glucose4 minisat22 cadical195 maplechrono` (about 5 minutes) | `formula: 3856 variables, 368956 clauses` and four lines `… UNSAT in … s` | Theorem G(3): the final formula of the independent search |
+| `cd /tmp && /path/to/.venv/bin/python /path/to/code/independent/run_shift.py --N 10 --mode lazy --maxk 5 --mindeg 1 --tag sh10_k5` (about 30 minutes) | `UNSAT after 1396 iterations: 1395 colouring cuts, 60169 admissibility clauses; …` | Theorem G(3), second search (`code/independent/README.md`) |
+| `.venv/bin/python code/rep5.py learntcheck data/shift10_independent_k5.learnt.jsonl.gz 10` (about a second) | `3-core of Sh_2(10): 39 vertices, 112 edges`, `1395 colouring cuts, invalid: 0; 60169 admissibility clauses (…), invalid: 0`, the patterns line with all counts `0`, and `its 48 patterns with 4 or 5 vertices are the 48 configurations of data/forbidden45.json: True` | Theorem G(3): every clause that the second search learned is valid |
+| the same `run_shift.py` command with `--maxk 4 --tag sh10_k4` (about 2 minutes), then `.venv/bin/python code/rep5.py checkrep data/sh10_independent_k4_solution.json 4` | `FOUND after 996 iterations: \|E(F)\|=75, \|V(F)\|=35`; `checkrep`: `… sets of at most 4 vertices: 59535, not sub-realizable in C_5: 0` (with `5`: `384167`, `136`) | control for the second search (`data/sh10_independent_k4.log`) |
 | `.venv/bin/python -W ignore code/rules.py line 2 300 45` (a few seconds) | all failure and violation counts `0`, `5-sets not exactly in C_5: 1004`, `5-sets not sub-realizable: 0`, `... with different source pointers: 0` | Proposition 4A.15 and Remark 4A.16 |
 | `.venv/bin/python code/line_preimages.py` | `216 of them have a triangle` (#65), `136 of them have a triangle` (#58) | Remark 4A.11(2) |
 
@@ -145,8 +159,8 @@ The other scripts in `code/` are exploration tools; their outputs are in `data/`
 
 ## Reviews
 
-Six independent reviews and two independent re-implementations were done by fresh AI instances (Claude Opus
-5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
+Seven independent reviews and two independent re-implementations were done by fresh AI instances (Claude
+Opus 5.5), not by human mathematicians. Each received the text and code it needed, not our conclusions or notes.
 - Review 1 found one serious error, now fixed: Theorem A(1) needs $2^{\aleph_0}<2^{\aleph_1}$ in the
   ground model.
 - Review 2 found no fatal error, confirmed the proofs and reproduced the computations. It refuted a
@@ -157,9 +171,14 @@ Six independent reviews and two independent re-implementations were done by fres
   was false as a general statement and has been corrected.
 - Review 6 (Theorem G) found no mathematical error. On its own it found the short proof of Theorem G through
   $\#65$, and it suggested deriving the 4-vertex conditions from Rules R and S; both are now in the text.
+- Review 7 (Proposition 4A.15 and the case $N=10$) found the proposition and the $N=10$ paragraph correct, and
+  one error in Remark 4A.16: the script did not use the representation that the proposition then described.
+  The hypothesis of the proposition was relaxed so that the script's representation is a case of it, and
+  the remark now reports what happens with the other choice.
 - A re-implementation of the closure $C_5$ from the definitions gave the same sets with four methods.
 - A re-implementation of the search behind Theorem G, with its own encoding and three SAT solvers, confirmed
-  it and found the 33 forced edges that give the short proof.
+  it and found the 33 forced edges that give the short proof. Its code, in `code/independent/`, is the second
+  search behind Theorem G(3); our `rep5.py learntcheck` checks every clause it learned.
 
 Each review, and what was done about each point, is in [`notes/`](notes/).
 

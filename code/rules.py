@@ -24,16 +24,17 @@ Modes:
   need65             Remark 4A.11(1): the 60 five-vertex configurations allowed by (I0), (I2), R, S but not in
                      C_5; forbidding them (as exact host configurations) next to R and S excludes #65; a greedy
                      pass finds an irredundant subset, and it is the set of 6 configurations removed by Rule T
-  shift N [RULES]    Theorem G without the closure: is there a 4-chromatic subgraph F of Sh_2(N), of minimum
-                     degree >= 3, and a host graph on the vertices of Sh_2(N) containing F, with a
+  shift N [RULES [K [SEED]]]  Theorem G without the closure: is there a 4-chromatic subgraph F of Sh_2(N), of
+                     minimum degree >= 3, and a host graph on the vertices of Sh_2(N) containing F, with a
                      representation whose arcs satisfy (I0), (I2) and the rules (default RS; 'none' for
-                     (I0) and (I2) only)?  CEGAR over 3-colourings of F, as in rep5.py shift
+                     (I0) and (I2) only)?  CEGAR over 3-colourings of F, as in rep5.py shift; with K, the
+                     stronger colouring clauses of rep5.py lazyshift (K random colourings per iteration)
   hand65             Remark 4A.13(4): a certificate, checkable by hand line by line, that #65 is not in the
                      class: every multitree orientation of #65 is excluded either by Rule T on its four
                      5-cycles with pointers increasing along arcs, or by Rule R and (I2) at one vertex
   six                Theorem G(2): each of the six forbidden configurations with 4 vertices violates Rule R
                      together with (I0) or with Rule S
-  line SEED N MAXV   Proposition 4A.15: on N random structures H (at most MAXV vertices), the line digraph
+  line SEED N MAXV   Proposition 4A.15: on N random structures H (size parameter MAXV), the line digraph
                      L(D_H), with pointer h_1(b) and point b + eps_a at the vertex (a, b), satisfies (I0), (I2)
                      and Rules R, S, T; also counts its sets of 4 and 5 vertices whose configuration is not in
                      C_5, exactly or as a sub-configuration, and checks Lemma 4A.12 on its short cycles
@@ -336,8 +337,11 @@ def verify_found(F, rep):
           f' representation valid with (I0) and (I2) {ok_rep}, orientation a multitree (special) {multi}', flush=True)
 
 
-def shift(N, rules='RS', mindeg=3):
-    """Theorem G, second proof: host edges free, rules R and S (proved by hand), no closure."""
+def shift(N, rules='RS', mindeg=3, extra=None, seed=1):
+    """Theorem G, second proof: host edges free, rules R and S (proved by hand), no closure.
+    extra=None: one colouring clause per proposed F (as in data/shift9_rules_RS.log).  extra=K: the colouring
+    clauses of rep5.colouring_clauses (the SAT colouring and K random ones, each improved by local search,
+    and their images under the automorphism (a, b) -> (N-1-b, N-1-a) of Sh_2(N))."""
     from pysat.card import CardEnc, EncType
     t0 = time.time()
     V = [(a, b) for a in range(N) for b in range(a + 1, N)]
@@ -373,10 +377,14 @@ def shift(N, rules='RS', mindeg=3):
     print(f'N={N}, rules {rules or "none"}: {M.pool.top} variables, {len(M.cl)} clauses, built in {round(time.time() - t0)} s', flush=True)
     nbr = {v: [] for v in V}
     for (u, w) in Esh: nbr[u].append(w); nbr[w].append(u)
+    sigma = {(a, b): (N - 1 - b, N - 1 - a) for (a, b) in V}
+    rng = random.Random(seed); added = set()
+    if extra is not None: print(f'{extra} random colourings per iteration, seed {seed}', flush=True)
     it = 0
     while True:
         if not S.solve():
-            print(f'UNSAT after {it} colourings: no 4-chromatic subgraph of Sh_2({N}) with minimum degree >= {mindeg}'
+            print(f'UNSAT after {it} ' + ('iterations' if extra is not None else 'colourings')
+                  + f': no 4-chromatic subgraph of Sh_2({N}) with minimum degree >= {mindeg}'
                   f' lies in a host graph with a representation satisfying (I0), (I2)'
                   + (f' and rules {", ".join(rules)}' if rules else ''),
                   round(time.time() - t0), 's', flush=True)
@@ -385,13 +393,20 @@ def shift(N, rules='RS', mindeg=3):
         F = [e for e in Esh if y[e] in model]
         c = rep5.three_colour(F)
         if c is None:
-            print(f'FOUND after {it} colourings: {len(set(v for e in F for v in e))} vertices, {len(F)} edges',
+            print(f'FOUND after {it} ' + ('iterations' if extra is not None else 'colourings')
+                  + f': {len(set(v for e in F for v in e))} vertices, {len(F)} edges',
                   round(time.time() - t0), 's', flush=True)
             print('EDGES', [[list(u), list(w)] for (u, w) in F])
             rep = {v: (M.value(model, (v, 0)), M.value(model, (v, 1))) for v in V}
             print('REP', {str(v): rep[v] for v in V})
             verify_found(F, rep)
             return
+        if extra is not None:
+            for cl in rep5.colouring_clauses(F, V, Esh, nbr, sigma, extra, rng):
+                if cl not in added: added.add(cl); S.add_clause([y[e] for e in cl])
+            it += 1
+            if it % 100 == 0: print(it, 'iterations,', len(added), 'clauses', round(time.time() - t0), 's', flush=True)
+            continue
         cf = dict(c)
         free = [v for v in V if v not in c]
         for v in free: cf[v] = 0
@@ -409,8 +424,10 @@ def shift(N, rules='RS', mindeg=3):
 
 
 def line(seed, N, maxv):
-    """Proposition 4A.15: for N random structures H, the line digraph L(D_H) with pointer h_1(b) and point
-    b + eps_a at the vertex (a, b) satisfies (I0), (I2) and Rules R, S, T (direct check).  Exploration
+    """Proposition 4A.15 with the intervals [h_1(v), v] of D_H: for N random structures H (grown until they have
+    at least a random number of vertices between 10 and maxv; the last amalgamation can roughly double that),
+    the line digraph L(D_H) with pointer h_1(b) and point b + eps_a at the vertex (a, b) satisfies (I0), (I2)
+    and Rules R, S, T (direct check).  Exploration
     [heuristic]: every set of 4 or 5 vertices of L(D_H) that induces no isolated vertex is checked against
     C_5 (exactly, and for sub-realizability), and Lemma 4A.12 on the cycles of length <= 8."""
     import collections, networkx as nx
@@ -592,5 +609,7 @@ if __name__ == '__main__':
     elif mode == 'hand65': hand65()
     elif mode == 'six': six()
     elif mode == 'line': line(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
-    elif mode == 'shift': shift(int(sys.argv[2]), (sys.argv[3] if len(sys.argv) > 3 else 'RS').replace('none', ''))
+    elif mode == 'shift': shift(int(sys.argv[2]), (sys.argv[3] if len(sys.argv) > 3 else 'RS').replace('none', ''),
+                                extra=int(sys.argv[4]) if len(sys.argv) > 4 else None,
+                                seed=int(sys.argv[5]) if len(sys.argv) > 5 else 1)
     else: raise SystemExit(__doc__)

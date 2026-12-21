@@ -1,0 +1,6 @@
+$ python code/resolve_cnf.py data/shift10_independent_k5.cnf.gz glucose4 minisat22 cadical195 maplechrono
+formula: 3856 variables, 368956 clauses
+glucose4: UNSAT in 67.7 s
+minisat22: UNSAT in 126.8 s
+cadical195: UNSAT in 52.3 s
+maplechrono: UNSAT in 44.2 s

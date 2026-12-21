@@ -24,3 +24,6 @@ NOT representable (eager encoding of the forbidden configurations)
 
 $ python code/rules.py graph E RS
 E NOT representable ((I0), (I2), rules R, S; host edges free)
+
+$ python code/rep5.py placecheck data/sh10_4vertex_example.json
+sets of 5 vertices with a placement of a 5-vertex forbidden configuration: 89; not sub-realizable in C_5: 89; the same sets: True
