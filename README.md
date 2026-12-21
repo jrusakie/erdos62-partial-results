@@ -45,8 +45,9 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
    4A.6–4A.8, two on four vertices and one on five), plus a small SAT check with one variable per possible
    edge (Corollary 4A.10). On four vertices the first two rules say exactly what $C_5$ says. Two of the
    rules are cases of a general fact, also proved by hand (Lemma 4A.12): in every cycle whose orientation
-   has exactly two sources, the two sources have the same pointer; by itself it excludes $\#58$. Theorem F
-   refutes the conjecture of the earlier version that the class consists of all special graphs.
+   has exactly two sources, the two sources have the same pointer. Its cases of length 4 and 5 give a proof
+   for $\#58$ that uses no computer at all (Remark 4A.13(2)). Theorem F refutes the conjecture of the earlier
+   version that the class consists of all special graphs.
 
 ## Layout
 

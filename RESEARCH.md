@@ -144,6 +144,14 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
    p(Z) = p(Z')), which has the same kind of inductive proof; one case uses Rule S. With R, S and T, #65 is
    excluded without C_5 (Corollary 4A.10). The other 54 five-vertex exclusions are not explained by rules.
    Lesson: an irredundant subset of the configurations the closure excludes points to the next rule.
+   Rules S and T say that in a 4-cycle and in a 5-cycle the two sources share their pointer. Random
+   structures suggested the same for every cycle with exactly two sources (340 590 cycles of length <= 9, no
+   exception), and the same induction, plus a fact about multitrees, proves it (Lemma 4A.12). Its cases of
+   length 4 and 5 exclude #58 by hand: #58 is the union of three 4-cycles, so it has only four multitree
+   orientations, and each forces equal pointers at both ends of an arc (Remark 4A.13(2)). For cycles with
+   three to five sources, never all the sources had different pointers (about 30 million cycles in
+   `data/rules_cycles.log` and `data/rules_cycles_L11.log`, lengths up to 11); this is
+   left as a conjecture (Remark 4A.13(3)).
    Of the 17 four-vertex configurations of C_4 not seen in the 20 000-structure run, 16 were realized
    exactly by explicit structures; for the last one only a version with one extra edge was found (a hunt
    over 18 000 random structures with up to 70 vertices did not find it exactly).

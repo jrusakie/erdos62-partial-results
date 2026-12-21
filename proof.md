@@ -80,7 +80,9 @@ Results of this document:
    edge confirms it (Corollary 4A.10). Conditions on $4$ vertices at a time do not suffice for $\#65$; the
    third rule involves $5$ vertices. Two of the rules are the cases of length $4$ and $5$ of a general fact
    (Lemma 4A.12): in every cycle whose orientation has exactly two sources, the two sources have the same
-   pointer. This fact alone already excludes $\#58$.
+   pointer. These two cases also give a short proof for $\#58$ that uses no computer at all (Remark
+   4A.13(2)). So the fact that $\mathcal G^{2,0110}$ is not the class of all special graphs is checkable by
+   hand; that it omits a special subgraph of a shift graph ($\#65$) rests on the computer.
 
 What remains open (Section 8): the finite statement $Q^*$. Its first open case is $Q^*_4(0101,0110)$: do the
 classes $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ share a $4$-chromatic finite subgraph? A sufficient
@@ -614,7 +616,7 @@ The invariants (I0) of Lemma C.1(1) and (I2) of Lemma C.4 are the cases $|T|=2$ 
 satisfies them.
 
 **Theorem F [proved, computer-assisted: Lemma 4A.1, Computations 4A.2 and 4A.4; a second proof of item 1,
-without $C_5$, is Corollary 4A.10].**
+without $C_5$, is Corollary 4A.10; for $\#58$ there is also a proof by hand, Remark 4A.13(2)].**
 1. The graphs $\#58$, with edges $05,07,12,17,23,25,36,37,45,47,56$, and $\#65$, with edges
    $01,04,07,12,23,25,37,45,56,67$, have no 5-admissible representation. Hence they are not in
    $\mathcal G^{2,0110}$.
@@ -873,15 +875,25 @@ $p(Z)=p(Z')$. $\square$
 1. [computer] `rules.py cycles 5 1000 9` checks Lemma 4A.12 on 1000 random structures (169 vertices on
    average): 340 590 cycles of length at most 9 have exactly two sources, and in all of them the two sources
    have the same pointer (`data/rules_cycles.log`).
-2. *A third proof for $\#58$* [computer]. Restrict the orientation and the pointers of a structure to an
-   embedded copy of a graph $F$. This gives an orientation of $F$ that is a multitree, in which the pointer
-   increases strictly along arcs (Lemma C.1) and every cycle with two sources has sources with the same
-   pointer (Lemma 4A.12). These conditions concern only the edges of $F$, so extra edges of the structure do
-   not matter. `rules.py orient` finds that none of the 2048 orientations of $\#58$ passes. So Lemmas C.1
-   and 4A.12 alone exclude $\#58$ (and $\#75$). For $\#65$, 20 of its 1024 orientations pass, so more is
-   needed there; Corollary 4A.10 also uses the points, (I2) and Rule R. As they must, all 80 graphs that occur
-   pass
-   (`rules.py orient8`, `data/rules_orient8.log`).
+2. *$\#58$ by hand* [proved]. The graph $\#58$ is the union of its three 4-cycles $0\,5\,4\,7$, $5\,2\,3\,6$
+   and $7\,1\,2\,3$ (together they have the 11 edges), and the last two share the edge $23$. In a multitree
+   orientation a 4-cycle has two sources and two sinks, which alternate around it, so its orientation is
+   fixed by the choice of its two sources. In $5\,2\,3\,6$ the arc on $23$ is $2\to3$ iff the sources are
+   $2,6$, and in $7\,1\,2\,3$ iff they are $7,2$; so these two choices go together. Hence $\#58$ has at most
+   four multitree orientations, with sources (a) $\{5,7\},\{2,6\},\{7,2\}$; (b) $\{0,4\},\{2,6\},\{7,2\}$;
+   (c) $\{5,7\},\{5,3\},\{1,3\}$; (d) $\{0,4\},\{5,3\},\{1,3\}$ in the three cycles. By Rule S the two sources
+   of each 4-cycle have the same pointer. The 5-cycle $0\,5\,2\,1\,7$ has exactly two sources, $2,7$ in (a),
+   $0,2$ in (b), $5,1$ in (c) and $0,1$ in (d), and by Rule T they have the same pointer. So
+   $p(2)=p(5)=p(7)$ in (a), $p(0)=p(2)=p(7)$ in (b), $p(1)=p(3)=p(5)=p(7)$ in (c) and $p(0)=p(1)=p(3)=p(5)$
+   in (d). But $2\to5$, $0\to7$, $1\to7$ and $0\to5$ are arcs of (a), (b), (c) and (d) respectively, and the
+   pointer increases strictly along arcs (Lemma C.1(1)). So $\#58\notin\mathcal G^{2,0110}$, without any
+   computation; this already refutes Conjecture N2.
+   [computer] The same conditions, applied by `rules.py orient` to all orientations: none of the 2048
+   orientations of $\#58$ is a multitree with strictly increasing pointers along arcs that satisfies Lemma
+   4A.12 on every cycle (exactly four are multitrees, as above). These conditions concern only the edges of
+   the graph, so extra edges of the structure do not matter. For $\#65$, 20 of its 1024 orientations pass,
+   so more is needed there; Corollary 4A.10 also uses the points, (I2) and Rule R. As they must, all 80 graphs
+   that occur pass (`rules.py orient8`, `data/rules_orient8.log`).
 3. *A conjecture* [heuristic]. In the run of item 1, about 16.6 million cycles have three or four sources,
    and in none of them do all the sources have different pointers. We conjecture that in every cycle of a
    structure of $\mathcal K^{2,0110}$ two of the sources have the same pointer. Lemma 4A.12 is the case of two
