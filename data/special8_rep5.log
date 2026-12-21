@@ -1,0 +1,6 @@
+special graphs: 84
+graphs found in random structures: 80 pass, 0 fail
+#58: representable? eager=False direct=False
+#65: representable? eager=False direct=False
+#75: representable? eager=False direct=False
+#80: representable? eager=False direct=False

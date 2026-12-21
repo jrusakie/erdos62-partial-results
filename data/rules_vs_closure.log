@@ -1,0 +1,12 @@
+k=2: 5 configurations (edges only between nested intervals); in the closure: 5
+   satisfy (I0), (I2), R, S: 5; rules but not closure: 0; closure but not rules: 0
+   satisfy (I0), (I2), R, S, T: 5; rules but not closure: 0; closure but not rules: 0
+k=3: 57 configurations (edges only between nested intervals); in the closure: 53
+   satisfy (I0), (I2), R, S: 53; rules but not closure: 0; closure but not rules: 0
+   satisfy (I0), (I2), R, S, T: 53; rules but not closure: 0; closure but not rules: 0
+k=4: 1329 configurations (edges only between nested intervals); in the closure: 977
+   satisfy (I0), (I2), R, S: 977; rules but not closure: 0; closure but not rules: 0
+   satisfy (I0), (I2), R, S, T: 977; rules but not closure: 0; closure but not rules: 0
+k=5: 60825 configurations (edges only between nested intervals); in the closure: 27739
+   satisfy (I0), (I2), R, S: 27799; rules but not closure: 60; closure but not rules: 0
+   satisfy (I0), (I2), R, S, T: 27793; rules but not closure: 54; closure but not rules: 0

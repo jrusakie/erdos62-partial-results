@@ -1,0 +1,16 @@
+0 components tested 0 max size 0 0 s
+100 components tested 4 max size 54 10 s
+200 components tested 11 max size 54 17 s
+300 components tested 17 max size 59 35 s
+400 components tested 21 max size 59 43 s
+500 components tested 52 max size 59 65 s
+600 components tested 79 max size 59 118 s
+700 components tested 94 max size 59 140 s
+800 components tested 107 max size 59 155 s
+900 components tested 117 max size 59 185 s
+1000 components tested 134 max size 59 203 s
+1100 components tested 143 max size 59 210 s
+1200 components tested 160 max size 60 247 s
+1300 components tested 165 max size 60 252 s
+1400 components tested 172 max size 60 257 s
+done: components tested 189 sizes [57, 58, 58, 58, 59, 59, 59, 59, 59, 60]

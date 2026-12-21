@@ -1,0 +1,4 @@
+60 configurations allowed by (I0), (I2), R, S but not in C_5; Rule T removes 6
+#65 under (I0), (I2), R, S: representable
+#65 under (I0), (I2), R, S and the 60 forbidden: NOT representable
+irredundant subset found greedily: 6 configurations; equal to the set removed by Rule T: True

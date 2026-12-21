@@ -96,7 +96,8 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
    four, so about 290 000 random structures in all.
    Attempts to prove that #58 or #65 is not in the class: the necessary conditions tried so far are all
    satisfied by the four graphs: nest-representability (item 10); the same plus "two vertices with two
-   common out-neighbours have the same pointer" (true in the class by an easy induction, not written up);
+   common out-neighbours have the same pointer" (true in the class by an easy induction; now Rule S,
+   proof.md Lemma 4A.7);
    and a graph-level "splitting" condition from a structure of least level (`split_nc.py`). Configuration-
    level invariants (item 8) would be needed.
 10. **Lemma C.5 (proved, added after review 2 was commissioned; checked by review 3).** Lemmas C.1 and C.4 give a
@@ -112,6 +113,46 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
    lies in G^{2,0110} (`data/witness_B_in_0110.json`, 10 operations, 378 vertices). Consequence: the two
    non-sequential classes with n = 2 share graphs outside Age(Sh_2(ω)), so Q*_4(0101,0110) is the first open
    case of Q* and might hold even if Q*_{4,Sh}(2,0110) fails.
+
+12. **Theorem F (after publication of the first version, same day).** Exploration first: random 0110
+   structures are 3-colourable (9000 samples, `chi4_search.py`); Zykov graphs are not subgraphs of small shift
+   graphs (`zykov_shift.py`: Z_4, 18 vertices, not in Sh_2(19)). With nest-representability alone, Sh_2(9)
+   has 4-chromatic subgraphs (28 vertices, found by SAT in seconds), as Lemma C.5 predicts.
+   Then 4-vertex configurations. Sampling (5 seeds x 200 000 structures, up to 70 vertices) gave 970
+   distinct 4-vertex configurations and ten "minimal never seen" ones. A SAT search assuming all ten were
+   forbidden said that no 4-chromatic subgraph of Sh_2(9) fits. **That was wrong:** hunts in larger
+   structures (up to 400 vertices) found five of the ten, so the sample was too shallow. Lesson: sampling
+   is not evidence that a configuration is forbidden.
+   The rigorous replacement is the closure C_k (proof.md, Definition 4A.0, Lemma 4A.1): an
+   over-approximation of all k-vertex configurations, closed under restriction, both amalgamations, and
+   one-edge amalgamation at a "phantom" vertex. The phantom rule is needed because the amalgamation vertex
+   need not be among the k tracked vertices; it is used only at the maximal size k. C_3 equals the 53
+   sampled 3-vertex configurations. C_4 has 977 four-vertex configurations, 970 of them sampled and six more
+   witnessed (`config_witness.py`). C_5 has 27 739 five-vertex ones (512 s with 6 processes).
+   Minimal forbidden configurations beyond Lemmas C.1 and C.4: 6 with 4 vertices and 42 with 5 vertices
+   (`closure_forbidden.py`). With them, #58, #65, #75 and #80 have no admissible representation, and all 80
+   other special 8-vertex graphs have one (`rep5.py`, `special8_rep5.py`). This proves Theorem F and refutes
+   Conjecture N2. #65 is a subgraph of Sh_2(6), so the nested class omits special subgraphs of the shift
+   graph. #58 already fails at 4 vertices; #65 needs 5.
+   Rules proved by hand. On 4 vertices the closure is described exactly by (I0), (I2) and two rules with
+   inductive proofs (proof.md, Lemmas 4A.6 and 4A.7, Proposition 4A.9): Rule R, a transfer of arcs between
+   two vertices with a common out-neighbour, and Rule S, the "easy induction" of item 9. With a small SAT
+   check over all possible host edges they exclude #58, #75 and #80 without C_5, but not #65. To see what
+   #65 needs, we forbade the 60 five-vertex configurations that these rules allow and C_5 excludes, and
+   extracted an irredundant subset (`rules.py need65`): six configurations, all 5-cycles of one shape. They
+   are exactly the configurations that violate Rule T (Lemma 4A.8: arcs Z->a, Z->b, Z'->a, Z'->m, m->b force
+   p(Z) = p(Z')), which has the same kind of inductive proof; one case uses Rule S. With R, S and T, #65 is
+   excluded without C_5 (Corollary 4A.10). The other 54 five-vertex exclusions are not explained by rules.
+   Lesson: an irredundant subset of the configurations the closure excludes points to the next rule.
+   Of the 17 four-vertex configurations of C_4 not seen in the 20 000-structure run, 16 were realized
+   exactly by explicit structures; for the last one only a version with one extra edge was found (a hunt
+   over 18 000 random structures with up to 70 vertices did not find it exactly).
+   #65 is not a subgraph of any L(D) with D triangle-free (`line_preimages.py`), so Conjecture L is
+   untouched. [heuristic] A probe in that direction (`line_probe.py 2 1500 150 60`, `data/line_probe.log`):
+   for 1500 random structures H, the 189 non-bipartite components of L(D_H) with at most 60 vertices all
+   have 5-admissible representations, consistent with Conjecture L (a failure would have refuted it).
+   Open: whether the 5-vertex test excludes all 4-chromatic subgraphs of Sh_2(9)
+   (`rep5.py shift 9 3`, CEGAR over 3-colourings).
 
 ## Status checks before submission (2026-12-21, first check)
 
@@ -147,10 +188,10 @@ published submission on #62; mathmining.xyz still has only the title and topic o
 
 1. Tuple restriction ("deflation") should give inclusions between classes with different n; not checked.
 2. Conjecture N2: G^{2,0110} = all finite special graphs. It would give Q*_{k,Sh}(2,0110) for all k, via
-   Remark C.3 (line digraphs of multitrees), and so Q* for all classes with n ≤ 2. **Probably false** on
-   the evidence of item 9. Conjecture L (item 10) is the weaker statement that would still suffice.
+   Remark C.3 (line digraphs of multitrees), and so Q* for all classes with n ≤ 2. **Refuted** by Theorem
+   F (item 12). Conjecture L (item 10) is the weaker statement that would still suffice.
 3. Conjecture C2: G^{2,0101} = Age(Sh_2(ω)). **Refuted by review 2** (item 11).
-4. Since G^{2,0110} seems to be a proper subclass of the special graphs that misses even special members of
-   Age(Sh_2(ω)), the failure of Q*_{4,Sh}(2,0110), which would give the consistency of a negative answer to
-   #62 by Theorem A(1), is a live possibility. Next step: find and prove the invariants that exclude #58
-   and #65 (the 4-vertex configurations of item 8 are the natural candidates).
+4. G^{2,0110} is a proper subclass of the special graphs that misses even special members of
+   Age(Sh_2(ω)) (Theorem F, item 12). So the failure of Q*_{4,Sh}(2,0110), which would give the
+   consistency of a negative answer to #62 by Theorem A(1), is a live possibility. It would need the
+   4-chromatic analogue of Theorem F for all N, which a computation can only check one N at a time.

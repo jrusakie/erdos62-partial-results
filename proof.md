@@ -4,6 +4,7 @@ Status of this document: **partial results only. Problem #62 is not settled here
 Revised after three independent reviews (`notes/`). Review 1 found one serious error (the last sentence of
 Fact 1.1, used in Theorem A(1), is not a theorem of ZFC). Review 2 found that a conjecture of the previous
 version (C2) is false. Both are corrected below. Review 3 checked Lemma C.5, which was added afterwards.
+Section 4A (Theorem F) was added after the third review; see `notes/` for its separate checks.
 Every statement is marked:
 
 - **[proved]**: proved in this document;
@@ -63,20 +64,32 @@ Results of this document:
    $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. A $10$-vertex graph $B$, found by review 2, lies in both
    $\mathcal G^{2,0101}$ and $\mathcal G^{2,0110}$ but not in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; so the inclusion of
    Theorem B is strict. All $18$ connected non-bipartite special graphs with at most $7$ vertices occur in
-   $\mathcal G^{2,0110}$ (finite bipartite graphs occur in every class, Section 2). [heuristic] Of the $84$ on
-   $8$ vertices, $80$ occur, and four never occurred in about $290\,000$ random structures; one of the four is a
-   subgraph of $\mathrm{Sh}_2(6)$. So $\mathcal G^{2,0110}$ seems to be a proper subclass of the special graphs.
+   $\mathcal G^{2,0110}$ (finite bipartite graphs occur in every class, Section 2).
 7. **Lemma C.5.** For $e=0110$, the interval properties behind Theorem C and Lemma C.4 (intervals strictly
    nested along arcs, disjoint intervals for out-neighbours) hold for every member of $\mathcal G^{2,0110}$,
    suitably oriented, and define a class of digraphs that is closed under line digraphs. So by themselves
    they cannot refute $Q^*_{k,\mathrm{Sh}}(2,0110)$ for any $k$.
+8. **Theorem F (computer-assisted).** The $8$-vertex special graph $\#65$, an $8$-cycle with two crossing
+   long diagonals and a subgraph of $\mathrm{Sh}_2(6)$, is not in $\mathcal G^{2,0110}$; neither is the special
+   graph $\#58$. So $\mathcal G^{2,0110}$ is a proper subclass of the special graphs and omits special members
+   of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; of the $84$ connected non-bipartite special graphs on $8$ vertices
+   exactly $80$ lie in it. There are two proofs. The first combines a rigorous finite over-approximation
+   $C_5$ of all $5$-vertex "configurations" of the structures (Lemma 4A.1) with a SAT computation, done with
+   two different encodings. The second does not use $C_5$: three rules on arcs and pointers, proved by hand
+   (Lemmas 4A.6–4A.8), already exclude both graphs, and a small SAT check with one variable per possible
+   edge confirms it (Corollary 4A.10). Conditions on $4$ vertices at a time do not suffice for $\#65$; the
+   third rule involves $5$ vertices. Two of the rules are the cases of length $4$ and $5$ of a general fact
+   (Lemma 4A.12): in every cycle whose orientation has exactly two sources, the two sources have the same
+   pointer. This fact alone already excludes $\#58$.
 
 What remains open (Section 8): the finite statement $Q^*$. Its first open case is $Q^*_4(0101,0110)$: do the
 classes $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ share a $4$-chromatic finite subgraph? A sufficient
 condition is that $\mathcal K^{2,0110}$ contains a $4$-chromatic finite subgraph of $\mathrm{Sh}_2(\omega)$; if that
 condition fails, the negative answer to #62 is consistent. The condition would follow from Conjecture L
 (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. The stronger conjecture that
-$\mathcal G^{2,0110}$ consists of *all* finite special graphs is probably false (Section 7).
+$\mathcal G^{2,0110}$ consists of *all* finite special graphs is false (Theorem F), and the class even omits
+special subgraphs of $\mathrm{Sh}_2(6)$; whether it omits all $4$-chromatic subgraphs of
+$\mathrm{Sh}_2(\omega)$ is the open question.
 
 ## 1. Notation and cited facts
 
@@ -491,9 +504,388 @@ each branch is a system of strict inequalities, which is solvable iff it is acyc
 non-bipartite, special graphs on $8$ vertices turn out to be nest-representable. So among connected,
 non-bipartite graphs on $8$ vertices, Lemma C.4 excludes nothing that Lemma C.1 does not already exclude.
 
-**Conjecture L (weaker than N2).** For every $H\in\mathcal K^{2,0110}$, the graph of $L(D_H)$ lies in
-$\mathcal G^{2,0110}$. This follows from N2, because $L(D_H)$ is special (Remark C.3). It implies
-$Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, by Section 2 and Remark C.3, as in the proof of Lemma C.5(3).
+**Conjecture L.** For every $H\in\mathcal K^{2,0110}$, the graph of $L(D_H)$ lies in
+$\mathcal G^{2,0110}$. It implies $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$, by Section 2 and Remark C.3, as
+in the proof of Lemma C.5(3). (The previous version derived it from the stronger Conjecture N2, which
+Theorem F refutes; Conjecture L is still open, see Remark 4A.11(2).)
+
+## 4A. Theorem F: the nested class omits special subgraphs of $\mathrm{Sh}_2(6)$
+
+Added after the third review. Throughout, $n=2$, $e=0110$, and $p(x)=h_1(x)$ is the *pointer* of the
+vertex $x$. Arcs are oriented as in Lemma C.1, from the outer interval $J(x)=[p(x),x]$ to the inner one.
+
+**Configurations.** In every $H\in\mathcal K^{2,0110}$ each point is either a vertex or the pointer of some
+vertex, never both: this holds in $\mathcal K_0$, and both amalgamations copy points together with their
+roles (in $H*_yH$ the new pointers $h_1(y^0)=\min V_1$ and $h_1(y^1)=\min V_2$ are copies of $p(y)$). The
+*configuration* of a set $S$ of vertices of $H$ consists of the order type of the points
+$\{p(s),s:s\in S\}$, recording which point is the pointer of which vertex (pointers of distinct vertices may
+coincide), and of the set of edges of $H$ inside $S$. In the code a configuration is a triple $(m,V,E)$:
+points $0,\dots,m-1$, the list $V$ of pairs (pointer, point) sorted by point, and the edges $E$ as pairs of
+indices into $V$.
+
+The two amalgamations act on configurations. For a configuration $c$ with $m$ points and a cut
+$g\in\{0,\dots,m\}$, $c+_gc$ is defined as in Section 1.4: the first $g$ points are shared, the others are
+duplicated, the block order is $W<V_0<V_1$, and every edge is copied in both copies. For a vertex $y$ of $c$,
+$c*_yc$ uses the block order $W<M^0<M^1<T^1<T^0$, where $W$ is the set of points below $p(y)$,
+$M=[p(y),y)$ and $T$ is the set of points $\ge y$; every edge is copied in both copies and the edge $y^0y^1$
+is added. A *phantom* for $c$ is a pair $(\pi,\eta)$ with $\pi<\eta$, where $\eta$ is a new point (not a
+point of $c$) and $\pi$ is either a new point or a pointer of $c$; $c*_{(\pi,\eta)}c$ is defined by the same
+block formula with $p(y)=\pi$ and $y=\eta$, but no edge is added and the phantom is not a vertex.
+
+**Definition 4A.0 (the closure $C_k$).** $C_k$ is the least set of configurations with at most $k$
+vertices that contains the configuration of the vertex of $\mathcal K_0$ and is closed under
+- (R) restriction to a subset of the vertices;
+- (E) $c\mapsto$ the restrictions of $c+_gc$ to at most $k$ vertices, for every cut $g$;
+- (O) $c\mapsto$ the restrictions of $c*_yc$ to at most $k$ vertices, for every vertex $y$ of $c$;
+- (P) for $c$ with exactly $k$ vertices: $c\mapsto$ the restrictions of $c*_{(\pi,\eta)}c$ to at most $k$
+  vertices, for every phantom $(\pi,\eta)$.
+
+There are finitely many configurations with at most $k$ vertices, so $C_k$ is computed by applying the
+rules until nothing new appears.
+
+**Lemma 4A.1 [proved].** For every $H\in\mathcal K^{2,0110}$ and every set $S$ of at most $k$ vertices of
+$H$, the configuration of $S$ lies in $C_k$.
+
+*Proof.* Induction on $t$ with $H\in\mathcal K_t$. A structure in $\mathcal K_0$ has one vertex. Let $H'$ be
+$H+_xH$ or $H*_yH$ with $H\in\mathcal K_t$. Let $\rho$ map each vertex of $H'$ to the vertex of $H$ it copies,
+let $|S|\le k$ and $A=\rho(S)$. Then $|A|\le k$ and $S\subseteq\rho^{-1}(A)$. Write $c_A$ for the configuration of
+$A$ in $H$; by induction $c_A\in C_k$.
+
+(a) $H'=H+_xH$. Let $g$ be the number of points of $c_A$ below $x$. By Section 1.4, a point of $H$ below $x$
+has one copy in $H'$ and a point $\ge x$ has two, one in $V_0$ and one in $V_1$. The order of $H'$ is
+$W<V_0<V_1$, order-isomorphic to $H$ inside each block. A vertex and its pointer are copied together. The
+edges of $H'$ are the copies of the edges of $H$ in $W\cup V_0$ and in $W\cup V_1$. (The two copies agree on
+$W$, since an order isomorphism of an initial segment onto an initial segment is unique; and if $x$ lies
+above every point of $c_A$, then $g$ is the number of points of $c_A$ and nothing of $A$ is duplicated.)
+Restricted to $\rho^{-1}(A)$ this is exactly $c_A+_gc_A$. So the configuration of $S$ is a restriction of
+$c_A+_gc_A$ and lies in $C_k$ by (E).
+
+(b) $H'=H*_yH$ and $y\in A$. The same argument shows that the configuration of $\rho^{-1}(A)$ is
+$c_A*_yc_A$, including the new edge $y^0y^1$. It uses the blocks $V_0<V_1<V_2<V_3<V_4$ of Section 1.4: $V_0$
+corresponds to $[\min V,p(y))$; $V_1$ (copy $0$) and $V_2$ (copy $1$) to $[p(y),y)$; $V_4$ (copy $0$) and
+$V_3$ (copy $1$) to $[y,\max V]$. Use (O).
+
+(c) $H'=H*_yH$, $y\notin A$ and $|A|<k$. The set $A\cup\{y\}$ has at most $k$ vertices, so by induction its
+configuration is in $C_k$. By (b), applied to $A\cup\{y\}$, the configuration of $S$ is a restriction of the
+configuration of $\rho^{-1}(A\cup\{y\})$; use (O).
+
+(d) $H'=H*_yH$, $y\notin A$ and $|A|=k$. The block of each point of $\rho^{-1}(A)$, and hence the
+configuration of $\rho^{-1}(A)$, depends only on $c_A$ and on the positions of $p(y)$ and $y$ among the
+points of $c_A$. The new edge $y^0y^1$ has no end in $\rho^{-1}(A)$. The point $y$ is a vertex outside $A$, so
+it is not a point of $c_A$. The point $p(y)$ is a pointer, so it is either the pointer of a vertex of $A$ or
+not a point of $c_A$. Hence $(p(y),y)$ is a phantom for $c_A$ and the configuration of $\rho^{-1}(A)$ is
+$c_A*_{(p(y),y)}c_A$. Rule (P) applies because $c_A$ has exactly $k$ vertices. $\square$
+
+**Computation 4A.2 [computer].** `closure.py 5` computes $C_5$ (about 9 minutes with 6 processes, 25 with 2). It has
+28 775 configurations, of which 1, 5, 53, 977 and 27 739 have 1, 2, 3, 4 and 5 vertices
+(`data/closure_C5.jsonl.gz`; SHA-256 of the sorted list `6d8fd8ec…eacc60`, printed by the script). Its
+configurations with at most 4 vertices are exactly $C_4$ (`closure.py 4`, 14 s). Lemma 4A.1 makes the
+following checks unnecessary, but they guard against programming errors:
+- [computer] every configuration of 4 and of 5 vertices of every structure of level $\le4$ lies in $C_5$
+  (11 630 distinct configurations), and so do all those sampled from 20 000 random structures with up to
+  250 vertices (960 distinct 4-vertex and 16 277 distinct 5-vertex configurations):
+  `closure_sound.py 0 20000` (`data/closure_sound.log`);
+- [computer] conversely, almost all of $C_4$ occurs in actual structures. That run sees 960 of its 977
+  configurations with 4 vertices, and `config_witness.py` rebuilds explicit structures that realize 16 of
+  the other 17 exactly (`data/config_witness.log`). For the last one,
+  $(8,((3,4),(2,5),(1,6),(0,7)),((0,2),(1,3)))$, only the configuration with the extra edge $(0,1)$ has
+  been found. No such claim is made for 5 vertices.
+- [computer, independent] A separate re-implementation of $C_k$ from the definitions, with four different
+  methods, gives the same sets for $k\le5$; it also finds that dropping the restriction of rule (P) to
+  configurations with exactly $k$ vertices does not change $C_k$, and that $C_k$ restricted to at most $j$
+  vertices is $C_j$ (`notes/independent_reimplementation_C5.md`).
+
+**Definition.** A configuration is *sub-realizable* if some configuration of $C_5$ has the same order type
+and contains all its edges. A *representation* of a finite graph $F$ assigns to every vertex $v$ a pointer
+$l_v$ and a point $r_v$ in a linear order, with $l_v<r_v$, all $r_v$ distinct, and no $l_u$ equal to any $r_v$
+(pointers may coincide). It is *5-admissible* if, for every set $T$ of at most $5$ vertices of $F$, the
+configuration of $T$ is sub-realizable: here the configuration of $T$ is the order type of the $l_v,r_v$
+($v\in T$) together with the edges of $F$ inside $T$.
+
+**Corollary 4A.3 [proved].** Every graph in $\mathcal G^{2,0110}$ has a 5-admissible representation.
+
+*Proof.* Let $\varphi$ embed $F$ into the graph of some $H\in\mathcal K^{2,0110}$, and put
+$l_v=p(\varphi(v))$, $r_v=\varphi(v)$ (points of $H$). For $|T|\le5$, the configuration of $\varphi(T)$ in $H$
+lies in $C_5$ by Lemma 4A.1. It has the order type of $T$ and contains the images of the edges of $F$ inside
+$T$. $\square$
+
+The invariants (I0) of Lemma C.1(1) and (I2) of Lemma C.4 are the cases $|T|=2$ and $|T|=3$:
+`closure_forbidden.py` checks that a configuration with at most 3 vertices is sub-realizable iff it
+satisfies them.
+
+**Theorem F [proved, computer-assisted: Lemma 4A.1, Computations 4A.2 and 4A.4; a second proof of item 1,
+without $C_5$, is Corollary 4A.10].**
+1. The graphs $\#58$, with edges $05,07,12,17,23,25,36,37,45,47,56$, and $\#65$, with edges
+   $01,04,07,12,23,25,37,45,56,67$, have no 5-admissible representation. Hence they are not in
+   $\mathcal G^{2,0110}$.
+2. Both graphs are special (Section 7), so $\mathcal G^{2,0110}$ is a proper subclass of the class of finite
+   special graphs: Conjecture N2 of the previous version is false.
+3. $\#65$ is a subgraph of $\mathrm{Sh}_2(6)$: map $0,\dots,7$ to $01,13,34,23,14,45,24,12$. So
+   $\mathcal G^{2,0110}$ omits a special graph of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$.
+4. Of the 84 connected, non-bipartite, special graphs with 8 vertices, exactly 80 lie in
+   $\mathcal G^{2,0110}$: the 80 that random structures contain (Section 7). The other four are $\#58$,
+   $\#65$ and two supergraphs of them, $\#75$ and $\#80$.
+
+**Computation 4A.4 [computer].** Two methods, both in `rep5.py`.
+- `rep5.py graph EDGES` encodes the problem in SAT. Each of the $2|V(F)|$ endpoints gets an order
+  encoding of its position; the clauses express the conditions on a representation, (I0), (I2), and, for
+  each of 48 *minimal forbidden configurations*, one clause per placement of it in $F$. The 48
+  configurations come from `closure_forbidden.py` (`data/forbidden45.json`). For every order type with 4 or
+  5 vertices, that script lists the edge-minimal configurations that are not sub-realizable and not already
+  excluded by (I0), (I2) or by a forbidden 4-vertex sub-configuration. It finds 6 with 4 vertices and 42 with
+  5 vertices, and it checks that all 236 order types with 4 vertices and all 2752 with 5 vertices occur in
+  $C_5$. Sub-realizability is inherited by subsets and survives removing edges. So a representation is
+  5-admissible iff it satisfies (I0) and (I2) and contains no placement of the 48 configurations.
+- `rep5.py cegar EDGES` decides 5-admissibility directly from $C_5$, without the list. A SAT solver proposes
+  representations satisfying (I0) and (I2). Each proposal is checked against $C_5$ on all sets of 5 vertices,
+  and the order type of a failing set is excluded by one clause. This repeats until a 5-admissible
+  representation appears or the clauses become unsatisfiable.
+
+Both methods report that $\#58$, $\#65$, $\#75$ and $\#80$ have no 5-admissible representation (each in
+under a second). Both find one for each of the 80 graphs that occur in random structures
+(`special8_rep5.py`, `data/special8_rep5.log`); a failure there would have revealed an error.
+
+**Three rules, proved by hand.** The 4-vertex part of $C_5$ has a short description (Rules R and S), and
+one more rule, on five vertices (Rule T), is what $\#65$ needs.
+
+**Lemma 4A.6 (Rule R) [proved].** Let $H\in\mathcal K^{2,0110}$, and let $Z\ne Z'$, $a$, $b$ be vertices
+with arcs $Z\to a$, $Z\to b$, $Z'\to b$, such that $p(Z)\le p(Z')$ and $p(Z')<a<p(b)$. Then $Z'\to a$ is an
+arc.
+
+**Lemma 4A.7 (Rule S) [proved].** If two distinct vertices of $H\in\mathcal K^{2,0110}$ have two common
+out-neighbours, they have the same pointer.
+
+*Proof of both.* (The four vertices in Rule R are automatically distinct.) Induction on the construction;
+the base structure has no edges. Two facts are used throughout.
+- (F1) If $u\to w$ then $p(u)<p(w)<w<u$ (Lemma C.1(1)). So if $u$ lies in an initial segment $I$ of the
+  order, then so do its out-neighbours and their pointers.
+- (F2) Let $H'$ be $H+_xH$ or $H*_yH$. Let $C_0,C_1$ be the two copies of $H$ in $H'$, with shared part
+  $I=C_0\cap C_1$: $W$, resp. $V_0$, an initial segment of $H'$. Let $\rho_\varepsilon:C_\varepsilon\to H$ be the
+  isomorphisms, which fix $I$ pointwise. Every edge of $H'$ except the new edge $y^0y^1$ lies inside $C_0$ or
+  inside $C_1$; call these edges *old*.
+
+*All arcs in the hypothesis old.* Take Rule R first. The arcs $Z\to a$ and $Z\to b$ lie in one copy together
+with $Z$: if $Z\in I$, then $a,b\in I$ by (F1); otherwise $Z$ lies in exactly one copy. Likewise $Z'$ and $b$
+lie in one copy.
+
+If all four vertices lie in one copy $C_\varepsilon$, apply $\rho_\varepsilon$ and the induction hypothesis,
+and copy the resulting arc back into $C_\varepsilon$.
+
+Otherwise $Z\in C_\varepsilon\setminus I$ and $Z'\in C_\delta\setminus I$ with $\varepsilon\ne\delta$, and
+$b\in C_\varepsilon\cap C_\delta=I$. (If $Z\in I$, then $a,b\in I$ and all four lie in the copy of $Z'$; if
+$Z'\in I$, then $b\in I$ and all four lie in the copy of $Z$.) Since $I$ is an initial segment, $a<p(b)<b$
+gives $a\in I$; then $p(Z')<a$ gives $p(Z')\in I$, and $p(Z)\le p(Z')$ gives $p(Z)\in I$. Put
+$\hat Z=\rho_\varepsilon(Z)$ and $\hat Z'=\rho_\delta(Z')$. In $H$ we have $\hat Z\to a$, $\hat Z\to b$ and
+$\hat Z'\to b$, with $p(\hat Z)=p(Z)$ and $p(\hat Z')=p(Z')$. If $\hat Z=\hat Z'$ then $\hat Z'\to a$;
+otherwise $\hat Z'\to a$ by induction. Its copy in $C_\delta$ is the arc $Z'\to a$.
+
+Rule S is the same: $u,a,b$ lie in one copy and so do $v,a,b$. If not all four lie in one copy, then
+$u\in C_\varepsilon\setminus I$, $v\in C_\delta\setminus I$ with $\varepsilon\ne\delta$, and $a,b\in I$. Then
+$p(u)<p(a)<a$ gives $p(u)\in I$, and likewise $p(v)\in I$. The vertices $\rho_\varepsilon(u)$ and $\rho_\delta(v)$ of $H$ have the pointers
+$p(u)$, $p(v)$ and the common out-neighbours $a,b$, so $p(u)=p(v)$ by induction (or trivially, if they
+coincide).
+
+*The new arc in a hypothesis.* In $H*_yH$ the new arc is $y^0\to y^1$, where $y^0=\min V_4$,
+$y^1=\min V_3$, $p(y^0)=\min V_1$ and $p(y^1)=\min V_2$. By (F1):
+- (N1) The other out-neighbours of $y^0$ are the copies in $C_0$ of out-neighbours of $y$. They and their
+  pointers lie in the copy of $(p(y),y)$, that is, in $V_1$.
+- (N2) The other in-neighbours of $y^1$ are the copies in $C_1$ of in-neighbours $u$ of $y$. They lie in
+  $V_3$, because $u>y$, and their pointers lie in $V_0$, because $p(u)<p(y)$.
+
+The new arc cannot be one of the arcs in the hypothesis of Rule R; two of them cannot both be the new arc,
+since $a\ne b$ and $Z\ne Z'$.
+- If $Z\to a$ is the new arc, then $a=y^1\in V_3$, while $p(b)\in V_1$ by (N1). This contradicts
+  $a<p(b)$.
+- If $Z\to b$ is the new arc, then $Z=y^0$ and $p(Z')\in V_0$ by (N2). So $p(Z')<\min V_1=p(Z)$, a
+  contradiction.
+- If $Z'\to b$ is the new arc, then $Z\in V_3$ by (N2), so $Z$ lies only in $C_1$, and so does its
+  out-neighbour $a$ (the arc $Z\to a$ is old, as the new arc starts at $y^0\ne Z$). But
+  $\min V_1=p(Z')<a<p(b)=\min V_2$ puts $a$ in $V_1$, which is disjoint from $C_1$.
+
+For Rule S, by symmetry say $u\to a$ is the new arc. Then $v\in V_3$ by (N2), so its out-neighbour $b$ lies
+in $C_1$. But $b\in V_1$ by (N1), and $V_1$ is disjoint from $C_1$. $\square$
+
+**Lemma 4A.8 (Rule T) [proved].** Let $H\in\mathcal K^{2,0110}$, and let $Z\ne Z'$, $a$, $b$, $m$ be vertices
+with arcs $Z\to a$, $Z\to b$, $Z'\to a$, $Z'\to m$ and $m\to b$. Then $p(Z)=p(Z')$.
+
+*Proof.* The five vertices are distinct. If $a=b$, then $a$ and $m$ are out-neighbours of $Z'$ with
+$J(a)\subset J(m)$, against (I2). In the same way $a=m$ is excluded (out-neighbours $a,b$ of $Z$) and so is
+$Z=m$ (out-neighbours $Z,a$ of $Z'$). Finally $Z'=b$ would give arcs $Z'\to m\to Z'$, against (F1). So the
+five arcs are distinct. We use induction on the construction, with (F1) and (F2) as above, and one more
+fact.
+- (F3) An old arc lies inside $C_0$ or inside $C_1$. So if one end of an old arc lies in only one copy,
+  the other end lies in that copy too. With (F1): if the tail of an old arc lies in a copy $C_\varepsilon$,
+  so does its head.
+
+*All five arcs old.* If all five vertices lie in one copy $C_\varepsilon$, apply $\rho_\varepsilon$ and the
+induction hypothesis. If $Z\in I$, then $a,b\in I$ by (F1), and $a,m$ (with $Z'$) and then $b$ (with $m$)
+lie in the copy of $Z'$ by (F3); so all five lie in one copy. If $Z'\in I$, then $a,m,b\in I$, and all five
+lie in the copy of $Z$. So we may assume $Z\in C_\varepsilon\setminus I$ and $Z'\in C_\delta\setminus I$. If
+$\varepsilon=\delta$, all five lie in $C_\varepsilon$ by (F3). Otherwise $a\in C_\varepsilon\cap C_\delta=I$.
+Also $m\in C_\delta$, so $b\in C_\delta$ (with $m$) and $b\in C_\varepsilon$ (with $Z$), and $b\in I$. By
+(F1), $p(Z)<p(a)<a$ and $p(Z')<p(a)$, so $p(Z),p(Z')\in I$. In $H$, the vertices $\hat Z=\rho_\varepsilon(Z)$,
+$\hat Z'=\rho_\delta(Z')$ and $\hat m=\rho_\delta(m)$ satisfy the hypothesis together with $a$ and $b$, and
+$p(\hat Z)=p(Z)$, $p(\hat Z')=p(Z')$. So $p(Z)=p(Z')$ by induction, or trivially if $\hat Z=\hat Z'$.
+
+*The new arc among the five.* Exactly one of the five arcs is $y^0\to y^1$. Besides (N1) and (N2):
+- (N3) The out-neighbours of $y^1$ are the copies in $C_1$ of out-neighbours of $y$. They lie in the copy
+  of $(p(y),y)$ in $C_1$, that is, in $V_2$.
+- (N4) The in-neighbours of $y^0$ are the copies in $C_0$ of in-neighbours $u$ of $y$. They lie in $V_4$,
+  and their pointers lie in $V_0$.
+
+Recall that $V_1$ and $V_4$ lie only in $C_0$, and $V_2$ and $V_3$ only in $C_1$.
+- $Z\to a$ new: $Z'\in V_3$ by (N2) and $b\in V_1$ by (N1). By (F3) the old arc $Z'\to m$ puts $m$ in $C_1$,
+  and then the old arc $m\to b$ puts $b$ in $C_1$. But $b\in V_1$.
+- $Z\to b$ new: $m\in V_3$ by (N2) and $a\in V_1$ by (N1). By (F3) the old arcs $Z'\to a$ and $Z'\to m$ put
+  $Z'$ in $C_0$ and in $C_1$, so $Z'\in I$, and $m\in I$ by (F1). But $m\in V_3$.
+- $Z'\to a$ new: $Z\in V_3$ by (N2). Also $m,p(m)\in V_1$ by (N1), so $b\in V_1$ by (F1), since $V_1$ is an
+  interval. By (F3) the old arc $Z\to b$ puts $b$ in $C_1$, a contradiction.
+- $Z'\to m$ new: $a\in V_1$ by (N1) and $b\in V_2$ by (N3). By (F3) the old arcs $Z\to a$ and $Z\to b$ put
+  $Z$ in $C_0$ and in $C_1$, so $Z\in I$, and $b\in I$ by (F1). But $b\in V_2$.
+- $m\to b$ new, i.e. $m=y^0$ and $b=y^1$: then $Z\in V_3$ and $p(Z)\in V_0$ by (N2), and $Z'\in V_4$ and
+  $p(Z')\in V_0$ by (N4). By (F3) the old arcs $Z\to a$ and $Z'\to a$ put $a$ in $C_1$ and in $C_0$, so
+  $a\in I$. In $H$, the vertices $\rho_1(Z)$ and $\rho_0(Z')$ have the two common out-neighbours $a$ and $y$,
+  and their pointers are $p(Z)$ and $p(Z')$, which lie in $I$. By Rule S (Lemma 4A.7), or trivially if the
+  two vertices coincide, $p(Z)=p(Z')$. $\square$
+
+[computer] As a cross-check, `rules.py check 5 2000` finds no violation of the three rules in 2000 random
+structures, with 174 vertices on average (430 986 instances of the hypothesis of Rule R, 336 665 of Rule S
+and 41 418 of Rule T), nor in any configuration of $C_5$ (`data/rules_check.log`). Three configurations of
+$C_5$ contain the hypothesis of Rule T, all with $p(Z)=p(Z')$.
+
+**Proposition 4A.9 [computer].** For $k\le4$, a configuration with $k$ vertices lies in $C_k$ iff it
+satisfies (I0), (I2), Rule R and Rule S. For $k=5$, the configurations that satisfy (I0), (I2), R and S
+number 27 799, and Rule T removes 6 of them; $C_5$ consists of 27 739 of the remaining 27 793
+(`rules.py compare`, `data/rules_vs_closure.log`).
+
+So $C_4$ adds nothing to the four rules (I0), (I2), R and S, which are proved by hand (Lemmas C.1, C.4,
+4A.6, 4A.7). On five vertices the closure excludes 60 configurations that these four rules allow. Rule T
+accounts for 6 of them; rules that would explain the other 54 are not known.
+
+**Corollary 4A.10 (a second proof of Theorem F(1), without $C_5$) [proved, with a small SAT check].**
+$\#58\notin\mathcal G^{2,0110}$ and $\#65\notin\mathcal G^{2,0110}$. Suppose a graph $F$ on eight vertices
+embedded in the graph of a structure. The edges of the structure among the eight image vertices would form a
+host graph on $V(F)$ that contains $F$. Together with the positions of the pointers and points, that host
+graph would satisfy (I0), (I2) and Rules R, S and T. `rules.py graph` encodes this in SAT, with one variable
+for each possible host edge, and finds it unsatisfiable for $\#58$, $\#65$, $\#75$ and $\#80$. For
+$\#58$, $\#75$ and $\#80$ Rules R and S suffice; $\#65$ needs Rule T as well. As they must be, all 80 graphs
+that occur are satisfiable (`rules.py special8`, `data/rules_special8.log`).
+
+**Remarks 4A.11.**
+1. *Four vertices do not suffice for $\#65$* [computer]. With the 4-vertex conditions alone, i.e.
+   sub-realizability in $C_4$ or, equivalently by Proposition 4A.9, the four rules (I0), (I2), R and S,
+   $\#65$ has a representation. In the encoding of Computation 4A.4, one set that excludes it consists of
+   the six 4-vertex configurations and 8 of the 42 five-vertex ones; none of these 14 can be dropped. In the
+   setting of Corollary 4A.10, the six configurations that Rule T removes are exactly what is missing:
+   together with (I0), (I2), R and S they exclude $\#65$, and none of the six can be dropped (a check with
+   the six forbidden as exact host configurations, `rules.py need65`, `data/rules_need65.log`; not needed
+   for the corollary).
+2. *Theorem F does not decide Conjecture L.* Consider any orientation of $\#65$ (or of $\#58$) under which
+   it embeds in a line digraph $L(D)$. The forced identifications give a smallest $D_0$, and in every case
+   $D_0$ contains a triangle (`line_preimages.py`). Any such $D$ contains a quotient of $D_0$ without loops,
+   and such a quotient keeps the triangle. So neither graph is a subgraph of any $L(D_H)$, because $D_H$ is
+   triangle-free (Proposition E).
+3. *What the earlier sampling got wrong.* Section 7 reported nineteen 4-vertex configurations that had
+   never been seen in random structures. Ten of them indeed never occur: they are not in $C_4$. By
+   Proposition 4A.9 each violates Rule R or Rule S, and eight of the ten contain one of the six minimal
+   forbidden configurations. Eight of the other nine occur in larger structures (`config_witness.py`). The
+   last one is the configuration left open in Computation 4A.2.
+
+**Cycles with two sources.** Rules S and T are the first two cases of a statement about cycles of every
+length.
+
+**Lemma 4A.12 (two-source cycles) [proved].** Let $H\in\mathcal K^{2,0110}$, and let $\Gamma$ be a cycle in
+the graph of $H$ whose orientation has exactly two sources $Z\ne Z'$. Then $p(Z)=p(Z')$.
+
+In a multitree (Lemma C.1(2)) every cycle has at least two sources, since a cycle with one source is the
+union of two directed paths with the same ends. A cycle with $s$ sources has $s$ sinks, so cycles of length 4
+and 5 have exactly two sources, and Rules S and T are the cases of length 4 and 5. The proof below does not
+use Lemmas 4A.7 and 4A.8.
+
+Going around $\Gamma$, sources and sinks alternate. So $\Gamma$ has exactly two sinks $a\ne b$, and it is the
+union of four directed paths $Z\rightsquigarrow a$, $Z\rightsquigarrow b$, $Z'\rightsquigarrow a$,
+$Z'\rightsquigarrow b$, any two of which meet only in a common end. By (F1) the pointer increases strictly
+along directed paths, so $p(Z)<p(a)<a$, and likewise for $Z'$ and for $b$.
+
+- (M) Let $\hat Z\ne\hat Z'$ and $a\ne b$ be vertices of $H$ with directed paths $P:\hat Z\rightsquigarrow a$,
+  $Q:\hat Z\rightsquigarrow b$, $P':\hat Z'\rightsquigarrow a$ and $Q':\hat Z'\rightsquigarrow b$, such that
+  $P\cap Q=\{\hat Z\}$ and $P'\cap Q'=\{\hat Z'\}$. Then $H$ has a cycle whose only sources are $\hat Z$ and
+  $\hat Z'$.
+
+*Proof of (M).* By Lemma C.1(2) there is at most one directed path between two vertices, and since the
+orientation is acyclic, a directed walk is a path. Suppose that $P$ and $Q'$ have a common vertex $w$. Then
+$\hat Z\rightsquigarrow w$ along $P$, followed by $w\rightsquigarrow b$ along $Q'$, is a directed path from
+$\hat Z$ to $b$, so it is $Q$, and $w\in P\cap Q=\{\hat Z\}$. Thus $\hat Z$ lies on $Q'$. Then
+$\hat Z'\rightsquigarrow\hat Z\rightsquigarrow a$ is $P'$, so $\hat Z\in P'\cap Q'=\{\hat Z'\}$, a contradiction.
+Hence $P\cap Q'=\emptyset$, and in the same way $P'\cap Q=\emptyset$. Neither $\hat Z$ nor $\hat Z'$ lies on the
+other's paths: for instance, $\hat Z\in P'$ would make $\hat Z'\rightsquigarrow\hat Z\rightsquigarrow b$ equal to
+$Q'$, against $P\cap Q'=\emptyset$. Let $m_a$ be the first vertex of $P$ that lies on $P'$ (it exists, since
+$a\in P'$), and $m_b$ the first vertex of $Q$ that lies on $Q'$. Then $m_a,m_b\notin\{\hat Z,\hat Z'\}$, and
+$m_a\ne m_b$ because $P\cap Q=\{\hat Z\}$. The four segments $P[\hat Z,m_a]$, $P'[\hat Z',m_a]$,
+$Q'[\hat Z',m_b]$ and $Q[\hat Z,m_b]$ pairwise meet only in common ends: for the two segments ending at $m_a$
+this is the choice of $m_a$, likewise for $m_b$, and the other pairs lie in $P\cap Q$, $P'\cap Q'$,
+$P\cap Q'$ or $P'\cap Q$. So they form a cycle. Its sources are $\hat Z$ and $\hat Z'$, its sinks are $m_a$ and
+$m_b$, and every other vertex is interior to one of the four segments. $\square$
+
+*Proof of Lemma 4A.12.* Induction on the construction, with (F1), (F2) and (F3); by (F3), an old directed
+path lies in every copy that contains its first vertex. The base structure has no edges.
+
+(i) *All arcs of $\Gamma$ old.* The paths from $Z$ lie in a copy containing $Z$, and those from $Z'$ in a copy
+containing $Z'$. If some copy $C_\varepsilon$ contains both $Z$ and $Z'$, it contains $\Gamma$; apply
+$\rho_\varepsilon$ and the induction hypothesis. Otherwise $Z\in C_\varepsilon\setminus I$ and
+$Z'\in C_\delta\setminus I$ with $\varepsilon\ne\delta$. Then $a,b\in C_\varepsilon\cap C_\delta=I$, and
+$p(Z),p(Z')\in I$ because they lie below $a$. Put $\hat Z=\rho_\varepsilon(Z)$ and $\hat Z'=\rho_\delta(Z')$, so
+that $p(\hat Z)=p(Z)$ and $p(\hat Z')=p(Z')$. If $\hat Z=\hat Z'$ we are done. Otherwise the images of
+$Z\rightsquigarrow a$ and $Z\rightsquigarrow b$ under $\rho_\varepsilon$, and of $Z'\rightsquigarrow a$ and
+$Z'\rightsquigarrow b$ under $\rho_\delta$, satisfy the hypotheses of (M), because $\rho_\varepsilon$ and
+$\rho_\delta$ are injective and fix $a$ and $b$. So $H$ has a cycle whose only sources are $\hat Z$ and
+$\hat Z'$, and $p(\hat Z)=p(\hat Z')$ by induction.
+
+(ii) *The new arc $y^0\to y^1$ of $H*_yH$ lies on $\Gamma$.* Name the sources and sinks so that it lies on
+$Z\rightsquigarrow a$.
+- The part $Z\rightsquigarrow y^0$ lies in $V_4$: each of its arcs ends at a vertex of $V_4$ and starts at a
+  larger point, and $V_4$ is the last block.
+- The vertices of $y^1\rightsquigarrow a$ other than $y^1$ are descendants of $y^1$. By (F1) they lie strictly
+  between $p(y^1)=\min V_2$ and $y^1=\min V_3$, that is, in $V_2$. So $a\in V_2\cup\{y^1\}$, and $a\notin C_0$.
+- The arcs of $Z'\rightsquigarrow a$ are old. Going backwards from $a$, the head of each arc lies only in
+  $C_1$, so its tail lies in $C_1$ by (F3), and not in $I$, as otherwise the head would be in $I$ by (F1). So
+  $Z'\in C_1\setminus I$, and $Z'\rightsquigarrow b$ lies in $C_1$. As $Z\rightsquigarrow b$ lies in $C_0$, we
+  get $b\in C_0\cap C_1=I$.
+- $Z\ne y^0$. Otherwise $Z\rightsquigarrow b$ starts with an arc from $y^0$ to a vertex $v\ne y^1$, and
+  $v,p(v)\in V_1$ by (N1). By (F1) the descendants of $v$ lie between $p(v)$ and $v$, so $b\in V_1$, against
+  $b\in I$.
+- So $Z\in V_4\setminus\{y^0\}$, and $u=\rho_0(Z)$ is a proper ancestor of $y$ in $H$. By (F1), $p(u)<p(y)$,
+  so $p(Z)\in V_0=I$ and $p(u)=p(Z)$. Also $p(Z')\in I$, since $p(Z')<b$.
+
+In $H$, let $\hat a=\rho_1(a)$; it is $y$ or a descendant of $y$, so $\hat a>p(y)$ and $\hat a\ne b$. Let $P$ be
+the image under $\rho_0$ of $Z\rightsquigarrow y^0$ followed by the image under $\rho_1$ of
+$y^1\rightsquigarrow a$: a directed path $u\rightsquigarrow y\rightsquigarrow\hat a$. Let
+$Q=\rho_0(Z\rightsquigarrow b)$, $P'=\rho_1(Z'\rightsquigarrow a)$ and $Q'=\rho_1(Z'\rightsquigarrow b)$. Since
+$\rho_1$ is injective, $P'\cap Q'=\{\rho_1(Z')\}$. Since $\rho_0$ is injective, the first part of $P$ meets $Q$
+only in $u$. Suppose $Q$ contained a vertex $w$ of the second part, that is, $y$ or a descendant of $y$. Then
+the initial segment $u\rightsquigarrow w$ of $Q$ would be the unique directed path from $u$ to $w$, which
+passes through $y$. So $Z\rightsquigarrow b$ would pass through $\rho_0^{-1}(y)=y^0$, which lies on
+$Z\rightsquigarrow a$; this is impossible since $Z\ne y^0$. So $P\cap Q=\{u\}$. If $u=\rho_1(Z')$, then
+$p(Z)=p(u)=p(Z')$. Otherwise (M) and the induction hypothesis give $p(u)=p(\rho_1(Z'))$, that is,
+$p(Z)=p(Z')$. $\square$
+
+**Remarks 4A.13.**
+1. [computer] `rules.py cycles 5 1000 9` checks Lemma 4A.12 on 1000 random structures (169 vertices on
+   average): 340 590 cycles of length at most 9 have exactly two sources, and in all of them the two sources
+   have the same pointer (`data/rules_cycles.log`).
+2. *A third proof for $\#58$* [computer]. Restrict the orientation and the pointers of a structure to an
+   embedded copy of a graph $F$. This gives an orientation of $F$ that is a multitree, in which the pointer
+   increases strictly along arcs (Lemma C.1) and every cycle with two sources has sources with the same
+   pointer (Lemma 4A.12). These conditions concern only the edges of $F$, so extra edges of the structure do
+   not matter. `rules.py orient` finds that none of the 2048 orientations of $\#58$ passes. So Lemmas C.1
+   and 4A.12 alone exclude $\#58$ (and $\#75$). For $\#65$, 20 of its 1024 orientations pass, so more is
+   needed there; Corollary 4A.10 also uses the points, (I2) and Rule R. As they must, all 80 graphs that occur
+   pass
+   (`rules.py orient8`, `data/rules_orient8.log`).
+3. *A conjecture* [heuristic]. In the run of item 1, about 16.6 million cycles have three or four sources,
+   and in none of them do all the sources have different pointers. We conjecture that in every cycle of a
+   structure of $\mathcal K^{2,0110}$ two of the sources have the same pointer. Lemma 4A.12 is the case of two
+   sources.
 
 ## 5. Proposition D: a ZFC positive case
 
@@ -613,25 +1005,34 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   $\mathcal K^{3,011010}$, 3000 samples found only the $7$-cycle and nothing containing a $5$-cycle, and
   $\mathcal K^{3,010110}$ behaves the same way, which suggests that some nested classes with $n=3$ have no
   $5$-cycles.
-- [heuristic] `special8.py` (exact subgraph tests with `fastmatch.py`, which agrees with networkx VF2 on
-  random instances, `fastmatch.py selftest`). There are 85 connected, non-bipartite, triangle-free graphs on
+- [computer for the 80 graphs found; the four missing ones are settled by Theorem F] `special8.py` (exact
+  subgraph tests with `fastmatch.py`, which agrees with networkx VF2 on random instances,
+  `fastmatch.py selftest`). There are 85 connected, non-bipartite, triangle-free graphs on
   8 vertices; 84 are special, the exception being the Wagner graph (the circulant $C_8(1,4)$). Five runs on
   $\mathcal K^{2,0110}$ used about $290\,000$ random structures in all, with at most 90, 200, 300 and 400
   vertices and different proportions of the two operations (`data/special8_0110_seed*.log`). All five found
   the same 80 graphs and missed the same four. Two of the four contain the other two. The minimal ones are
   $\#58$, with edges $05,07,12,17,23,25,36,37,45,47,56$, and $\#65$, with edges $01,04,07,12,23,25,37,45,56,67$.
   The graph $\#65$ is an $8$-cycle with two crossing long diagonals, a subgraph of the Wagner graph, and a
-  subgraph of $\mathrm{Sh}_2(6)$ (map $0,\dots,7$ to $01,13,34,23,14,45,24,12$). This suggests that
-  $\mathcal G^{2,0110}$ is a proper subclass of the special graphs which misses some special members of
-  $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. All 84 graphs are nest-representable (Lemma C.5), so Lemmas C.1 and C.4 do
-  not explain the four missing ones.
+  subgraph of $\mathrm{Sh}_2(6)$ (map $0,\dots,7$ to $01,13,34,23,14,45,24,12$). All 84 graphs are
+  nest-representable (Lemma C.5), so Lemmas C.1 and C.4 do not explain the four missing ones. Theorem F
+  (Section 4A) proves that the four are indeed not in $\mathcal G^{2,0110}$.
 - [heuristic] All graphs of levels $\le5$ of $\mathcal K^{2,0101}$ and $\mathcal K^{2,0110}$ are $3$-colourable
   (up to 32 vertices); the top iteration of $0101$ reaches $\chi=4$ at 29 vertices; for $0110$ every periodic
   amalgamation rule we tried stayed $3$-colourable up to about 290 vertices.
-- [heuristic] `forbidden_sample.py`: besides triangles, non-multitree configurations and the configurations
-  excluded by Lemma C.4, nineteen $4$-vertex configurations (intervals plus edges) never occurred in
-  $3\times 60\,000$ random deep structures of $\mathcal K^{2,0110}$ (`data/forbidden_0110_k4_seed*.log`).
-  This suggests further invariants of the nested class, which are not proved.
+- `forbidden_sample.py`: besides triangles, non-multitree configurations and the configurations excluded
+  by Lemma C.4, nineteen $4$-vertex configurations (intervals plus edges) never occurred in
+  $3\times 60\,000$ random deep structures of $\mathcal K^{2,0110}$ (`data/forbidden_0110_k4_seed*.log`). The
+  earlier version took this as heuristic evidence of further invariants. The closure of Section 4A settles
+  it (Remark 4A.11(3)): ten of the nineteen never occur, eight occur in larger structures, and one is open.
+- [computer] Section 4A: `closure.py` (the closure $C_k$), `closure_forbidden.py` (the 48 minimal
+  forbidden configurations), `rep5.py` (5-admissible representations: two encodings, and the search in
+  $\mathrm{Sh}_2(N)$), `special8_rep5.py`, `closure_sound.py`, `config_witness.py`, `rules.py` (Rules R, S,
+  T, Corollary 4A.10, Lemma 4A.12 and Remarks 4A.13), `line_preimages.py`.
+- [heuristic] `line_probe.py 2 1500 150 60` tests Conjecture L against the 5-vertex test: for 1500 random
+  structures $H$, the 189 non-bipartite components of $L(D_H)$ with at most 60 vertices all have
+  5-admissible representations (`data/line_probe.log`). A failure would have refuted Conjecture L; passing
+  proves nothing.
 - [computer] `random_shift_search.py` found $\mathrm{Sh}_2(5)$ in a structure of $\mathcal K^{2,0110}$ with 49
   vertices (`data/random_sh2_5_in_0110.log`); an exhaustive search finds it at level 5
   (`data/shift2_5_in_k2_0110.log`).
@@ -645,16 +1046,20 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   $\mathcal G^{2,0101}$ is strictly larger than $\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Section 7), $Q^*_4(0101,0110)$
   itself might be easier.
 - **Conjecture L** (Section 4): $\mathcal G^{2,0110}$ is closed under line digraphs. It implies
-  $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$.
-- **Conjecture N2** (stronger than L): $\mathcal G^{2,0110}$ is the class of all finite special graphs. It holds for
-  connected graphs with at most $7$ vertices (Section 7). But on $8$ vertices four special graphs were never
-  found, so it is probably false.
+  $Q^*_{k,\mathrm{Sh}}(2,0110)$ for every $k$. Theorem F does not decide it (Remark 4A.11(2)).
+- **Conjecture N2** of the previous version ($\mathcal G^{2,0110}$ is the class of all finite special graphs) is
+  false: Theorem F. It holds for connected graphs with at most $7$ vertices (Section 7) and fails for exactly
+  four of the $84$ connected non-bipartite special graphs with $8$ vertices.
 - The previous version also conjectured $\mathcal G^{2,0101}=\mathrm{Age}(\mathrm{Sh}_2(\omega))$ (Conjecture C2).
   Review 2 refuted it with the graph $B$ of Section 7.
-- Suppose $\mathcal G^{2,0110}$ really misses special members of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. Then the failure
-  of $Q^*_{4,\mathrm{Sh}}(2,0110)$, and with it the consistency of a negative answer to #62, is a real
-  possibility. A proof that $\#58$ or $\#65$ is not in $\mathcal G^{2,0110}$ would need invariants beyond
-  Lemmas C.1 and C.4. The configurations of four vertices that never occur (Section 7) are natural candidates.
+- By Theorem F, $\mathcal G^{2,0110}$ misses special members of $\mathrm{Age}(\mathrm{Sh}_2(\omega))$, so the failure of
+  $Q^*_{4,\mathrm{Sh}}(2,0110)$, and with it the consistency of a negative answer to #62, is a real possibility.
+  It would need a $4$-chromatic analogue of Theorem F for every $N$: no $4$-chromatic subgraph of
+  $\mathrm{Sh}_2(N)$ lies in $\mathcal G^{2,0110}$. The $5$-vertex test of Section 4A is a necessary condition that
+  can be run on subgraphs of $\mathrm{Sh}_2(N)$ (`rep5.py shift N 3`), but only for one $N$ at a time, and
+  passing it does not imply membership.
+- Remark 4A.13(3): in every cycle of a structure of $\mathcal K^{2,0110}$, do two of the sources have the same
+  pointer? Lemma 4A.12 proves it for cycles with two sources.
 - The classes with $n\ge3$: Section 7 suggests that some nested classes with $n=3$ have no $5$-cycles, so
   Conjecture N2 does not extend verbatim.
 - #62 itself (both the $4$ and the $\aleph_0$ version) remains open in ZFC; nothing here decides it.

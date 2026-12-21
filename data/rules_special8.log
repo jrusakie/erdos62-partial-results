@@ -1,0 +1,5 @@
+84 special graphs; of the 80 found in random structures, 0 fail under R, S, T
+#58: representable under (I0), (I2), R, S? False;  under (I0), (I2), R, S, T? False
+#65: representable under (I0), (I2), R, S? True;  under (I0), (I2), R, S, T? False
+#75: representable under (I0), (I2), R, S? False;  under (I0), (I2), R, S, T? False
+#80: representable under (I0), (I2), R, S? False;  under (I0), (I2), R, S, T? False

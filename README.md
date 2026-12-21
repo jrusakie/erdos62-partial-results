@@ -34,9 +34,19 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
 7. **Computer.** A 7-vertex special graph lies in the $0110$ class but not in
    $\mathrm{Age}(\mathrm{Sh}_2(\omega))$. A 10-vertex graph, found by the second review, lies in both the
    $0101$ and the $0110$ class but not in $\mathrm{Age}(\mathrm{Sh}_2(\omega))$; this refuted a conjecture
-   of an earlier version. Heuristically, the $0110$ class misses four of the 84 special graphs on 8
-   vertices (never found in about 290 000 random structures), one of them a subgraph of
-   $\mathrm{Sh}_2(6)$; so it seems to be a proper subclass of the special graphs.
+   of an earlier version.
+8. **Theorem F (new, computer-assisted).** The $0110$ class does not contain the special graph $\#65$, an
+   8-cycle with two crossing long diagonals that is a subgraph of $\mathrm{Sh}_2(6)$, nor the special graph
+   $\#58$. So the class is a proper subclass of the special graphs and omits special subgraphs of the shift
+   graph; of the 84 connected non-bipartite special graphs on 8 vertices exactly 80 lie in it. There are
+   two proofs. The first uses a finite set $C_5$ that provably contains every 5-vertex "configuration" of
+   every structure of the class (Lemma 4A.1), computed by `closure.py`, and a SAT computation with two
+   different encodings. The second avoids $C_5$: three rules on arcs and pointers, proved by hand (Lemmas
+   4A.6–4A.8, two on four vertices and one on five), plus a small SAT check with one variable per possible
+   edge (Corollary 4A.10). On four vertices the first two rules say exactly what $C_5$ says. Two of the
+   rules are cases of a general fact, also proved by hand (Lemma 4A.12): in every cycle whose orientation
+   has exactly two sources, the two sources have the same pointer; by itself it excludes $\#58$. Theorem F
+   refutes the conjecture of the earlier version that the class consists of all special graphs.
 
 ## Layout
 
@@ -51,10 +61,11 @@ $\aleph_1$, must they have a common subgraph of chromatic number $4$ (or even $\
 
 ## Reproducing the computations
 
-Requirements: Python 3.12 and `networkx` (tested with 3.7).
+Requirements: Python 3.12, `networkx` (tested with 3.7) and, for Section 4A, `python-sat` (tested with
+1.9.dev27).
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install networkx
+python3 -m venv .venv && .venv/bin/pip install networkx python-sat
 ```
 
 | Command | Expected output (last lines) | Checks |
@@ -73,7 +84,23 @@ python3 -m venv .venv && .venv/bin/pip install networkx
 | `.venv/bin/python code/interval_rep.py linedigraph 1` | three lines ending in `True` | Lemma C.5 on an example |
 | `.venv/bin/python code/interval_rep.py check8` | `nest-representable: 84 of 84` | Lemma C.5, 8-vertex special graphs |
 | `.venv/bin/python code/fastmatch.py selftest 3000` | `fastmatch agrees with networkx VF2 on 2009 random instances` | the subgraph matcher used below |
-| `.venv/bin/python -W ignore code/special8.py 0110 100000 3 90` (about a minute) | `NOT FOUND (4):` followed by the graphs `#58`, `#65`, `#75`, `#80` | heuristic evidence, Section 7 |
+| `.venv/bin/python -W ignore code/special8.py 0110 100000 3 90` (about a minute) | `NOT FOUND (4):` followed by the graphs `#58`, `#65`, `#75`, `#80` | the 80 graphs found, Section 7 |
+| `.venv/bin/python code/closure.py 5 /tmp/C5.jsonl.gz 6` (about 9 minutes with 6 processes; log of a run with 2 processes in `data/closure_C5.log`) | `sizes [(1, 1), (2, 5), (3, 53), (4, 977), (5, 27739)]` and `sha256 6d8fd8ec…eacc60` | the closure $C_5$, Computation 4A.2 (stored as `data/closure_C5.jsonl.gz`) |
+| `.venv/bin/python code/closure_forbidden.py data/closure_C5.jsonl.gz /tmp/f.json` | `0`, `0`, `6`, `42` new minimal forbidden configurations for 2, 3, 4, 5 vertices | the 48 configurations of Computation 4A.4 |
+| `.venv/bin/python code/rep5.py graph 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable …` | Theorem F for $\#65$, eager encoding |
+| `.venv/bin/python code/rep5.py cegar 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable (closure checked directly; …)` | Theorem F for $\#65$, direct check against $C_5$ |
+| `.venv/bin/python -W ignore code/special8_rep5.py` (about 15 s) | `80 pass, 0 fail` and `eager=False direct=False` for `#58`, `#65`, `#75`, `#80` | Theorem F(4) |
+| `.venv/bin/python code/closure_sound.py 0 20000` (about 7 minutes) | `outside the closure: 0` and `not seen in this run: 17` | consistency check of Lemma 4A.1 |
+| `.venv/bin/python code/config_witness.py` | 17 lines with `OK` | the 17 configurations of $C_4$ not seen above, Computation 4A.2 |
+| `.venv/bin/python -W ignore code/rules.py check 5 2000` | `0 violations` (three times) and `0 configurations violate rule R, S or T` | cross-check of Lemmas 4A.6–4A.8 |
+| `.venv/bin/python code/rules.py graph 0-1,0-4,0-7,1-2,2-3,2-5,3-7,4-5,5-6,6-7` | `NOT representable ((I0), (I2), rules R, S, T; host edges free)` | Corollary 4A.10: $\#65$ without the closure |
+| `.venv/bin/python code/rules.py graph 0-5,0-7,1-2,1-7,2-3,2-5,3-6,3-7,4-5,4-7,5-6 RS` | `NOT representable ((I0), (I2), rules R, S; host edges free)` | Corollary 4A.10: $\#58$ needs only R and S |
+| `.venv/bin/python -W ignore code/rules.py special8` (a few seconds) | `0 fail under R, S, T`; `#58`, `#75`, `#80` False and False; `#65` True, then False | Corollary 4A.10 |
+| `.venv/bin/python code/rules.py compare` (about a second) | for `k=4`: `0` and `0` differences; for `k=5`: `60` with R, S and `54` with R, S, T, and `closure but not rules: 0` | Proposition 4A.9 |
+| `.venv/bin/python code/rules.py need65` (about a minute) | `irredundant subset found greedily: 6 configurations; equal to the set removed by Rule T: True` | Remark 4A.11(1) |
+| `.venv/bin/python -W ignore code/rules.py cycles 5 1000 9` (about 2 minutes) | `340590 cycles with exactly two sources, 0 with different source pointers` and `0 cycles whose sources all have different pointers` | Lemma 4A.12 and Remark 4A.13(3) |
+| `.venv/bin/python -W ignore code/rules.py orient8` (a few seconds) | `0 have no compatible orientation`; `#58: 0`, `#65: 20`, `#75: 0`, `#80: 8` | Remark 4A.13(2) |
+| `.venv/bin/python code/line_preimages.py` | `216 of them have a triangle` (#65), `136 of them have a triangle` (#58) | Remark 4A.11(2) |
 
 The other scripts in `code/` are exploration tools; their outputs are in `data/` and are described in
 `proof.md`, Section 7, and in `RESEARCH.md`.

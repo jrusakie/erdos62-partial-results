@@ -1,0 +1,4 @@
+1000 random structures (seed 5, 169 vertices on average), cycles of length <= 9
+  (number of sources, number of distinct pointers among them): count {(2, 1): 340590, (3, 1): 5127790, (3, 2): 1853146, (4, 1): 5599960, (4, 2): 3956193, (4, 3): 32532}
+  Lemma 4A.12: 340590 cycles with exactly two sources, 0 with different source pointers
+  Remark 4A.13: 0 cycles whose sources all have different pointers 112 s
