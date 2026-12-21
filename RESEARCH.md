@@ -326,6 +326,10 @@ Outcome so far: **partial results** (see `proof.md`). The problem is not settled
      `data/sh11_independent_k5_stopped.log`.
    - So Theorem G stays at N <= 10, and whether the 5-vertex conditions exclude every 4-chromatic subgraph of
      Sh_2(11) is open. By Remark 4A.16 (random tests, so heuristic) they probably fail for some larger N.
+19. **Lean: not attempted (decision).** The plan reserved a Lean formalisation for a ZFC theorem that settles
+    `erdos_62`. Nothing here does. Theorems F and G are ZFC theorems, but about the Komjáth–Shelah classes;
+    formalising them would mean formalising the two amalgamations, the closure C_5 and the SAT certificates,
+    far beyond the time available, and it would not touch the statement of `erdos_62`.
 
 ## Status checks before submission (2026-12-21, first check)
 

@@ -1661,8 +1661,9 @@ All scripts are in `code/` (Python 3.12, `networkx`; run with `.venv/bin/python`
   pp. 1448–1450 (Erdős–Hajnal, $K_{n,\aleph_1}$, p. 1448; finite bipartite graphs and #62 open, p. 1449).
 - [K13] P. Komjáth, *Erdős's work on infinite graphs* (2013), p. 8 (#62 stated as an open conjecture; Komjáth
   adds that it "states a hard claim without telling what 4-chromatic subgraphs must be contained in
-  uncountably chromatic graphs, a question we do not even have a reasonable guess about") and p. 10
-  (Galvin's observation).
+  uncountably chromatic graphs, a question we do not even have a reasonable guess about"), pp. 5–6 (Erdős and
+  Hajnal's graph of successive edges, Galvin's equivalence for its chromatic number, and the shift graphs;
+  used for Theorem A′) and p. 10 (Galvin's observation).
 - [PR81] S. Poljak, V. Rödl, *On the arc-chromatic number of a digraph*, J. Combin. Theory Ser. B 31 (1981)
   190–198.
 - [So15] D. T. Soukup, *Open problems around uncountable graphs*, handout, University of East Anglia
