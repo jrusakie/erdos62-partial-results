@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+# third-party papers are not redistributed; see sources/README.md for links
+sources/*.pdf
+sources/png/
+sources/*.html
+sources/txt/
