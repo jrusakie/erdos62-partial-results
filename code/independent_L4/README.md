@@ -1,7 +1,7 @@
 # Independent check of Computation L.4
 
 This folder holds the code of the independent verification of Computation L.4 (`proof.md`, Section 4):
-Conjecture L for the structures of $\mathcal K^{2,0110}$ of level at most $6$. A fresh Claude Opus 5.5
+Conjecture L for the structures of $`\mathcal K^{2,0110}`$ of level at most $`6`$. A fresh Claude Opus 5.5
 instance wrote it from the definitions in `proof.md` (Sections 1.4 and 4) and the two data files only. It did
 not read `code/line_cores.py`, `code/verify_line_witness.py`, `code/kne.py` or our logs, and it uses none of
 our code. Its report is `notes/independent_verification_L4.md`. The only change made here is that the data

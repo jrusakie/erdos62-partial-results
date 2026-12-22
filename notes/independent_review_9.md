@@ -19,14 +19,14 @@ non-bipartite cores. Its points concern wording, labels and the description of h
 
 | Point of the report | Action |
 |---|---|
-| §1, lines 338–339: $\chi(D)$ of a digraph is not defined. | Defined: the chromatic number of its underlying graph. |
-| §1, lines 343–344: the induction step uses $\mu'=2^\mu$. | The induction now runs "for all infinite $\mu$ simultaneously", with $\exp_j(2^\mu)=\exp_{j+1}(\mu)$. |
-| §1, line 350: the parenthetical on GCH is unnecessary. | Replaced by the ZFC fact $(\aleph_1^{\aleph_0})^\lambda=2^\lambda$ for infinite $\lambda$, plus GCH in $V$. |
-| §1, line 313: the computation of $\chi(\mathrm{Sh}_r(\kappa))$ is classical. | The label of Theorem A′ now says so: the iterated line-graph construction is due to Erdős and Hajnal, and "$\chi(X)>2^\kappa$ iff $\chi(X')>\kappa$" to Galvin (K13 pp. 5–6). |
+| §1, lines 338–339: $`\chi(D)`$ of a digraph is not defined. | Defined: the chromatic number of its underlying graph. |
+| §1, lines 343–344: the induction step uses $`\mu'=2^\mu`$. | The induction now runs "for all infinite $`\mu`$ simultaneously", with $`\exp_j(2^\mu)=\exp_{j+1}(\mu)`$. |
+| §1, line 350: the parenthetical on GCH is unnecessary. | Replaced by the ZFC fact $`(\aleph_1^{\aleph_0})^\lambda=2^\lambda`$ for infinite $`\lambda`$, plus GCH in $`V`$. |
+| §1, line 313: the computation of $`\chi(\mathrm{Sh}_r(\kappa))`$ is classical. | The label of Theorem A′ now says so: the iterated line-graph construction is due to Erdős and Hajnal, and "$`\chi(X)>2^\kappa`$ iff $`\chi(X')>\kappa`$" to Galvin (K13 pp. 5–6). |
 | §1: `verify_shift_r.py` line 27 asserts something true by construction. | Fixed: the edge checks now verify that the merged sequence is increasing and in range. Re-run with unchanged output, now in `data/verify_shift_r.log`. |
-| §1, lines 36–37 (pre-existing): "all its shift-graph variants" reads as covering $\mathrm{Sh}_r$, which was not stated. | Stated and proved as Theorem A′(3): if ZFC proves #62, then ZFC proves $Q^*_{4,\mathrm{Sh}_r}(n,e)$ for all $r,n,e$. Section 0 cites Theorem A(4) and Theorem A′(3). |
-| §2, line 363: "a subdigraph of $D_H$". | Now "isomorphic to a subdigraph of $D_H$". |
-| §2, lines 379 and 617–618: one direction of the equivalence with the digraph form uses monotonicity of $L$. | The clause $L(D)\subseteq L(D_H)\subseteq D_{H'}$ is added in both places. |
+| §1, lines 36–37 (pre-existing): "all its shift-graph variants" reads as covering $`\mathrm{Sh}_r`$, which was not stated. | Stated and proved as Theorem A′(3): if ZFC proves #62, then ZFC proves $`Q^*_{4,\mathrm{Sh}_r}(n,e)`$ for all $`r,n,e`$. Section 0 cites Theorem A(4) and Theorem A′(3). |
+| §2, line 363: "a subdigraph of $`D_H`$". | Now "isomorphic to a subdigraph of $`D_H`$". |
+| §2, lines 379 and 617–618: one direction of the equivalence with the digraph form uses monotonicity of $`L`$. | The clause $`L(D)\subseteq L(D_H)\subseteq D_{H'}`$ is added in both places. |
 | §3, lines 665 and 670: "[proved]" hides the use of the cited bipartite fact. | Corollary L.3 is split. Part (1) [proved] needs no cited fact. Part (2) [proved, using the cited fact of Section 2] is the equivalence. |
 | §3, lines 620–621: "three closure properties". | Now "two closure lemmas", with the bipartite fact named separately. The redundant sentence about Lemma L.1 is gone. |
 | §4: 437 classes of bipartite 2-cores occur, so L.4 rests on the cited fact. | We followed the second suggestion. `line_cores.py` lists the bipartite 2-cores (argument `bip`): 20 up to level 5 and 417 more at level 6, 437 in all, matching the reviewer's count. All have witnesses, in `data/line_cores_bip.json`. `verify_line_witness.py` checks them (`witnesses`, `bipartite`, and `cover 6 ... all` for every non-empty 2-core). L.4 is now labelled "[computer, using Corollary L.3(1)]" and needs no cited fact. |
@@ -36,12 +36,12 @@ non-bipartite cores. Its points concern wording, labels and the description of h
 | §4, lines 684–685: no colourings are stored. | Now "checks that each stored non-bipartite core is non-bipartite and finds a 3-colouring of it". |
 | §4, lines 675–676: the commands lack arguments. | Full commands given. |
 | §4, lines 692–694: the "hardest 9 cores" sentence is unlogged. | Deleted. |
-| §4: caveats. | Added: the check covers the graph form only, not the digraph form needed by Proposition A.2. $L(D_H)$ matters for $Q^*_{4,\mathrm{Sh}}$ only when it is 4-chromatic, which the bound of Remark C.3 forces only when $\chi(X(H))\ge9$, and every line digraph checked is 3-colourable. |
+| §4: caveats. | Added: the check covers the graph form only, not the digraph form needed by Proposition A.2. $`L(D_H)`$ matters for $`Q^*_{4,\mathrm{Sh}}`$ only when it is 4-chromatic, which the bound of Remark C.3 forces only when $`\chi(X(H))\ge9`$, and every line digraph checked is 3-colourable. |
 | §4: the cited code, data and log files are untracked. | Committed together with `proof.md` and this note. |
-| §5, lines 76–79: the summary conflates the graph and digraph forms and has no label. | Now "[computer; graph form only] … the graph of the line digraph $L(D_H)$ lies in …". "The proof reduces" is now "The computation reduces". |
+| §5, lines 76–79: the summary conflates the graph and digraph forms and has no label. | Now "[computer; graph form only] … the graph of the line digraph $`L(D_H)`$ lies in …". "The proof reduces" is now "The computation reduces". |
 | §5, lines 120–121 and 1547: "Conjecture L holds …". | Now "By computer, this holds …" and "By computer, its graph form holds …". |
-| §5, line 44: "the oriented graphs of a class". | Now "the $\mathcal K^{n,e}$-digraphs (subdigraphs of the graphs of the structures, oriented by the first pointer)". |
-| §5, lines 120 and 1544 (pre-existing): "closed under line digraphs" is ill-defined for a class of graphs. | Replaced by the precise form: for every $H$, the graph of $L(D_H)$ lies in $\mathcal G^{2,0110}$. |
+| §5, line 44: "the oriented graphs of a class". | Now "the $`\mathcal K^{n,e}`$-digraphs (subdigraphs of the graphs of the structures, oriented by the first pointer)". |
+| §5, lines 120 and 1544 (pre-existing): "closed under line digraphs" is ill-defined for a class of graphs. | Replaced by the precise form: for every $`H`$, the graph of $`L(D_H)`$ lies in $`\mathcal G^{2,0110}`$. |
 | §5, lines 42–45 and 1545–1546: accurate. | No change. |
 
 The line numbers are those of the reviewed version.

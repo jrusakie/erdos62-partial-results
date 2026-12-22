@@ -13,7 +13,7 @@ except that the list of files at the end now refers to `code/independent_L4/`.
 
 | Point | Action |
 |---|---|
-| The levels overlap (a structure can be built in different numbers of steps), so "the 88 924 structures of level at most 5" counts some structures more than once; there are 88 303 distinct ones. | Fixed in `proof.md` (Computation L.4), `README.md` and `RESEARCH.md`: 88 924 is the sum of the level sizes, 88 303 distinct structures. The claim "for every $H\in\mathcal K^{2,0110}_t$ with $t\le6$" is unaffected, since every level is checked. |
+| The levels overlap (a structure can be built in different numbers of steps), so "the 88 924 structures of level at most 5" counts some structures more than once; there are 88 303 distinct ones. | Fixed in `proof.md` (Computation L.4), `README.md` and `RESEARCH.md`: 88 924 is the sum of the level sizes, 88 303 distinct structures. The claim "for every $`H\in\mathcal K^{2,0110}_t`$ with $`t\le6`$" is unaffected, since every level is checked. |
 | "11 to 36 vertices" refers to the 304 cores of level 6; all 312 have 9 to 36. | `proof.md` already says that the 304 of level 6 have 11 to 36 vertices; the sentence now also gives the range of the 8 of level 5. |
 | Limitation: both passes rest on the verifier's reading of the definitions. | Agreed; recorded here. The exact match with the stored structures and witnesses, which were produced by separate code, is the evidence that the readings agree. |
 
