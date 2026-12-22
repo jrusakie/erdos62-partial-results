@@ -1,5 +1,7 @@
 # 8. What is open
 
+> This file is part of the earlier report. The [new paper](../62.pdf) answers the mixed shift questions for the 0110 class at every finite order. See the [current overview](../README.md) for the new results and Lean proofs.
+
 [Contents](../proof.md) · [Previous](07-computations.md) · [Next](references.md)
 
 **#62 itself is open here, in both versions.** For the $`4`$-chromatic version and for the $`\aleph_0`$ version,

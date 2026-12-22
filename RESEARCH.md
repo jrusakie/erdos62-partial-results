@@ -1,5 +1,7 @@
 # Erdős #62 — research log
 
+> This file is part of the earlier report. The [new paper](62.pdf) answers the mixed shift questions for the 0110 class at every finite order. See the [current overview](README.md) for the new results and Lean proofs.
+
 Problem (erdosproblems.com/62): if G1, G2 have chromatic number aleph_1, must they have a
 common subgraph (isomorphic copy, not necessarily induced) of chromatic number 4 (or even aleph_0)?
 

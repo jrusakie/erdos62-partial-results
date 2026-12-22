@@ -1,5 +1,7 @@
 # Erdős Problem #62: a finite combinatorial shadow of the problem, and structural results
 
+> This file is part of the earlier report. The [new paper](62.pdf) answers the mixed shift questions for the 0110 class at every finite order. See the [current overview](README.md) for the new results and Lean proofs.
+
 Status of this document: **partial results only. Problem #62 is not settled here.**
 Revised after three independent reviews (`notes/`). Review 1 found one serious error (the last sentence of
 Fact 1.1, used in Theorem A(1), is not a theorem of ZFC). Review 2 found that a conjecture of the previous

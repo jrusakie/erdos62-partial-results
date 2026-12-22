@@ -10,3 +10,8 @@ sources/txt/
 # local working documents for the submission (not published)
 COMPROBACIONES.md
 SUBMISSION.md
+
+lean/.lake/
+*.aux
+*.log
+*.out
