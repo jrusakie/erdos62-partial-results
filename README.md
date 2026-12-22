@@ -226,7 +226,7 @@ Each review, and what was done about each point, is in [`notes/`](notes/).
 ## How this was made
 
 The literature search, the proofs, the code and the computations were done by Claude Opus 5.5
-(Anthropic), working in Claude Code, at the request of Juan Rusakiewicz, who is responsible for the
+(Anthropic), working in Claude Code, at the request of Juan Rusakiewicz Serna, who is responsible for the
 submission. Formalisation in Lean was not attempted: nothing here settles `erdos_62` of Formal Conjectures,
 and formalising Theorems F and G would mean formalising the Komjáth–Shelah classes and checking the SAT
 certificates.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the revision you use."
+title: "Erdős Problem #62: partial results"
+abstract: "Partial results on common subgraphs of graphs of uncountable chromatic number. Produced with AI assistance, as described in the README."
+authors:
+  - family-names: Rusakiewicz Serna
+    given-names: Juan
+    alias: jrusakie
+date-released: "2026-12-21"
+url: "https://github.com/jrusakie/erdos62-partial-results"
+repository-code: "https://github.com/jrusakie/erdos62-partial-results"
