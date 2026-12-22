@@ -4,7 +4,9 @@
 $`\aleph_1`$, must they have a common subgraph of chromatic number $`4`$ (or even $`\aleph_0`$)?
 
 **This repository does not settle the problem.** It contains partial results, with complete proofs in
-[`proof.md`](proof.md), and the code that checks the finite computations.
+[the proof and chapter index](proof.md), and the code that checks the finite computations.
+
+[Finite reduction](proof/02-reduction.md) · [Theorem F](proof/04a-closure.md) · [Theorem G](proof/04a-shift-obstructions.md) · [References](proof/references.md)
 
 ## What is proved
 
