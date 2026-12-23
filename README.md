@@ -1,12 +1,20 @@
-# Common subgraphs of the 0110 class and shifts of arbitrary order
+# Common subgraphs of graphs of uncountable chromatic number
 
-**Juan Rusakiewicz Serna** · 22 December 2026 · [Erdős Problem #62](https://www.erdosproblems.com/62)
+**Juan Rusakiewicz Serna** · 23 December 2026 · [Erdős Problem #62](https://www.erdosproblems.com/62)
 
-[Research paper (9 pages)](62.pdf) · [LaTeX source](62.tex) · [Lean proofs](lean/Erdos62) · [37-vertex example](supplements/check_J.py) · [Verification runs](https://github.com/jrusakie/erdos62-partial-results/actions/workflows/lean.yml)
+[Shift paper (9 pages)](62.pdf) · [LaTeX source](62.tex) · [Lean proofs](lean/Erdos62) · [37-vertex example](supplements/check_J.py) · [Verification runs](https://github.com/jrusakie/erdos62-partial-results/actions/workflows/lean.yml)
 
 **Partial results.** The problem for two arbitrary graphs of chromatic number $\aleph_1$ remains open here.
 
-## Main result
+## Monochromatic boxes of odd cycles
+
+[Research note (4 pages)](cycle-boxes.pdf) · [LaTeX source](cycle-boxes.tex) · [Lean checks](lean/Erdos62/CycleBoxes.lean)
+
+Fix finitely many graphs of uncountable chromatic number and a finite palette. For any sufficiently large odd lengths, one per graph, every colouring of the vertex tuples is constant on the full product of the vertex sets of suitable cycles of those lengths. The threshold is independent of the colouring.
+
+For Problem 62, a matching pairs distinct vertices of the hosts. Two pairs are adjacent when both projections are edges. No assignment of lists of at most two of the three colours to the pairs can colour every matching from those lists. Theorem 2 gives a necessary extension property for a counterexample. It concerns one new pair at a time.
+
+## The 0110 class and shifts of arbitrary order
 
 For every $r\ge 2$ and $k\ge 1$, a single finite graph $W$ has all four properties below.
 
@@ -39,10 +47,11 @@ bash verify.sh
 
 For the small example alone, run `python3 -I supplements/check_J.py`. For an additional replay of dependencies use `bash verify.sh --fresh`.
 
-[The verification script](verify.sh) runs the example, builds the library, prints [25 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
+[The verification script](verify.sh) runs the example, builds the library, prints [28 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
 
 | Lean file | Content |
 | --- | --- |
+| [CycleBoxes](lean/Erdos62/CycleBoxes.lean) | Compatible columns, synchronization under the layer hypothesis and finite exclusion tests. The graph arguments and compactness reduction are proved in the note. |
 | [Amalgam](lean/Erdos62/Amalgam.lean) | The ordered base, the two copy maps and the generated class for `0110` |
 | [Layout](lean/Erdos62/Layout.lean) and [Realize](lean/Erdos62/Realize.lean) | Realization of any legal finite layout in a structure of the class |
 | [Box](lean/Erdos62/Box.lean) | An explicit finite product pigeonhole bound |
@@ -55,4 +64,4 @@ The paper constructs the inputs to `Erdos62.joint` for every order and number of
 
 The [earlier report](proof.md) and its [computations and review record](EARLIER.md) retain the original numbering. Their open questions describe the state of that work before the present paper. In particular, its small exclusions for shift graphs on nine and ten labels are compatible with the 21-label example in Section 6.
 
-The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.
+The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Codex also developed and wrote the cycle note and its Lean checks. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.

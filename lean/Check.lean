@@ -76,3 +76,12 @@ set_option pp.proofs false
 
 #check Erdos62.joint
 #print axioms Erdos62.joint
+
+#check Erdos62.CycleBoxes.columns
+#print axioms Erdos62.CycleBoxes.columns
+
+#check Erdos62.CycleBoxes.synchronize
+#print axioms Erdos62.CycleBoxes.synchronize
+
+#check Erdos62.CycleBoxes.avoid
+#print axioms Erdos62.CycleBoxes.avoid

@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{62}
+\newcommand{\runningtitle}{Monochromatic boxes of odd cycles}
+\hypersetup{pdftitle={Monochromatic boxes of odd cycles},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Monochromatic boxes of odd cycles}{
+For any finite list of graphs of uncountable chromatic number and any
+fixed finite palette, we prove a uniform Ramsey theorem on their Cartesian
+set of vertex tuples. For every choice of sufficiently large odd lengths,
+every colouring is constant on the entire box of vertices of some cycles
+of those lengths. Applied to common subgraphs, this rules out a system
+of two allowed colours per tuple. It also forces a simultaneous extension
+property in any negative example to Erd\H os Problem 62. The existence
+of a common four-chromatic subgraph remains open here.}
+
+\section{The uniform statement}
+Write $V_j=V(G_j)$. All graphs are simple and cycles need not be induced.
+The product below is a set. No adjacency convention on products is required.
+
+\begin{thm}\label{box}
+Fix $d,q\ge1$ and graphs $G_1,\ldots,G_d$ of uncountable chromatic number.
+There is an $L$ such that for every tuple of odd integers
+$\ell_1,\ldots,\ell_d\ge L$ and every map
+\[
+  c:\prod_{j=1}^d V_j\longrightarrow [q]
+\]
+there are cycles $C_j$ of length $\ell_j$ in $G_j$ for which
+$c$ is constant on $\prod_j V(C_j)$.
+\end{thm}
+
+For a single graph without colours the odd-cycle theorem is due to
+Erd\H os, Hajnal and Shelah \cite{ehs}. We use the breadth-first argument
+in Soukup's account of Thomassen's proof \cite[Theorem 2.2.38]{soukup}.
+For one fixed colouring one might simply take a colour class of uncountable
+chromatic number. Its threshold might depend on that colouring.
+Here the lengths may be specified before the colouring, even when the
+colouring couples all coordinates.
+
+\begin{lem}\label{layer}
+Let $H$ have uncountable chromatic number. There is a rooted tree in $H$
+with a level $Y$ at a finite depth $m\ge1$ such that $\chi(H[Y])$ is
+uncountable. Denote the tree path to $y\in Y$ by $P_y$. For every
+$W\subseteq Y$ with $\chi(H[W])$ uncountable, the subgraph induced by
+$\bigcup_{y\in W} V(P_y)$ contains every odd cycle of length at least $2m+1$.
+\end{lem}
+\begin{proof}
+A component of uncountable chromatic number has a breadth-first tree with
+such a level, since a countable union of countably colourable vertex sets
+is countably colourable. For any requested odd length $\ell\ge 2m+1$,
+$H[W]$ contains $K_{\ell,\ell}$ by the standard half-graph theorem
+\cite[Section 2.2]{soukup}. For endpoints in opposite parts, the tree
+path joining them has even length $e$ between $2$ and $2m$ and has no
+internal vertex at depth $m$. In the biclique join the same endpoints
+by a simple path of odd length $\ell-e$, using alternating distinct
+vertices. The paths meet only at their endpoints.
+\end{proof}
+
+\newpage
+\section{Synchronizing the lengths}
+\begin{proof}[Proof of Theorem~\ref{box}]
+Use induction on $d$, with the empty product interpreted as a singleton
+with one possible box. If the assertion fails, there are odd lengths
+$\ell_j(n)\ge 2n+3$ and colourings $c_n$ with no monochromatic box
+of the prescribed lengths, for every $n\in\mathbb N$.
+Write $B=V_d$ and $X=\prod_{j<d}V_j$. A first box at time $n$ is the
+product of the vertex sets of cycles of lengths $\ell_j(n)$ for $j<d$.
+
+\smallskip\noindent\textbf{A countable set of witnesses.}
+For each positive integer $k$ and each sufficiently large $n$,
+every $k$-colouring of $X$ is constant on a first box by induction.
+Already finitely many first boxes suffice for this pair $(k,n)$.
+Indeed for each first box, constancy on it defines an open subset
+of the compact space $[k]^X$, and these sets cover the space.
+Let $A\subseteq X$ be the countable union of the points of the chosen
+finite families over all these pairs. Every colouring of $A$ extends
+to $X$, so the same witnesses work on $A$.
+
+\smallskip\noindent\textbf{Compatible columns.}
+There is a map $b:B\to[q]$ such that for each finite $F\subseteq B$
+and each $N$ we can find $n\ge N$ and a first box $S\subseteq A$ at time $n$
+with
+\begin{equation}\label{trace}
+   c_n(x,y)=b(y)\qquad(x\in S,\ y\in F).
+\end{equation}
+For fixed $(N,F)$ this condition on $b$ is a clopen cylinder condition,
+as it depends only on the finite word on $F$. It is satisfiable by
+colouring $A$ by the vectors $(c_n(x,y))_{y\in F}$ at a sufficiently
+large $n$, using at most $q^{|F|}$ colours. Extend the constant vector
+on a first box arbitrarily to $B$. For finitely many conditions take
+the maximum lower bound and the union of the finite sets. Compactness
+of $[q]^B$ gives $b$. The index $n$ is allowed to change with $F$.
+
+\smallskip\noindent\textbf{One index for a whole cycle.}
+Choose a $b$-colour $i$ whose class induces a graph $H$ of uncountable
+chromatic number in $G_d$. Apply Lemma~\ref{layer} in $H$. For each
+$y\in Y$ apply \eqref{trace} with $F=V(P_y)$ and $N=m$. Record a pair
+$(n_y,S_y)$ witnessing the condition. There are only countably many
+possible records, since $S_y$ is a finite subset of $A$. One record
+$(n,S)$ occurs on a set $W\subseteq Y$ inducing a graph of uncountable
+chromatic number. Now $\ell_d(n)\ge 2m+1$. The lemma supplies a cycle
+of that length in the union of the recorded paths, allowing edges
+of $H$ between path vertices. On the entire product of $S$ with this
+cycle, $c_n$ has colour $i$. This contradicts the choice of $c_n$.
+\end{proof}
+
+\begin{cor}\label{finite}
+For fixed lengths as in the theorem the conclusion is witnessed inside
+finite subgraphs of all the hosts, independently of the colouring.
+\end{cor}
+\begin{proof}
+Apply the finite subcover argument above to the full product and project
+the finitely many resulting boxes onto each coordinate.
+\end{proof}
+
+\newpage
+\section{An extension condition for Problem 62}
+For $d\ge2$ a matching is a finite set of tuples on which each coordinate
+projection is injective. Join two tuples when their entries are adjacent
+in every graph. The resulting graph embeds in each host. Conversely
+simultaneous embeddings of a common finite graph give a matching
+whose graph contains it. Thus the absence of a common four-chromatic
+subgraph is equivalent to three-colourability of every matching graph,
+by compactness and deletion of vertices to reach chromatic number four.
+
+\begin{cor}\label{lists}
+There is no assignment to each tuple of a list of at most two colours
+from $\{1,2,3\}$ such that every matching graph admits a proper colouring
+from its lists.
+\end{cor}
+\begin{proof}
+Colour each tuple by one missing colour. Apply Theorem~\ref{box} with
+equal odd lengths and match the cycles in cyclic order. The matching
+contains an odd cycle with at most the same two colours available everywhere.
+\end{proof}
+
+Fix a matching $p$ with a proper three-colouring $a$. Call $a$ stable if,
+after forbidding finitely many additional vertices in each coordinate,
+$a$ extends over every finite matching added disjointly to $p$ outside
+the forbidden sets. Disjointness always means disjoint in each coordinate.
+The colouring of added tuples can depend on the entire extension.
+
+\begin{thm}\label{stable}
+Suppose every matching graph is three-colourable. Every matching has
+a stable colouring. Fix any finite family of stable coloured matchings,
+possibly with different domains. For every sufficiently large odd $\ell$
+there are cycles of length $\ell$ in all hosts, disjoint from all these
+domains, such that for every tuple $x$ of their full box and every member
+$(p,a)$ of the family, each of the three assignments of a colour to $x$
+gives a stable colouring on $p\cup\{x\}$ extending $a$.
+\end{thm}
+\begin{proof}
+If none of the finitely many proper colourings of $p$ is stable, take
+an extension killing each colouring in turn, avoiding all vertices
+used by earlier extensions. Their union with $p$ is a matching without
+a proper three-colouring.
+
+Remove the coordinates of the fixed domains and the finitely many
+vertices witnessing stability from the pools of new vertices. For
+each remaining tuple $x$ and each $(p,a)$ write $L_{p,a}(x)$ for the
+set of colours giving stable extensions to $x$. For any matching $M$
+in the remaining pools there is a proper colouring of $p\cup M$
+extending $a$ and respecting all these lists for this one $(p,a)$.
+Indeed for every $x\in M$ and every excluded colour, add a finite
+witness preventing that assignment over $a$, avoiding all of $M$
+and all previous witnesses. An already improper assignment needs
+no additional witness. Stability of $a$ colours the union over $a$.
+Restrict to $p\cup M$.
+
+Colour each tuple by a special symbol if every list is full, and
+otherwise by a pair consisting of a family index and a missing colour
+at that index. Theorem~\ref{box} applies to the remaining hosts with
+this finite palette. On a monochromatic box with equal odd lengths,
+a missing colour would contradict the preceding paragraph by matching
+in cyclic order. Thus the box has the special symbol throughout.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+The quantifier over tuples in Theorem~\ref{stable} is pointwise.
+The finite set of vertices excluded in the definition of stability
+may depend on the new tuple, its assigned colour and the base.
+Extending two different tuples independently does not justify combining
+their extensions. In particular adjacent tuples cannot both receive the
+same colour. A proof for chromatic number four still needs a constraint
+on several assignments together.
+
+The assumption on chromatic number cannot simply be replaced by infinite
+chromatic number, even for one factor. For example take a disjoint union
+of finite graphs $H_j$ of chromatic number at least $j$ and girth greater
+than the largest order of the preceding graphs and greater than $j+3$,
+using Erd\H os's high-girth theorem \cite{girth}. By leaving successively
+larger gaps between the previous orders and the new girth one can omit
+infinitely many odd lengths.
+
+\paragraph{Formal checks.}
+In \code{lean/Erdos62/CycleBoxes.lean}, \code{columns} proves the compatible
+column assertion by an ultrafilter on pairs of a lower bound and a finite
+set, ordered by refinement. The theorem \code{synchronize} combines the
+first-box Ramsey hypothesis and the last-factor layer hypothesis to give
+a monochromatic box at a common index. Here \code{Layer} takes the type
+of records as a parameter. Countability of those records is used on paper
+to establish its large-fibre condition. The lemma \code{avoid} checks
+the finite induction for enforcing exclusion tests on extensions.
+The graph lemmas, finite subcover argument, interpretation of the
+abstract hypotheses and applications to Problem 62 are written proofs.
+Run \code{bash verify.sh} from the repository root.
+
+\paragraph{Provenance.}
+Juan Rusakiewicz Serna directed the project. OpenAI Codex (GPT-6)
+developed the arguments, wrote the note and prepared the Lean checks.
+This AI-assisted draft awaits independent review. The earlier note in
+this repository deals with particular classes of hosts. This argument
+uses no such classification.
+
+\begin{thebibliography}{9}
+\bibitem{ehs} P. Erd\H os, A. Hajnal and S. Shelah,
+On some general properties of chromatic numbers,
+\emph{Topics in Topology, Keszthely 1972} (1974), 243--255.
+See also \href{https://www.erdosproblems.com/594}{Problem 594}
+and \href{https://www.erdosproblems.com/62}{Problem 62}.
+\bibitem{soukup} D. T. Soukup,
+\href{https://danieltsoukup.github.io/academic/AdvancedLogic2019S_notes.pdf}{\emph{Modern techniques in combinatorial set theory}},
+lecture notes, 3 June 2019, Section 2.2, especially Theorem 2.2.38.
+\bibitem{girth} P. Erd\H os, Graph theory and probability,
+\emph{Canadian Journal of Mathematics} 11 (1959), 34--38.
+\end{thebibliography}
+\end{document}

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the revision you use."
-title: "Common subgraphs of the 0110 class and shifts of arbitrary order"
+title: "Common subgraphs of graphs of uncountable chromatic number"
 abstract: "Partial results on common subgraphs of graphs of uncountable chromatic number. Produced with AI assistance, as described in the README."
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-date-released: "2026-12-22"
+date-released: "2026-12-23"
 url: "https://github.com/jrusakie/erdos62-partial-results"
 repository-code: "https://github.com/jrusakie/erdos62-partial-results"

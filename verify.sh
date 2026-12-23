@@ -44,6 +44,9 @@ expected = {
     "Erdos62.Tickets.includes",
     "Erdos62.routes_of_reserves",
     "Erdos62.joint",
+    "Erdos62.CycleBoxes.avoid",
+    "Erdos62.CycleBoxes.synchronize",
+    "Erdos62.CycleBoxes.columns",
 }
 if {name for name, _ in got} != expected:
     raise SystemExit("Missing conclusion in the axiom report")
