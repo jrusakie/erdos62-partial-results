@@ -19,6 +19,10 @@ with open(sys.argv[1], encoding="utf-8") as source:
     got = re.findall(r"'(.*?)' depends on axioms: \[(.*?)\]", report)
     got.extend((name, "") for name in re.findall(r"'(.*?)' does not depend on any axioms", report))
 expected = {
+    "Erdos62.Linkage.scale",
+    "Erdos62.Linkage.charge",
+    "Erdos62.Linkage.path_loss",
+    "Erdos62.Linkage.increase",
     "Erdos62.CrossLabels.bound",
     "Erdos62.CrossLabels.separate",
     "Erdos62.Defect.rigid",

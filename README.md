@@ -6,6 +6,14 @@
 
 **Partial results.** The problem for two arbitrary graphs of chromatic number $\aleph_1$ remains open here.
 
+## Prescribed paths and the cost of making a graph bipartite
+
+[Research note (4 pages)](linkage.pdf) · [LaTeX source](linkage.tex) · [Lean lemmas](lean/Erdos62/Linkage.lean)
+
+Fix a finite family of graphs of uncountable chromatic number. They contain a common subdivision of any finite graph with each path length prescribed independently above a threshold. A bipartite part of the graph can stay unsubdivided.
+
+For a finite graph $H$, let $g(H)$ be its girth, $e(H)$ its edge count and $\tau(H)$ the minimum number of edges whose deletion makes it bipartite. Among common finite graphs of chromatic number three, both $g(H)\tau(H)/e(H)$ and $g(H)(\chi_f(H)-2)$ are unbounded, where $\chi_f$ denotes fractional chromatic number. Lean checks the parity increment, the lower bound on lost edges and the scaling calculation. The construction and the fractional estimate are written proofs.
+
 ## Common subgraphs with no bounded-defect two-colouring
 
 [Research note (4 pages)](defect.pdf) · [LaTeX source](defect.tex) · [Counting lemmas](lean/Erdos62/CrossLabels.lean) · [Cut and parity lemmas](lean/Erdos62/Defect.lean)

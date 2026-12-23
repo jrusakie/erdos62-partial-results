@@ -5,3 +5,4 @@ import Erdos62.RankTransfer
 import Erdos62.FiniteTests
 import Erdos62.CrossLabels
 import Erdos62.Defect
+import Erdos62.Linkage

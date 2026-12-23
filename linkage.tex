@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{62}
+\newcommand{\runningtitle}{Prescribed paths and the cost of bipartiteness}
+\hypersetup{pdftitle={Prescribed paths in common subgraphs},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Prescribed paths in common subgraphs}{
+Given a finite family of graphs of uncountable chromatic number, we can
+find the same subdivision of any finite graph in every member, prescribing
+each replacement length independently above a threshold. A bipartite
+part can stay unsubdivided. As a consequence, the common finite graphs
+of chromatic number three have unbounded girth times the proportion
+of edges that must be deleted to make them bipartite. This also gives
+an unbounded product of girth and fractional chromatic excess over two.
+The four-colour question in \href{https://www.erdosproblems.com/62}{Erd\H os Problem 62}
+remains open here.}
+
+\section{The results}
+All graphs are simple. A common subgraph has an injective embedding in
+each host, with extra edges allowed. Call a graph \emph{high} if its
+chromatic number is uncountable, and \emph{low} otherwise.
+
+\begin{thm}\label{main}
+Let $G_1,\ldots,G_s$ be high graphs and fix a finite vertex set $U$,
+a bipartite graph $B$ on $U$, and a finite list of pairs of distinct
+vertices of $U$. Pairs may recur. There is an integer $L$ such that
+the following graph embeds in every $G_i$ for every choice of lengths
+$\ell_j\ge L$. Keep $B$ and join the ends of the $j$th pair by a path
+of length $\ell_j$, with all interiors disjoint from each other and
+from $U$. The images of $U$ can be fixed before choosing the lengths.
+\end{thm}
+
+For instance, take $B$ to be a star and join consecutive leaves in
+cyclic order. This prescribes all the gaps between the neighbours of
+one vertex on a long cycle, with no parity restrictions on the gaps.
+Taking $B$ empty gives the subdivision assertion in the abstract.
+
+Write $g(H)$ for girth, $e(H)$ for the number of edges and $\tau(H)$
+for the minimum number of monochromatic edges in a two-colouring.
+Equivalently, $\tau$ is the minimum number of edges whose deletion
+leaves a bipartite graph. Write $\chi_f$ for fractional chromatic number.
+
+\begin{thm}\label{loss}
+For the same hosts and every $M>0$ there is a finite common graph $H$
+of chromatic number three with
+\[
+  g(H)\frac{\tau(H)}{e(H)}>M,\qquad
+  g(H)\bigl(\chi_f(H)-2\bigr)>2M.
+\]
+\end{thm}
+
+A graph mapping homomorphically to an odd cycle of length $r$ has
+$\tau/e\le 1/r$ when it has edges. Indeed pull back a two-colouring
+with its unique bad edge on a least-used cycle edge. Thus $H$ cannot
+map to any odd cycle of length at least $g(H)/M$. This separates the
+conclusion from constructions mapping to a shortest odd cycle,
+including the cycle with edge attachments in \cite{defect}.
+
+\newpage
+\section{Getting exact lengths}
+\begin{lem}\label{rich}
+In a high graph $G$, there is a high spanning subgraph $R$ such that
+for every $uv\in E(R)$, every $t\ge2$ and every finite $Z$ disjoint
+from $\{u,v\}$, there is a $K_{t,t}$ in $G-Z$ containing the edge $uv$.
+\end{lem}
+\begin{proof}
+Call an edge bad if the conclusion fails for some $t,Z$. Suppose the
+graph of bad edges is high and choose a high induced subgraph $D$ of
+that graph of minimum cardinality $\kappa$. As in the block
+argument of \cite{lopez}, enumerate $D$ in order type $\kappa$.
+Close each initial segment under adjoining the common neighbours
+in $D$ of every nonempty finite subset whenever that common neighbourhood
+is finite. Countably many iterations suffice. A segment of length
+$\alpha<\kappa$ yields a set of size at most $\max(\aleph_0,|\alpha|)$.
+The chain is continuous since the parameters are finite. Its successive
+differences form blocks, each low by minimality.
+
+If $v$ has infinitely many neighbours in the union $X$ of earlier
+blocks, fix one of them $u$. Given $t,Z$, choose $t-1$ others outside
+$Z$. These together with $u$ have a common neighbour $v$ outside $X$,
+so have infinitely many common neighbours by closure. Choose $t-1$
+more of these outside $Z$ and distinct from $v$. This realizes the
+required biclique through $uv$, contradicting badness. Thus each
+vertex has only finitely many earlier neighbours across blocks.
+A greedy countable colouring across blocks, paired with countable
+colourings inside them, contradicts the choice of $D$. Removing the
+low graph of bad edges leaves a high graph since two countable
+palettes have countable product.
+\end{proof}
+
+\begin{lem}\label{route}
+If $k\ge1$ and $D$ is a high $2k$-connected graph, then any $k$
+pairs on $2k$ distinct vertices admit vertex-disjoint paths with
+arbitrarily prescribed parities.
+\end{lem}
+\begin{proof}
+Off the terminals choose a finite subgraph of chromatic number at least
+$200k$ by the de Bruijn--Erd\H os compactness theorem. By Nguyen
+\cite[Theorem 1.2]{nguyen} with parameter $50k$, it contains a
+$(50k+1)$-connected graph $Q$ of chromatic number at least $100k+2$.
+No $4k-4$ vertices can meet all odd cycles in $Q$, since colouring such
+a set separately and the rest with two colours would give at most
+$4k-2$ colours. Thus $Q$ is parity-$k$-linked by Kawarabayashi
+and Reed \cite{kr}, in the form of \cite[Theorem 3]{joos}.
+
+Use Menger's theorem to join the $2k$ terminals to distinct vertices of
+$Q$ by disjoint paths. No set of fewer than $2k$ vertices separates
+the sets, even allowing terminal deletions. Only the finite-demand
+version is needed: split vertices with unit capacity and augment the
+integral flow along finite residual paths. If augmentation stops early,
+the residual reachable set gives a smaller cut, since the current flow
+has finite support. Give all non-vertex arcs capacity $2k$.
+Stop each path on first entry into $Q$. Inside $Q$ prescribe the
+parity for each pair after subtracting the lengths of its two access
+paths modulo two. Concatenation gives the desired paths.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Work in one host. For $k$ listed pairs take in $R$ from
+Lemma~\ref{rich} a high $(|U|+2k+1)$-connected subgraph $D$ by
+Komj\'ath \cite{kom}, see \cite[Theorem 7.1]{soukup}.
+Embed $B$ in $D$. Indeed every high graph contains arbitrarily large
+finite bicliques by Lemma~\ref{rich} applied anew. For each of the
+$2k$ incidences choose a distinct neighbour in $D$ of the corresponding
+image outside the image of $U$, using the minimum degree.
+If $k=0$ we are done. Otherwise delete the images of $U$ from $D$.
+The remaining graph is high and $2k$-connected. For each of the $2^k$
+parity vectors apply Lemma~\ref{route} to the chosen neighbours, then
+restore the two end edges of each path.
+
+Take $L\ge 3$ above all lengths used for all parity vectors and hosts.
+Choose the paths with the requested parities. To increase a length by
+$2a>0$, replace a single edge by an alternating path of length $2a+1$
+through a $K_{a+1,a+1}$ from Lemma~\ref{rich}. Its other vertices
+can avoid the entire finite construction so far. The edge being
+replaced is always an original edge of $R$; no new edge needs another
+extension. This preserves both the prescribed ends and all required
+disjointness.
+\end{proof}
+
+\section{The cut obstruction}
+\begin{proof}[Proof of Theorem~\ref{loss}]
+Choose an integer $h>\max(4M,3)$. There is a finite graph $T$ of
+girth at least $h$ with $m>0$ edges and $\tau(T)\ge m/4$.
+Indeed take $G(N,p)$ with $p=N^{-1+1/(2h)}$ and put
+$\mu=\binom N2p$. With probability tending to one there are at least
+$0.9\mu$ edges and every cut has at most $0.6\mu$ edges. For the latter,
+each cut is dominated by a binomial variable with $\lfloor N^2/4\rfloor$
+trials and mean $(1/2+o(1))\mu$. The Chernoff bound
+$\exp(-\Omega(\mu))$ absorbs $2^N$ choices. The expected number
+of cycles shorter than $h$ is $O_h(N^{1/2})=o(\mu)$. Delete one edge
+per short cycle, losing at most $0.05\mu$ edges in a suitable outcome
+by Markov's inequality. Now $0.6\mu < 3(0.85\mu)/4$.
+
+Use Theorem~\ref{main} on the edges of $T$, all with the same odd
+length $\ell\ge3$, to obtain $H$. Then $e(H)=\ell m$ and
+$g(H)=\ell g(T)$. Its chromatic number is three: an odd cycle
+survives as an odd subdivision, and one may use a single colour on
+the original vertices, alternating two others on path interiors.
+Every two-colouring loses at least one edge per monochromatic
+original pair. Conversely a colouring of $T$ extends with exactly
+these losses by alternating along each path up to the last edge.
+Thus $\tau(H)=\tau(T)$ and $g(H)\tau(H)/e(H)\ge h/4>M$.
+
+A fractional colouring of total weight $q$ yields a random independent
+set containing each vertex with probability at least $1/q$, by
+normalizing the weights. Its cut has expected size at least $2e(H)/q$
+since adjacent inclusion events are disjoint. Thus
+$\chi_f(H)\ge 2/(1-\tau(H)/e(H))\ge 2+2\tau(H)/e(H)$, as required.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+The threshold in Theorem~\ref{main} depends on the hosts and on the
+finite specification. In particular it need not remain bounded as the
+number of prescribed paths grows. Theorem~\ref{loss} concerns a product
+with girth. It does not bound the proportion of unavoidable losses away
+from zero uniformly over the hosts.
+
+The construction itself cannot give chromatic number four. Colour
+the retained bipartite graph first. On a replacement path of length
+at least two any two endpoint colours extend with three colours:
+colour greedily until only one internal vertex remains and avoid
+the two adjacent colours there. Thus all the paths can be coloured
+independently. To go further one must impose additional constraints
+or change the construction.
+
+The Lean module \code{Erdos62.Linkage} checks the even increment,
+the forced loss on an odd path, the injection count via the projection
+of lost edge slots, and the scaled inequality for natural thresholds.
+The graph constructions, external theorems, probabilistic argument and
+fractional colouring estimate are written proofs. Run
+\code{bash verify.sh} at the repository root for the formal checks
+and kernel replay.
+
+\paragraph{Attribution.}
+Juan Rusakiewicz Serna directed the project. OpenAI Codex (GPT-6)
+developed and wrote these arguments and Lean proofs. Independent
+mathematical review is welcome.
+
+\begin{thebibliography}{9}
+\bibitem{kom} P. Komj\'ath, Connectivity and chromatic number of infinite
+graphs, \emph{Israel J. Math.} \textbf{56} (1986), 257--266.
+\bibitem{soukup} D. T. Soukup and L. Soukup, Infinite combinatorics
+plain and simple, \href{https://arxiv.org/abs/1705.06195}{arXiv:1705.06195},
+Section 7.
+\bibitem{nguyen} T. H. Nguyen, Highly connected subgraphs with large
+chromatic number, \href{https://arxiv.org/abs/2206.00561}{arXiv:2206.00561}.
+\bibitem{kr} K. Kawarabayashi and B. Reed, Highly parity linked graphs,
+\emph{Combinatorica} \textbf{29} (2009), 215--225.
+\bibitem{joos} F. Joos, Parity linkage and the Erd\H os--P\'osa property
+of odd cycles through prescribed vertices in highly connected graphs,
+\href{https://arxiv.org/abs/1411.6554}{arXiv:1411.6554}.
+\bibitem{lopez}
+\href{https://github.com/Javilop/erdos-62-common-subgraphs/tree/fbd8442962afca081dc497318c999cbe9fa6b4cd}{J. Lopez,
+Common subgraphs with one unrestricted host, Section 3}, block construction for Problem 62.
+\bibitem{defect} J. Rusakiewicz Serna,
+\href{https://github.com/jrusakie/erdos62-partial-results/blob/4be2fee6660e382f3421589d3a29d9594e4f2092/defect.pdf}{Common subgraphs with no bounded-defect two-colouring},
+research draft, December 2026.
+\end{thebibliography}
+\end{document}

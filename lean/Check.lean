@@ -112,3 +112,15 @@ set_option pp.proofs false
 
 #check Erdos62.Defect.odd
 #print axioms Erdos62.Defect.odd
+
+#check Erdos62.Linkage.increase
+#print axioms Erdos62.Linkage.increase
+
+#check Erdos62.Linkage.path_loss
+#print axioms Erdos62.Linkage.path_loss
+
+#check Erdos62.Linkage.charge
+#print axioms Erdos62.Linkage.charge
+
+#check Erdos62.Linkage.scale
+#print axioms Erdos62.Linkage.scale
