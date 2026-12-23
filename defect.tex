@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=24mm,outer=24mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{62}
+\newcommand{\runningtitle}{Odd cycles with bipartite attachments}
+\hypersetup{pdftitle={Common subgraphs with no bounded-defect two-colouring},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Common subgraphs with no bounded-defect two-colouring}{
+Given finitely many graphs of uncountable chromatic number, and
+integers $d\ge0$ and $g\ge3$, we find a finite common subgraph of
+girth at least $g$ in which every two-colouring has a vertex with more
+than $d$ neighbours of its own colour. The common subgraph has chromatic
+number exactly three. Our construction puts a separate copy of a prescribed
+finite bipartite graph on every edge of a sufficiently long odd cycle.
+The proof controls intersections of the auxiliary vertices on the two
+branches of the cycle.}
+
+\section{Results}
+
+A colouring has \emph{defect at most $d$} if each colour induces a
+graph of maximum degree at most $d$. Subgraphs need not be induced.
+All graphs here are simple.
+
+\begin{thm}\label{main}
+Let $G_1,\ldots,G_s$ have uncountable chromatic number, with
+$1\le s<\infty$. For all integers $d\ge0$ and $g\ge3$ they have a common
+finite subgraph of girth at least $g$ and chromatic number three with
+no two-colouring of defect at most $d$.
+\end{thm}
+
+In particular the hosts have a common countable graph of chromatic
+number three on which every two-colouring has unbounded monochromatic
+degree. Take disjoint copies of the witnesses with $d$ tending to infinity,
+deleting finitely many used vertices from the hosts at each stage.
+One may keep a fixed lower bound on girth throughout.
+
+For a finite bipartite graph $F$ with a distinguished edge $uv$, define
+$C_\ell[F]$ by taking a cycle $v_0,\ldots,v_{\ell-1}$ and a separate
+copy of $F$ for each $i$, identifying $u,v$ with $v_i,v_{i+1}$
+respectively, indices modulo $\ell$. All other vertices are private
+to their copy. No agreement of the bipartitions of consecutive copies
+is required.
+
+\begin{thm}\label{attachment}
+Every graph of uncountable chromatic number contains $C_\ell[F]$
+for every sufficiently large odd $\ell$. The threshold may depend on
+the host and on $F$.
+\end{thm}
+
+For $F=K_2$ this is the odd-cycle theorem of Erd\H os, Hajnal and
+Shelah~\cite{ehs}. Theorem~\ref{attachment} allows a common choice
+of $\ell$ across finitely many hosts. It suffices to prove the theorem
+for $F=K_{t,t}$ with $t\ge2$ by embedding the two sides of $F$
+and prescribing the endpoints of its distinguished edge.
+
+Erd\H os Problem~\href{https://www.erdosproblems.com/62}{62} asks for
+a common graph of chromatic number four, or even $\aleph_0$. Every graph
+$C_\ell[F]$ maps to $C_\ell$ by collapsing each side of each copy to
+the corresponding endpoint. Thus the original question remains open
+in this note.
+
+\section{Finding a path whose endpoint labels do not conflict}
+
+Call a graph \emph{high} if its chromatic number is uncountable and
+\emph{low} otherwise. Use the same terms for vertex sets with their
+induced graphs. Countable unions of low vertex sets are low by disjoint
+palettes. Finite unions of low edge sets are low by product palettes.
+If each vertex names finitely many others, the graph of named pairs
+is low. Indeed, group vertices by the number $r$ of names. Within
+each group every finite subgraph has average degree at most $2r$,
+so is $(2r+1)$-colourable by successive deletion. Apply compactness
+and combine the groups. We can therefore thin any high vertex set
+to a high subset with no named pairs.
+
+We give the path argument in full. It adapts the finite representative
+method of~\cite{diagonal} to two different lists at each vertex.
+A path is simple, whereas a walk may repeat vertices.
+
+\begin{lem}\label{walk}
+Let $H$ be high. At each vertex $x$ give a finite family $\mathcal F(x)$
+of finite sets and a set $U(x)$ of at most $b$ elements. Suppose that
+on every path of length $q$ from $x$ to $z$, the set $U(z)$ meets
+every member of $\mathcal F(x)$. Then on some high subgraph this
+holds for all walks of length $q$.
+\end{lem}
+\begin{proof}
+Any family of finite sets admits a finite subfamily testing whether
+a set of size at most $b$ meets all members. For an empty family take
+nothing. Otherwise retain one member $M$. For $b=0$ this suffices.
+For $b>0$, for each $a\in M$ retain also a testing subfamily with
+budget $b-1$ for the sets omitting $a$. A set meeting $M$ at $a$
+can spend its remaining budget on that subfamily. This proves the
+assertion by induction, including $M=\varnothing$.
+
+Induct now on $q$, with $q=0$ immediate. For $q>0$ at each vertex $y$
+select a testing subfamily from the union of $\mathcal F(x)$ over its
+neighbours $x$, marking one supplying neighbour per retained set.
+Repeat for $q+1$ rounds, excluding neighbours marked in earlier
+rounds at $y$. Empty rounds are allowed. Delete every marked edge.
+Only finitely many neighbours were marked per vertex, so the remaining
+graph is high.
+
+For any path of length $q-1$ from $y$ to $z$ in this graph, some round
+at $y$ has all its marks outside the $q$ vertices of the path. Prepending
+each of those neighbours in the original graph shows that $U(z)$ meets
+all the requirements of that round. Hence it meets every requirement
+from every remaining neighbour of $y$. Let the new family at $y$ be
+a finite testing subfamily of these remaining requirements. Apply the
+induction hypothesis and restore the first step of a walk. Its actual
+first vertex is one of the remaining neighbours, so the testing property
+gives the desired conclusion.
+\end{proof}
+
+\begin{lem}\label{cross}
+At every vertex $x$ of a high graph let $S(x)\subseteq T(x)$ have
+sizes at most $k,b$ respectively. Each label occurs in $S$ on a low
+vertex set. There is no restriction on its occurrences in $T$.
+Put $N=2kb+1$. For every odd $q\ge2N-1$ some path of length $q$
+has endpoints $x,z$ with
+\[
+  S(x)\cap T(z)=T(x)\cap S(z)=\varnothing .
+\]
+\end{lem}
+\begin{proof}
+Restrict to a high set where all $S$ have the same size $j$ and list
+each $S$ in a fixed well-order. At each position delete all edges
+of equality. They form a low graph because each fibre is low and
+the palette can be reused on the different fibres. Orient the remaining
+edges arbitrarily and retain a high edge class with a fixed comparison
+sign at each position, using the given directions.
+
+If the conclusion fails, apply Lemma~\ref{walk} with the single starting
+requirement $(S(x)\times\{0\})\cup(T(x)\times\{1\})$ and terminal set
+$(T(z)\times\{0\})\cup(S(z)\times\{1\})$, with budget $b+k$.
+Now every walk of length $q$ in a high subgraph has a conflict.
+Use a directed path on $2N$ vertices in the inherited orientation.
+Such a path exists by repeatedly discarding vertices of finite
+out-degree for $2N$ rounds, losing only low sets, then taking fresh
+successors while descending one round per step.
+
+Split these vertices into the $N$ even and $N$ odd positions. Each
+opposite pair can be joined by an undirected walk of length $q$ along
+the path, padding the odd distance by backtracking. Each label occurs
+in $S$ at most $k$ times along the path by strict monotonicity in
+each position. Hence the $T$ of a given vertex meets the $S$ of at
+most $bk$ opposite vertices. At most $2Nbk<N^2$ pairs are accounted
+for, a contradiction.
+\end{proof}
+
+\section{Bipartite attachments on a cycle}
+
+We first recall why a high graph contains every finite $K_{r,r}$.
+We use a block closure as in Section 3 of \href{https://github.com/Javilop/erdos-62-common-subgraphs/tree/fbd8442962afca081dc497318c999cbe9fa6b4cd}{Lopez’s work on Problem 62}. Take an induced high subgraph of least cardinality $\kappa$.
+Order its vertices in blocks using an increasing continuous chain
+of sets of size less than $\kappa$ covering the subgraph, closed under
+the operation of adding the common neighbourhood of each $r$-set
+when that neighbourhood is finite. To obtain the chain, enumerate
+the vertices in type $\kappa$ and close each initial segment by
+countably many iterations. The size of the closure of a segment of
+length $\alpha$ is at most $\max(\aleph_0,|\alpha|)$, and each
+operation uses finitely many parameters. Take successive differences
+as blocks, with any initial set as the first block.
+
+If there is no $K_{r,r}$, each vertex has fewer than $r$ neighbours
+in strictly earlier blocks. Otherwise it would belong to a finite
+common neighbourhood already included there. Each block is low by
+minimality. Combine a countable within-block colouring with a greedy
+$r$-colouring of edges between blocks to contradict high chromatic
+number.
+
+Fix $t\ge2$ and let $h=2t-2$. An option for an edge is a copy of
+$K_{t,t}$ through it, with $h$ auxiliary vertices. For any fixed $r$
+the edges without $r$ options pairwise disjoint off the edge form a
+low graph. Otherwise that graph would contain $K_{1+r(t-1),1+r(t-1)}$,
+which supplies the required options for each of its edges. For each
+edge fix a list of disjoint options as long as possible, using a countable
+list when all finite sizes are possible. The latter choice follows by
+greedy avoidance of finitely many used vertices.
+
+\paragraph{Reaching a high set.}
+At step $j\ge1$ require at least
+\[
+  r_j=2j+2+2jh
+\]
+options, and mark all auxiliary vertices of the first $r_j$ options
+at this step. Call a path admissible if it meets these requirements
+and each new vertex avoids all marks of strictly earlier steps.
+The empty path is allowed. A suffix is admissible when renumbered
+from one, since the lists are nested.
+
+Some root reaches a high set by admissible paths of one fixed length.
+Otherwise, well-order the roots. Assign to each vertex $x$ its least
+possible root, a witnessing path, its length $j$ and a natural number
+properly colouring the reachable set for that root and length. Retain
+a high class of common length and colour number. Thin to avoid
+conflicts of each endpoint with its earlier path vertices and all
+its marks, ignoring a vertex naming itself. There is an edge in this
+class with at least $r_{j+1}$ options because the exceptional edges
+are low. Each path extends to the opposite endpoint. The two least
+roots must therefore coincide, contradicting properness of the
+recorded colour.
+
+\paragraph{Separating two branches.}
+Choose the least such length $m$, necessarily positive, and a witnessing
+root. Choose an admissible path per endpoint in its high reachable set.
+Let $S(x)$ consist of its $m-1$ internal vertices and $T(x)$ of these
+vertices and all its marks. Their sizes are bounded by $k=m-1$ and
+$b=k+h\sum_{j=1}^m r_j$. Each label in $S$ has low fibre, since the
+endpoints using a given internal vertex at a fixed position are
+reachable from it by a shorter admissible suffix. Thin as before
+to avoid all conflicts with earlier vertices and marks.
+
+For any sufficiently large odd $\ell$, let $q=\ell-2m\ge2(2kb+1)-1$.
+Delete edges having fewer than $\ell(1+h)+1$ options from the thinned
+graph. It remains high. Apply Lemma~\ref{cross} with this $q$.
+The two selected branches meet only at the root and their internal
+vertices avoid the opposite marks. The closing path misses the root
+and both interiors. Its internal vertices also miss both sets of marks.
+We have a simple cycle of length $\ell$.
+
+\paragraph{Choosing the copies.}
+Process the two branch edges at depth $j$ before either edge at
+depth $j+1$. For each edge choose an option avoiding every cycle
+vertex off that edge and all previously chosen auxiliaries.
+Among the $r_j$ options, later vertices of the same branch are
+already avoided by admissibility. The opposite interior is avoided
+by Lemma~\ref{cross}, the opposite tip by thinning, and the closing
+interior by thinning as well. At most $2j+1$ vertices of the branches
+up to depth $j$ remain to consider, and at most $(2j-1)h$ earlier
+auxiliaries. Each forbidden vertex rules out at most one listed option,
+and the sum is less than $r_j$. Finally on each closing edge there
+are more options than the total number of cycle vertices and previously
+used auxiliaries. This proves Theorem~\ref{attachment}.
+
+\section{Forcing defect and girth}
+
+\begin{lem}\label{rigid}
+For every $d\ge0$ and $g\ge3$ there is a finite bipartite graph $F$
+of girth at least $g$ with an edge, in which every two-colouring
+of defect at most $d$ agrees with the bipartition up to interchange.
+\end{lem}
+\begin{proof}
+First take a bipartite graph of girth at least $g$ on $2n$ vertices
+with more than $2dn\log_2(2n)$ edges. To see existence, use two parts
+of size $n$ and include each potential edge independently with probability
+$p=n^{-1+1/(2g)}$. The expected number of edges is $n^{1+1/(2g)}$.
+The expected number of cycles of length less than $g$ is at most
+$\sum_{j=3}^{g-1}(2np)^j=O_g(n^{1/2})$. For large $n$ the expected
+difference exceeds the desired bound. Delete an edge from each short
+cycle still present.
+
+Split any current part across a nontrivial cut in its induced graph
+where each vertex has at most $d$ crossing neighbours, deleting the
+crossing edges. Charge the deletions to their endpoints on a smaller
+side. Each vertex is charged at most $d$ per split and its part at
+least halves whenever it is charged. Total deletions are therefore
+at most $2dn\log_2(2n)$. A terminal part $F$ still contains an edge.
+
+In a two-colouring of $F$ mark the vertices differing from a fixed proper
+bipartition. Every edge crossing this cut is monochromatic. If the
+colouring has defect at most $d$, the cut must be trivial, as required.
+\end{proof}
+
+Choose a distinguished edge of this $F$ and an odd $\ell\ge g$ large
+enough for Theorem~\ref{attachment} in all the hosts. Any simple cycle
+in $C_\ell[F]$ either lies in one copy or traverses all the copies,
+since each copy meets the rest only at its two terminals. Thus the
+girth is at least $g$. A two-colouring of defect at most $d$ would
+give opposite colours at the terminals of every copy by
+Lemma~\ref{rigid}, contradicting oddness. The cycle and the map to it
+give chromatic number exactly three. This proves Theorem~\ref{main}.
+
+\begin{cor}
+In every proper three-colouring of the common graph from this proof,
+for each unordered pair of colours there is a star with $d+1$ leaves
+whose centre has one colour of the pair and whose leaves all have the other.
+\end{cor}
+\begin{proof}
+Merge the two colours. A monochromatic star with $d+1$ leaves in
+the resulting two-colouring can only come from the merged pair.
+\end{proof}
+
+\paragraph{Verification and attribution.}
+The Lean module \code{Erdos62.CrossLabels} checks the two finite
+counts at the end of Lemma~\ref{cross}. The finite testing argument appears in the module \code{Erdos62.FiniteTests} as the theorem \code{representatives}. The module
+\code{Erdos62.Defect} checks the cut implication given the cut
+hypothesis and the Boolean alternation contradiction. The graph
+constructions, thinning and asymptotic arguments are written proofs.
+Run \code{bash verify.sh} in the repository. Juan Rusakiewicz Serna
+directed this project. OpenAI Codex (GPT-6) developed and wrote
+the proofs and Lean checks. Independent review is welcome.
+
+\begin{thebibliography}{9}
+\bibitem{ehs} P. Erd\H os, A. Hajnal and S. Shelah,
+On some general properties of chromatic numbers,
+\emph{Topics in topology} (1974), 243--255.
+\bibitem{diagonal} J. Rusakiewicz Serna,
+\href{https://github.com/jrusakie/erdos62-partial-results/blob/c265060bdf2ea26b1f913f199618c52181f125af/diagonal.pdf}{Matching odd cycles with forbidden edge pairs},
+AI-assisted research draft (2026), Lemma 4.
+\end{thebibliography}
+\end{document}

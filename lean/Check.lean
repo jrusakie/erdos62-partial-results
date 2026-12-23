@@ -97,3 +97,18 @@ set_option pp.proofs false
 
 #check Erdos62.FiniteTests.representatives
 #print axioms Erdos62.FiniteTests.representatives
+
+#check Erdos62.CrossLabels.bound
+#print axioms Erdos62.CrossLabels.bound
+
+#check Erdos62.CrossLabels.separate
+#print axioms Erdos62.CrossLabels.separate
+
+#check Erdos62.Defect.rigid
+#print axioms Erdos62.Defect.rigid
+
+#check Erdos62.Defect.alternate
+#print axioms Erdos62.Defect.alternate
+
+#check Erdos62.Defect.odd
+#print axioms Erdos62.Defect.odd

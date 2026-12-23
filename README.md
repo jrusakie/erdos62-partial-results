@@ -6,6 +6,14 @@
 
 **Partial results.** The problem for two arbitrary graphs of chromatic number $\aleph_1$ remains open here.
 
+## Common subgraphs with no bounded-defect two-colouring
+
+[Research note (4 pages)](defect.pdf) · [LaTeX source](defect.tex) · [Counting lemmas](lean/Erdos62/CrossLabels.lean) · [Cut and parity lemmas](lean/Erdos62/Defect.lean)
+
+Given finitely many graphs of uncountable chromatic number and any fixed bounds $d$ and $g$, the hosts share a finite graph of girth at least $g$ in which every two-colouring has a vertex with more than $d$ neighbours of its own colour. This graph has chromatic number exactly three. In every proper three-colouring each pair of colours occurs on a star of $d+1$ leaves.
+
+For every sufficiently large odd length, Theorem 2 finds a cycle of that length with a separate copy of a prescribed finite bipartite graph on each edge. The copies meet only at consecutive attachment points. The resulting graphs still map to the underlying odd cycle.
+
 ## Matching odd cycles with forbidden edge pairs
 
 [Research note (8 pages)](diagonal.pdf) · [LaTeX source](diagonal.tex) · [Lean checks of two lemmas](lean/Erdos62/RankTransfer.lean)
@@ -59,10 +67,12 @@ bash verify.sh
 
 For the small example alone, run `python3 -I supplements/check_J.py`. For an additional replay of dependencies use `bash verify.sh --fresh`.
 
-[The verification script](verify.sh) runs the example, builds the library, prints [32 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
+[The verification script](verify.sh) runs the example, builds the library, prints [37 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
 
 | Lean file | Content |
 | --- | --- |
+| [CrossLabels](lean/Erdos62/CrossLabels.lean) | Counting conflicts between two families of finite sets |
+| [Defect](lean/Erdos62/Defect.lean) | Forced agreement with a bipartition under the cut hypothesis and the obstruction on an odd cycle |
 | [RankTransfer](lean/Erdos62/RankTransfer.lean) | Transfer of a rank inequality from paths to walks under an explicit thinning hypothesis |
 | [FiniteTests](lean/Erdos62/FiniteTests.lean) | Finite representatives for testing sets of bounded size against a family of finite sets |
 | [CycleBoxes](lean/Erdos62/CycleBoxes.lean) | Compatible columns, synchronization under the layer hypothesis and finite exclusion tests. The graph arguments and compactness reduction are proved in the note. |
@@ -79,4 +89,4 @@ The paper constructs the inputs to `Erdos62.joint` for every order and number of
 
 The [earlier report](proof.md) and its [computations and review record](EARLIER.md) retain the original numbering. Their open questions describe the state of that work before the present paper. In particular, its small exclusions for shift graphs on nine and ten labels are compatible with the 21-label example in Section 6.
 
-The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Codex also developed and wrote both notes on odd cycles and their Lean checks. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.
+The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Codex also developed and wrote the three notes on odd cycles and their Lean checks. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.
