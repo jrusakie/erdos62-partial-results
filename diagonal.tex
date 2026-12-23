@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{62}
+\newcommand{\runningtitle}{Matching odd cycles with forbidden edge pairs}
+\hypersetup{pdftitle={Matching odd cycles with forbidden edge pairs},pdfauthor={Juan Rusakiewicz Serna}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\smallid}{\mathcal I}
+\begin{document}
+\topmatter{Matching odd cycles with forbidden edge pairs}{
+Orient two graphs of uncountable chromatic number arbitrarily.
+For each edge of the first graph forbid a countably colourable graph
+of edges of the second. We find simple odd cycles of the same
+arbitrarily large length that agree in direction at every step and
+avoid every corresponding prohibition. We also give a reduction for
+finite colourings of edge pairs using a countable subgraph and an ideal
+on vertex--signature pairs. For Erd\H os Problem 62 this yields an
+alternative between simultaneous local extension tests on a fixed
+matching and arbitrarily large shattered sets of edges.
+The four-chromatic question remains open here.}
+
+\section{The matching problem}
+
+Write \emph{high} for having uncountable chromatic number and \emph{low}
+for being countably colourable, including finitely colourable. An oriented
+graph here is a simple graph with one direction chosen for each edge.
+The chromatic number ignores directions. A set of vertices is high or
+low according to the graph it induces. We call a set \emph{large} if
+its complement is low, always specifying the ambient graph when needed.
+
+A \emph{diagonal} consists of two simple odd cycles
+$(a_0,\ldots,a_{\ell-1})$, $(b_0,\ldots,b_{\ell-1})$, indexed cyclically,
+such that $a_i\to a_{i+1}$ if and only if $b_i\to b_{i+1}$.
+Its entries are the pairs of corresponding edges. In particular, both
+projections of the matched vertices are injective.
+
+\begin{thm}\label{main}
+Let $A,B$ be high oriented graphs. For every $e\in E(A)$ let
+$D_e\subseteq E(B)$ be low. For each integer $L$ there is a diagonal
+of length at least $L$ with $f\notin D_e$ at every entry $(e,f)$.
+\end{thm}
+
+No uniform bound or common colouring of the $D_e$ is required.
+One can also reverse the orientation of $B$ before applying the theorem.
+The assertion concerns corresponding edges, without any requirement
+on noncorresponding pairs.
+
+The classical odd-cycle theorem of Erd\H os, Hajnal and Shelah
+\cite{ehs} supplies common odd lengths. In an earlier note \cite{boxes}
+we synchronized directions and treated colourings of edges of one
+graph against \emph{vertices} of the other. The present issue is that
+choosing the next edge in $A$ can change which edges are available in
+$B$. In particular, deleting all forbidden edges for a countably infinite
+list of choices need not leave a single edge. Indeed the edges of a
+graph with chromatic number $\aleph_1$ can be covered by countably many
+bipartite cuts, by encoding a proper colouring as binary sequences.
+
+\section{Two facts about paths}
+
+A word records $+1$ for following an arrow and $-1$ for going against
+it. Its weight $\wt(w)$ is the sum of its letters. Paths are simple.
+Walks may repeat vertices. The reverse trip reverses the order of the
+letters and changes every sign.
+
+We use three elementary observations repeatedly. A countable union of
+low vertex sets is low, by disjoint palettes. A finite union of low edge
+sets is low, by a product of palettes. Finally, a graph admitting an
+orientation with finite out-degree at each vertex is low. Group the
+vertices by out-degree $d$. Every finite subgraph within a group has
+average degree at most $2d$ and hence admits a $(2d+1)$-colouring by
+successive deletion. Apply compactness and combine the groups.
+Thus, if each vertex names finitely many others, a high set contains a
+high subset in which no two vertices name one another in either direction.
+
+\begin{lem}\label{rank}
+Suppose $H$ is high and $c,d$ take values in the same well-order.
+If $c(x)>d(z)$ for every $w$-path from $x$ to $z$, this inequality holds
+for every $w$-walk in some high subgraph. The same holds for $\ge$.
+\end{lem}
+\begin{proof}
+Induct on the word, the empty case being immediate.
+Write $w=sv$ with first letter $s$. For each $y$ with infinitely many
+$s$-predecessors, select $|v|+2$ of them of least $c$-values,
+breaking ties by a well-order. Write $g(y)$ for the largest selected
+value. Discard vertices without infinitely many such predecessors,
+a low set. Delete the selected edges, a low graph by orienting the
+deletions from the selecting vertex. The resulting graph is high.
+Every remaining $s$-step from $x$ to $y$ has $c(x)\ge g(y)$.
+
+Given a $v$-path from $y$ to $z$ in this graph, a selected predecessor
+lies outside its $|v|+1$ vertices. Prepend it in the original graph to
+get $g(y)>d(z)$. Apply induction to $v,g,d$ and compose with the
+first inequality. For the weak version apply the strict version to
+$(c(x),1)$ and $(d(z),0)$ in lexicographic order.
+\end{proof}
+
+\begin{cor}\label{both}
+Suppose $w_+,w_-$ have weights $1,-1$ respectively. On a high graph
+a proper well-ordered vertex colouring cannot be nonincreasing along
+every path of both words.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{rank} successively to the two words. In the remaining
+high subgraph find a long directed path. This is possible by removing
+vertices of finite out-degree for finitely many rounds and choosing
+fresh successors, descending one round per step. On an interior edge
+start the first walk at its tail and the second at its head, following
+the partial sums of the respective words along the path. Leave at least
+the longer word length on each side. The two walks end at opposite
+ends of the edge, so both inequalities force equality across it.
+\end{proof}
+
+For the next result a single label at each vertex would be insufficient.
+Two paths can intersect at different positions.
+
+\begin{lem}\label{hit}
+Let $S(x)$ be a set of at most $k$ labels at each vertex of a high
+graph $H$. If $S(x)\cap S(z)\ne\varnothing$ along every $w$-path
+from $x$ to $z$, the same holds along every $w$-walk in some high
+subgraph.
+\end{lem}
+\begin{proof}
+Any family of finite sets has a finite subfamily that tests whether
+a set of size at most $k$ meets every member. For an empty family take
+nothing. Otherwise select a member $M$. For $k=0$ it suffices to keep
+$M$. For each $t\in M$ also keep the representatives obtained with
+budget $k-1$ for the sets omitting $t$. A test set meeting $M$ at $t$
+can spend its remaining budget on that subfamily. This proves the
+claim by induction, including the case $M=\varnothing$.
+
+Generalize the starting requirement to a finite family $F(x)$ of finite
+sets, each of which $S(z)$ must meet. Initially take $F(x)=\{S(x)\}$.
+Induct on $w$, with the empty case immediate. Write $w=sv$.
+At each $y$ take representatives for the union of the families $F(x)$
+over all $s$-predecessors $x$. Mark one predecessor supplying each
+representative. Repeat for $|v|+2$ rounds, omitting all previously marked
+predecessors at that vertex. Empty rounds are allowed. Delete all
+marked steps. This leaves a high graph by finite out-degree of the
+deletions in the reverse step direction.
+
+For a remaining $v$-path from $y$ to $z$, some round at $y$ has all
+its marked predecessors outside the path. Prepending each of them
+in turn shows that $S(z)$ meets all representatives of that round.
+Thus it meets every requirement from every remaining predecessor.
+Use a finite representative family for these remaining requirements
+at $y$ and apply induction. On recomposing a walk, the representative
+property recovers all requirements of its actual initial vertex.
+\end{proof}
+
+\begin{cor}\label{separate}
+Suppose each label occurs on a low vertex set. Given $k^2+1$ words
+of distinct positive weights, some path of one of those words has
+disjoint label sets at its ends.
+\end{cor}
+\begin{proof}
+Restrict to a high set of common label count $j\le k$. For $j=0$
+any prescribed word occurs by finite pruning of vertices of finite
+in- or out-degree. Otherwise order the labels and list each set in
+order. In each position the edges of equality form a low graph since
+one can reuse a countable palette on its fibres. Delete those edges.
+Keep a high edge class with fixed comparison signs in all positions,
+reading edges in their given direction.
+
+If the conclusion fails, apply Lemma~\ref{hit} successively for all
+the words. In the final high graph, use a long directed path as in
+Corollary~\ref{both}, starting every walk at the same interior vertex.
+Their distinct weights give distinct endpoints. In each position the
+labels along the directed path are strictly monotone. Each of the $j$
+initial labels can therefore occur at most once in each of $j$ positions.
+At most $j^2$ of the endpoints can share an initial label.
+\end{proof}
+
+\section{A countable construction in the first graph}
+
+Fix a lower bound $L$ for the final length. For clarity we specify the
+data used from $A$. Call the following a \emph{system} in $A$.
+It is indexed by the finite binary strings. At the empty string the
+word is empty. Each child appends a finite block of weight $+1$ or
+$-1$, one child of each kind. Each letter carries a finite set of
+edges of $A$, unchanged at that position in all descendants.
+
+For every nonempty suffix of every node word, say of length $m$, the
+following witnesses are required.
+\begin{enumerate}
+\item Two paths reading that suffix from a common origin, disjoint
+apart from the origin. At every step both edges belong to the finite
+set at the corresponding position.
+\item For $h=1,3,\ldots,2(m-1)^2+1$, a path of weight $h$ from the
+first tip to the second, internally disjoint from both paths and
+giving total cycle length at least $L$. These alternatives need not be
+disjoint from one another.
+\end{enumerate}
+All the edge sets and witnesses together use only countably many edges.
+A system in a subgraph uses only edges of that subgraph throughout.
+
+\begin{lem}\label{system}
+Every high oriented graph $A$ admits such a system.
+\end{lem}
+\begin{proof}
+We first give three observations about a high graph $H$.
+
+\emph{Persistence.} Let $R(H)$ consist of the vertices remaining in a
+high component after deletion of any finite set of other vertices.
+It is large. For each failure $x$ choose a finite deletion $F_x$
+witnessing failure. Colour the graph of conflicts $y\in F_x$ on the
+failures countably. Each component of each colour class in $H$ lies in
+a low component of $H-F_x$ for any member $x$ of that component.
+This makes each class low.
+
+\emph{Prescribed words.} For $T$ large in $H$, let $U(H,T)$ consist of
+the vertices from which every finite word can be followed to $T$ avoiding
+any given finite set of other vertices. This includes the empty word.
+This set is large. In $H[T]$ repeatedly prune vertices of finite in- or
+out-degree. For any fixed $n$, the vertices surviving $n$ rounds can
+follow any word of length $n$ by choosing fresh neighbours and descending
+one round per step. The intersection of all these large sets is large.
+There is no assertion of a single infinite path following prescribed signs.
+
+\emph{Prescribed weights.} From $x\in R(H)$, avoiding any finite set of
+other vertices, one can reach a high set of endpoints by a common word of
+any prescribed integer weight $s$ and of arbitrarily large length.
+In the remaining component choose a high breadth-first level from $x$
+and a high subset with the same word $P$ along the tree paths. Within
+that subset append a fixed word of weight $s-\wt(P)$, using cancelling
+pairs to meet any length requirement. A high set of possible endpoints
+is obtained by following the inverse of the appended word from vertices
+surviving the requisite number of pruning rounds. The prefix meets that
+level only at the join.
+
+\medskip
+In $A$ choose the minimum radius of a high ball over all centres.
+It exists since otherwise all components are low. Take a breadth-first
+tree at such a centre and a high subset $Y$ of its outer level with
+one tree word. Label each member by the first child on its tree path.
+Each fibre is low by minimality of the radius. Set
+\[
+  H=A[Y],\qquad T=U(H,R(H)),\qquad G=H[U(H,T)] .
+\]
+In particular $G$ is high.
+
+At each node maintain a main path in $G$ ending in $R(G)$. From every
+position strictly before its tip maintain a second path in $H$ reading
+the remaining suffix, disjoint from the main path apart from that starting
+position and ending in $T$. The second paths may intersect each other.
+Start at a single point of $R(G)$.
+
+Here is the extension of weight $\sigma\in\{1,-1\}$ with $k$ existing
+second paths. All new segments avoid all vertices used so far except
+their own current starting vertex, with the finite exclusions updated
+after each choice.
+\begin{enumerate}
+\item On the main path use prescribed weights in $G$ to choose a segment
+$P_0$ ending in $U(G,R(G))$. Its weight is zero for $k>0$ and $\sigma$
+for $k=0$. Such a terminal is available since the possible terminals
+form a high set and the target is large.
+\item For $i=1,\ldots,k$, extend second path $i$ by the already fixed
+word $P_0\cdots P_{i-1}$ to $R(H)$ using its membership in $T$.
+Then use prescribed weights in $H$ to choose a segment $P_i$ ending
+in $U(H,T)$, of weight zero except for $P_k$ of weight $\sigma$.
+\item The whole block $P_0\cdots P_k$ is now fixed. Complete the main
+path by $P_1\cdots P_k$ in $G$ to $R(G)$ and each second path by its
+remaining word $P_{i+1}\cdots P_k$ in $H$ to $T$. This uses the
+reserved memberships in $U$.
+\item At each new position requiring a second path, including the former
+main tip, start one reading the remaining word to $T$. The position lies
+in $U(H,T)$. Avoid the rest of the main path.
+\end{enumerate}
+For each letter in this block record the main edge and all second-path
+edges used at that position. No later extension uses a new edge at a past
+position. Repeating for both children constructs the required tree.
+
+Finally take any suffix and its two paths, with tips $a,b$ respectively.
+From $a$ in $G$ use prescribed weights with $s=h-1$ and length at least
+$L$, avoiding all other vertices of the two paths. From the high set
+of possible terminals discard the low fibre of the label of $b$. Choose
+one path per terminal. Thin to a high subset where no terminal occurs
+earlier on another chosen path, using finite conflicts. Pick an arrow
+$u\to z$ there. Follow the path to $u$, then this arrow, then return
+from $z$ to $b$ through the centre of the original tree. The last two
+tree branches meet only at the centre, since the first children differ.
+Their internal vertices are outside $Y$, and their combined weight is
+zero by the common tree word. This gives the required closing path.
+\end{proof}
+
+\section{Transferring systems to the second graph}
+
+Let $E_0\subseteq E(A)$ be countable and $Q$ a nonempty finite palette.
+Let $\gamma:E_0\times E(B)\to Q$. A signature is a point of
+$K=Q^{E_0}$ with the product topology. Each edge $f$ of $B$ has signature
+$\lambda_f(e)=\gamma(e,f)$. A basic cylinder specifies finitely many
+coordinates, possibly none.
+
+On $V(B)\times K$ call $X\times C$ negligible if $C$ is a basic
+cylinder and no edge inside $X$ has signature in $C$. Let $\smallid$
+consist of all sets covered by countably many such rectangles. Call
+a set positive if it is outside $\smallid$.
+
+\begin{lem}\label{positive}
+If $B$ is high, the whole space is positive. If a positive set $P$ lies
+in $V(B)\times C$, the edges with signatures in $C$ induce a high
+graph on the vertex projection of $P$.
+\end{lem}
+\begin{proof}
+Suppose negligible rectangles $X_n\times C_n$ cover the space.
+At each vertex $x$, the cylinders with $x\in X_n$ cover $K$.
+Choose a finite subcover by compactness. Some fixed finite index set
+works on a high set of vertices, by countability. An edge inside that
+set has a signature in one of the selected cylinders, a contradiction.
+For the second assertion, a countable proper colouring of the indicated
+graph would give a cover by its colour classes times $C$.
+\end{proof}
+
+\begin{thm}\label{transfer}
+Suppose $B$ is high and the pairs $(x,\lambda)$ for which some colour
+class of $\lambda$ contains a system in $E_0$ form a positive set.
+Then there is a monochromatic diagonal of length at least $L$.
+\end{thm}
+\begin{proof}
+Choose a single colour $i$ giving a positive set $P$ and choose a witnessing
+system for each pair in $P$. There is no measurability assumption.
+For a node of such a system, allow a path of its word in $B$ if at
+each step the edge $f$ used satisfies $\gamma(e,f)=i$ for all edges $e$
+recorded at that position. The terminal pair determines the system
+used for the entire path.
+
+\paragraph{Reaching a positive set.}
+We claim that for some origin $r$ in $B$ and node $t$, a positive set
+of pairs $(x,\lambda)$ in $P$ is reachable by allowed paths from $r$
+to $x$ for node $t$. Suppose otherwise, and fix a countable cover
+by negligible rectangles of each such reachable set, for each $r,t$.
+Well-order the origins. For each pair choose its least possible origin
+$r$ over all nodes, using the empty path if necessary. Record
+\begin{itemize}
+\item the node $t$, its word and finite edge sets and those of both
+child extensions,
+\item the index and cylinder of a covering rectangle containing the
+pair from the cover for this $r,t$.
+\end{itemize}
+Do not record $r$ or the vertex side of the rectangle. There are only
+countably many records. Keep a positive set with common record. On this
+set the rank $r$ depends only on $x$. Indeed two pairs over the same
+vertex can use each other's witnessing paths since the node data agree,
+so both least origins coincide.
+
+Choose one such path per projected vertex. Colour the conflicts of each
+endpoint with the earlier vertices on its path countably, and retain a
+positive class of pairs. Intersect the recorded cylinder with the
+requirements of colour $i$ on all the edges of the two new blocks.
+Every retained signature belongs to this cylinder. By
+Lemma~\ref{positive}, its edges on the retained projection form a high
+graph. There $r$ is proper, since equal ranks would put both endpoints
+in the same recorded rectangle for that origin and node.
+
+Every path of either child block in this graph can be appended to the
+witness of its starting vertex. Conflicts were removed, and the terminal
+system agrees on the prefix and on that extension. Thus $r$ cannot
+increase along either block. Their weights are $+1,-1$, contrary to
+Corollary~\ref{both}. This proves the claim.
+
+\paragraph{Separating the branches.}
+Restrict the positive reachable set to common finite node data by
+countability. Choose the shortest suffix of its word for which, from
+some common origin, a positive subset of these pairs is reachable by
+paths obeying the suffix requirements at their original positions.
+Such a suffix exists by the claim, and its length $m$ is positive since
+a singleton vertex times $K$ is negligible. Choose a witnessing path
+per projected endpoint and again remove conflicts with earlier vertices
+while retaining a positive set.
+
+Label each endpoint $x$ by the set $S(x)$ of its $k=m-1$ internal
+vertices. For each label $b$ the pairs carrying $b$ belong to
+$\smallid$. Indeed, at each internal position the corresponding endpoints
+are reachable from $b$ by a strictly shorter suffix, and there are only
+finitely many positions. Fix a countable negligible cover for each of
+these label fibres.
+
+Order the labels. For each pair record, in label order, the indices
+and cylinders witnessing membership in those covers. Also record the
+two paths in $A$ for the chosen suffix and all $k^2+1$ closing paths.
+Again these data take only countably many values. Retain a positive
+set with common record. Intersect all its recorded cylinders with
+the requirements of colour $i$ on the closing edges. All retained
+signatures belong to this cylinder, so its edges form a high graph on
+the projection. In this graph each label occurs on a low set. Indeed
+its occurrences in any fixed position form an independent set by the
+common cover index and cylinder for that position. Take the finite
+union over positions.
+
+\paragraph{Closing.}
+Use Corollary~\ref{separate} with the words of the closing paths.
+The resulting path in $B$ joins two endpoints whose internal label
+sets are disjoint. The paths to them from the common origin share
+only that origin, and the closing path misses their interiors and origin
+by the conflict removal. Match the first branch to the first path in
+$A$, the second to the second, and the closing path in the chosen
+direction to its counterpart. The branch requirements give colour $i$
+on both branches, and the final cylinder gives it on the closing path.
+Reversing the second branch on both sides preserves agreement. The length
+is odd since the closing weight is odd and the branches have equal length.
+Both cycles are simple by construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $E_0$ to consist of the edges of one system given by
+Lemma~\ref{system}, including all witnesses. Use colour $1$ for permitted
+pairs and $0$ otherwise. Let $\lambda$ be constantly $1$.
+If $V(B)\times\{\lambda\}$ were covered by countably many negligible
+rectangles, those whose cylinders contain $\lambda$ would cover the
+vertices on their first sides. Each such vertex set is low since all
+its edges lie in the union of finitely many $D_e$. This contradicts
+the hypothesis on $B$. Apply Theorem~\ref{transfer}.
+\end{proof}
+
+The proof only needs that every finite list of rows admits a high graph
+of simultaneously permitted edges on every high vertex subset of $B$.
+For unrestricted finite colourings another sufficient condition is that
+some countable $E_0$ admits a monochromatic system under every colouring
+by $Q$. Then Lemma~\ref{positive} applies to the whole space. We have
+not shown that this countable Ramsey condition always holds.
+
+\section{An alternative for stable extensions}
+
+For an edge-pair colour $i$ and column $f$ let
+$R_i(f)=\{e:\gamma(e,f)=i\}$. A set of rows is shattered by this
+family if its intersections with the $R_i(f)$ give every subset of it.
+
+\begin{prop}\label{shatter}
+Let $A,B$ be high. If a finite colouring of $E(A)\times E(B)$ has no
+monochromatic diagonal of length at least $L$, then for some two colours
+there is an infinite sequence of distinct rows on which every prescribed
+finite initial pattern in those colours occurs on a high graph of columns.
+\end{prop}
+\begin{proof}
+Choose high subgraphs $A',B'$ and a palette $I$ of minimum cardinality
+such that in each row of $A'$ the columns in $B'$ outside $I$ form
+a low graph. Theorem~\ref{main} gives $|I|\ge2$. For any $i\in I$
+and high subgraph $D$ of $B'$, the rows of $A'$ with only a low graph
+of $i$-columns in $D$ form a low graph. Otherwise restrict to those
+rows and $D$ and remove $i$ from $I$.
+
+Fix two colours in $I$. At each stage use the preceding observation for
+both colours and for each high graph of columns realizing a pattern
+so far, starting with $B'$. Only finitely many low graphs of rows
+and finitely many previous rows need be avoided. This constructs the
+sequence. In particular both colour families shatter every initial
+segment of it.
+\end{proof}
+
+A matching is a set of vertex pairs with no repeated coordinate in
+either host. Its graph joins two pairs when both projections are edges.
+A common four-chromatic subgraph exists exactly when some finite
+matching graph is not three-colourable, by compactness and deletion
+to a minimal obstruction. We now use the stability notion of \cite{boxes}.
+A proper three-colouring of a finite matching is stable if, after
+excluding finitely many more vertices in each host, it extends to every
+finite disjoint matching added outside the exclusions.
+
+Assume there is no common four-chromatic graph. Fix a finite family
+of stable coloured matchings, and remove their vertices and finite
+exclusions from the pools of new vertices. For each pair of edges
+match tails to tails and heads to heads. For each base and each unordered
+pair $J$ of distinct colours, the test asks whether some ordering of
+$J$ on these two new pairs extends the base stably. Mark the entry by
+the first failed test in a fixed order, or by success.
+
+\begin{cor}
+For each $L$, either there is a diagonal of length at least $L$ on which
+every entry passes every test, or a failure colour shatters arbitrarily
+large sets of rows, with every binary pattern as in
+Proposition~\ref{shatter}.
+\end{cor}
+\begin{proof}
+No failure colour can occupy a whole diagonal. For its fixed base
+and $J$, both orders of $J$ fail on each matched edge of that cycle.
+For each failure in turn append a finite matching that prevents the
+assignment, avoiding the entire cycle, the base exclusions and all
+previous additions. This is possible by negating stability. An already
+improper assignment requires no addition. Stability of the base now
+colours the union. On the cycle this gives a homomorphism to a triangle
+with the edge $J$ removed, impossible by bipartiteness.
+If success gives no required diagonal, Proposition~\ref{shatter}
+applies, and at least one of its two colours is a failure.
+\end{proof}
+
+Unlike the three fixed endpoints in Theorem 4 of \cite{boxes}, a
+successful diagonal fixes both matched edges for all the tests.
+The obstruction alternative is genuine in the logic of this argument.
+We do not rule it out, and separate stable extensions on edges need
+not give a simultaneous extension over their union.
+
+\paragraph{Verification and attribution.}
+The Lean files \code{RankTransfer.lean} and \code{FiniteTests.lean}
+in \code{lean/Erdos62} verify respectively the induction of
+Lemma~\ref{rank} under its abstract thinning hypothesis and the finite
+representative assertion in Lemma~\ref{hit}. The thinning construction,
+the remaining graph arguments and the applications are written proofs.
+Run \code{bash verify.sh} in the repository. Juan Rusakiewicz Serna
+directed this project. OpenAI Codex (GPT-6) developed and wrote the
+argument and Lean checks. This draft awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{ehs} P. Erd\H os, A. Hajnal and S. Shelah,
+On some general properties of chromatic numbers,
+\emph{Topics in Topology, Keszthely 1972} (1974), 243--255.
+See \href{https://www.erdosproblems.com/594}{Problem 594}
+and \href{https://www.erdosproblems.com/62}{Problem 62}.
+\bibitem{boxes} J. Rusakiewicz Serna,
+\href{https://github.com/jrusakie/erdos62-partial-results/blob/a22db2918d66304296c3abdcddaca06f359d6dbc/cycle-boxes.pdf}{Monochromatic boxes of odd cycles},
+AI-assisted research note, revision \code{a22db29} (2026).
+\end{thebibliography}
+\end{document}

@@ -91,3 +91,9 @@ set_option pp.proofs false
 
 #check Erdos62.Signed.rotation
 #print axioms Erdos62.Signed.rotation
+
+#check Erdos62.RankTransfer.transfer
+#print axioms Erdos62.RankTransfer.transfer
+
+#check Erdos62.FiniteTests.representatives
+#print axioms Erdos62.FiniteTests.representatives

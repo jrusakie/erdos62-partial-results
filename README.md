@@ -6,6 +6,14 @@
 
 **Partial results.** The problem for two arbitrary graphs of chromatic number $\aleph_1$ remains open here.
 
+## Matching odd cycles with forbidden edge pairs
+
+[Research note (7 pages)](diagonal.pdf) · [LaTeX source](diagonal.tex) · [Lean checks of two lemmas](lean/Erdos62/RankTransfer.lean)
+
+Orient both graphs arbitrarily. Each edge of the first graph may forbid a different countably colourable graph of edges in the second. Theorem 1 gives arbitrarily long simple odd cycles of equal length whose corresponding edges agree in direction and avoid all their respective prohibitions.
+
+Theorem 8 gives a sufficient condition for finite colourings of edge pairs. Corollary 10 applies the result to stable extensions. Either the tests on both ends of each matched edge all succeed along one diagonal, or a failure label realizes all binary patterns on arbitrarily large finite sets of edges. The tests concern separate extensions. A simultaneous colouring of the whole matching with all prescribed choices does not follow.
+
 ## Monochromatic boxes of odd cycles
 
 [Research note (8 pages)](cycle-boxes.pdf) · [LaTeX source](cycle-boxes.tex) · [Lean checks](lean/Erdos62/CycleBoxes.lean)
@@ -49,10 +57,12 @@ bash verify.sh
 
 For the small example alone, run `python3 -I supplements/check_J.py`. For an additional replay of dependencies use `bash verify.sh --fresh`.
 
-[The verification script](verify.sh) runs the example, builds the library, prints [30 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
+[The verification script](verify.sh) runs the example, builds the library, prints [32 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
 
 | Lean file | Content |
 | --- | --- |
+| [RankTransfer](lean/Erdos62/RankTransfer.lean) | Transfer of a rank inequality from paths to walks under an explicit thinning hypothesis |
+| [FiniteTests](lean/Erdos62/FiniteTests.lean) | Finite representatives for testing sets of bounded size against a family of finite sets |
 | [CycleBoxes](lean/Erdos62/CycleBoxes.lean) | Compatible columns, synchronization under the layer hypothesis and finite exclusion tests. The graph arguments and compactness reduction are proved in the note. |
 | [Signed](lean/Erdos62/Signed.lean) | The transfer of endpoint equality from simple paths to walks in a pruned graph and the cyclic comparison argument |
 | [Amalgam](lean/Erdos62/Amalgam.lean) | The ordered base, the two copy maps and the generated class for `0110` |
@@ -67,4 +77,4 @@ The paper constructs the inputs to `Erdos62.joint` for every order and number of
 
 The [earlier report](proof.md) and its [computations and review record](EARLIER.md) retain the original numbering. Their open questions describe the state of that work before the present paper. In particular, its small exclusions for shift graphs on nine and ten labels are compatible with the 21-label example in Section 6.
 
-The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Codex also developed and wrote the cycle note and its Lean checks. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.
+The project was directed by Juan Rusakiewicz Serna. Claude Opus 5.5 and 5.6 contributed the earlier proofs, the order-two construction and the small example. OpenAI Codex (GPT-6) developed the arbitrary-order construction, wrote the paper and Lean proofs, and checked the example. Codex also developed and wrote both notes on odd cycles and their Lean checks. Independent mathematical review is welcome. See [CITATION.cff](CITATION.cff) and identify the revision when citing the results.
