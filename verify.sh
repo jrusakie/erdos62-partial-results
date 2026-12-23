@@ -44,6 +44,8 @@ expected = {
     "Erdos62.Tickets.includes",
     "Erdos62.routes_of_reserves",
     "Erdos62.joint",
+    "Erdos62.Signed.rotation",
+    "Erdos62.Signed.lift_eq",
     "Erdos62.CycleBoxes.avoid",
     "Erdos62.CycleBoxes.synchronize",
     "Erdos62.CycleBoxes.columns",

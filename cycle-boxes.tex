@@ -52,8 +52,9 @@ fixed finite palette, we prove a uniform Ramsey theorem on their Cartesian
 set of vertex tuples. For every choice of sufficiently large odd lengths,
 every colouring is constant on the entire box of vertices of some cycles
 of those lengths. Applied to common subgraphs, this rules out a system
-of two allowed colours per tuple. It also forces a simultaneous extension
-property in any negative example to Erd\H os Problem 62. The existence
+of two allowed colours per tuple. A second theorem synchronizes orientations and yields a stable
+extension to two pairs with any prescribed unordered pair of colours
+in a hypothetical negative example to Erd\H os Problem 62. The existence
 of a common four-chromatic subgraph remains open here.}
 
 \section{The uniform statement}
@@ -218,14 +219,216 @@ in cyclic order. Thus the box has the special symbol throughout.
 \end{proof}
 
 \newpage
+\section{Paths with prescribed directions}
+We now address the difficulty of extending across an edge. In two oriented
+graphs a pair of edges admits two ways of matching its endpoints. We will
+need cycles whose directions agree all the way around, or disagree all
+the way around.
+
+Orient each edge of a graph $D$ in one direction. Write a word of signs
+along a walk, with $+$ for a step following the arrow and $-$ for a step
+against it. Its sum counts $+$ as $1$ and $-$ as $-1$. Paths have distinct
+vertices. Write $D_0=D$ and form $D_{r+1}$ by retaining just the vertices
+of infinite in- and out-degree in $D_r$, with all edges between them.
+If $\chi(D)$ is uncountable then so is $\chi(D_r)$ for every finite $r$.
+Indeed a graph with finite out-degree at each vertex is countably
+colourable. On the vertices of out-degree at most $k$ every finite
+subgraph has average degree at most $2k$, so $2k+1$ colours suffice
+by deletion and compactness. Take a countable union and also apply this
+argument after reversing arrows.
+
+\begin{lem}\label{walk}
+Let $w$ have length $n$. Suppose $c(x)=d(y)$ for every path from $x$
+to $y$ with word $w$, where $c,d$ take values in the same set. Then
+$c(x)=d(y)$ for every walk with word $w$ in $D_n$.
+\end{lem}
+\begin{proof}
+Induct on $n$, the empty word being immediate. Write $w=su$ with
+$s$ a single sign. For $v\in D_1$ all simple $u$-paths in $D_1$ from
+$v$ have the same terminal $d$-value. For two such paths, prepend the
+same $s$-step from outside both paths, possible in $D$ by the degree
+condition. Denote the common value by $g(v)$, using $c(v)$ if there
+is no such path. The induction hypothesis for $g,d$ in $D_1$ gives
+$g(v)=d(y)$ along every $u$-walk in $D_n$. For an initial $s$-step
+from $x$ to $v$ in $D_n$, start at $v$ and choose a simple $u$-path
+avoiding $x$, moving down one level of the filtration at each step.
+It ends in $D_1$ and proves $c(x)=g(v)$.
+\end{proof}
+
+\begin{lem}\label{different}
+Let $\chi(D)$ be uncountable and let each fibre of $c$ induce a countably
+colourable graph. For every word $w$ of nonzero sum there is a path with
+word $w$ whose ends have different $c$-values.
+\end{lem}
+\begin{proof}
+Reverse all arrows and negate the signs if necessary, so the sum is
+$h>0$. Suppose there is no such path. Lemma~\ref{walk} with $c=d$ gives
+equal end values on $w$-walks in $D_n$. Thus every directed walk of
+length $h$ in $D_{2n}$ also has equal end values. Extend the walk at
+either end by $n$ directed edges in $D_n$, using the filtration. Index
+the original walk by $0,\ldots,h$. Visit the extended walk at the
+successive partial sums of $w$ starting at zero. This is a $w$-walk
+between the original ends.
+
+\newpage
+For each $v\in D_{3n}$ choose a directed walk of length $h$ starting
+at $v$ inside $D_{2n}$. Let $x_0(v),\ldots,x_h(v)$ be its $c$-values.
+We have $x_h(v)=x_0(v)$. For an arrow $v\to z$ in $D_{3n}$,
+\[
+ x_{j+1}(v)=x_j(z)\qquad(0\le j<h).
+\]
+Indeed prepend the same directed walk of length $h-j-1$ ending at $v$
+in $D_{2n}$ to the two continuations of length $j+1$, one along the
+chosen walk and the other through $z$. The two terminal values equal
+the common starting value.
+
+Linearly order the range of $c$. Record the $h$ comparison bits
+$[x_j(v)\le x_{j+1}(v)]$ for $0\le j<h$. On an edge with identical
+records these bits agree with their cyclic shift, hence are constant.
+They cannot all be false, so all values around the period coincide.
+Thus $c(v)=c(z)$ on every such edge. Each record class is countably
+colourable by reusing the countable palettes of the fibres, a
+contradiction.
+\end{proof}
+
+For a word $P$ let $P^{-1}$ reverse the order and negate all signs.
+A cycle realizes a word if some starting point and traversal give
+that word. Write $-w$ for negation without reversal.
+
+\begin{lem}\label{pattern}
+In any oriented graph $H$ of uncountable chromatic number there are
+a rooted tree, a level $Y$ inducing a graph of uncountable chromatic
+number and a nonempty word $P$ with the following property.
+For every $W\subseteq Y$ inducing a graph of uncountable chromatic
+number, the vertices of the tree paths to $W$ induce in $H$ cycles
+realizing every word of nonzero sum containing $P^{-1}P$ as a
+contiguous block.
+\end{lem}
+\begin{proof}
+Choose the \emph{minimum} radius $m$ of a ball of uncountable chromatic
+number, over all centres, using undirected distances. Such a finite
+radius exists by the component and level argument in Lemma~\ref{layer}.
+It is positive. Take a breadth-first tree at a witnessing centre.
+On its outer level restrict to an uncountably chromatic subset $Y$
+with one word $P$ on the root paths. Label each vertex by the first
+child on its root path. Each fibre lies in a ball of radius $m-1$
+and hence is countably colourable.
+
+Rotate the required word to $P^{-1}P Q$. The sum of $Q$ is nonzero.
+Apply Lemma~\ref{different} in $H[W]$ to get a simple $Q$-path between
+different first-child classes. The two tree paths meet only at the
+root, and all their internal vertices lie below the outer level.
+Traversing the tree between the ends and returning along the $Q$-path
+gives the claimed cycle.
+\end{proof}
+
+\newpage
+\section{A mixed edge and vertex theorem}
+\begin{thm}\label{mixed}
+Orient graphs $A,B$ of uncountable chromatic number arbitrarily.
+There exists a countable set $E_0\subseteq E(A)$ depending only on $A$
+with the following property. For any finite colouring of $E_0\times V(B)$
+and any prescribed finite sign word $U$, there is an odd cycle $C$ in
+$A$ using edges of $E_0$, with word $w$ containing $U$, and there are
+cycles $D_+,D_-$ in $B$ realizing $w,-w$ respectively, such that
+\[
+  E(C)\times\big(V(D_+)\cup V(D_-)\big)
+\]
+has a single colour. Edges in $E(C)$ are the cycle edges only.
+\end{thm}
+\begin{proof}
+First, for every $k$ and every finite word $T$, any $k$-colouring of
+$E(A)$ has a monochromatic odd cycle whose word contains $T$. Some
+edge colour induces a spanning subgraph of uncountable chromatic
+number, since otherwise the vector of countably many possible vertex
+colours in each of finitely many coordinates would countably colour
+$A$. Apply Lemma~\ref{pattern} in that subgraph, concatenating its
+required block and $T$ and padding to odd length. As in Section~2,
+compactness gives a finite family of witnesses for $(k,T)$. Take
+the union of their edges over all $(k,T)$ to form $E_0$.
+
+For a colouring $f$ as in the theorem, compactness gives a finite-palette
+colouring $b$ of $V(B)$ such that for every finite $F\subseteq V(B)$ and
+every word $T$ there is an odd cycle $C$ on $E_0$ with word containing
+$T$ and $f(e,y)=b(y)$ for all $e\in E(C)$ and $y\in F$. Indeed use
+edge colours $(f(e,y))_{y\in F}$, and for finitely many conditions
+take the union of the finite sets and concatenate the requested words.
+
+Apply Lemma~\ref{pattern} to an uncountably chromatic $b$-colour class
+and put $R=P^{-1}P$. For each $y\in Y$ use its root path vertices as
+$F$ and $T=U R(-R)$. Record the witnessing cycle with its starting
+point and traversal. Some record occurs on an uncountably chromatic
+subset $W$ because $E_0$ is countable. Both the recorded word $w$ and
+$-w$ contain $R$, and both have odd length. Apply the lemma to $W$
+twice. The colour is constant on the claimed product.
+\end{proof}
+
+In particular any finite list of oriented hosts of uncountable chromatic
+number has a common oriented odd cycle of each sufficiently large odd
+length. Concatenate the blocks from Lemma~\ref{pattern} for the individual
+hosts and pad to the chosen length. The mixed theorem additionally
+allows an edge colour in the first host to depend on a vertex in the second.
+
+\newpage
+\section{Two new pairs over a fixed base}
+\begin{thm}\label{star}
+Suppose every matching graph of $A,B$ is three-colourable. Fix finitely
+many stable coloured bases as in Theorem~\ref{stable}. Outside their
+domains and forbidden sets there are odd cycles $C,D$ of equal length
+in $A,B$ with the following property. For every cycle edge of $C$,
+taken in either order $(a,a')$, every $b\in V(D)$, every fixed base
+and every two-element set $J\subseteq\{1,2,3\}$, there are uncountably
+many neighbours $b'$ of $b$ in $B$ such that
+\[
+   (a,b),\quad (a',b')
+\]
+can be added to that base with a stable colouring using precisely $J$
+on these two pairs. The neighbour may depend on all the choices and
+need not be on $D$. The cycles can be required to exceed any given length.
+\end{thm}
+\begin{proof}
+Work on the remaining vertex sets. Orient $A$ arbitrarily and fix $E_0$
+from Theorem~\ref{mixed}. For the second host take an uncountably
+chromatic subgraph with an orientation in which every subgraph of
+countable out-degree is countably colourable. Indeed if there exists
+an uncountably chromatic subgraph with countable out-degree in some
+orientation, take it and reverse its arrows. A subgraph now having
+countable out-degree is locally countable and has countable components.
+If there is no such subgraph, any orientation works.
+
+For each $(e,b)\in E_0\times V(B)$, test the conclusion for each
+ordering of $e$, base and set $J$, counting only out-neighbours in the
+chosen subgraph. If all tests pass, give the entry a special symbol.
+Otherwise record one failing test and mark all outgoing edges at $b$
+which do work for that test. For each $b$ only countably many edges
+are marked, by countability of $E_0$. Delete all marked edges.
+The remaining graph still has uncountable chromatic number by the
+orientation property and the product bound for two vertex colourings.
+
+Apply Theorem~\ref{mixed} to these records and the remaining graph,
+taking $U$ as long as desired. If the common record is a failing
+test with the tail of $e$ first, match $C$ to $D_+$ in traversal order.
+If it has the head first, use $D_-$. In either case every matched
+edge, read from the tail of its second projection, excludes the same
+unordered pair $J$ for stable extensions over the same base.
+
+For each matched edge and each of the two assignments of $J$, attach
+a finite witness excluding the assignment over the base, as in
+Theorem~\ref{stable}. Each witness avoids all other cycle vertices,
+previous witnesses and the forbidden sets. Stability of the base gives
+a colouring of the union. Its restriction colours an odd cycle with
+transitions in a triangle missing the edge $J$, which is bipartite.
+This contradiction leaves only the special symbol. Take $D=D_+$.
+\end{proof}
+
+\newpage
 \section{Scope and verification}
 The quantifier over tuples in Theorem~\ref{stable} is pointwise.
 The finite set of vertices excluded in the definition of stability
 may depend on the new tuple, its assigned colour and the base.
 Extending two different tuples independently does not justify combining
 their extensions. In particular adjacent tuples cannot both receive the
-same colour. A proof for chromatic number four still needs a constraint
-on several assignments together.
+same colour. Theorem~\ref{star} treats an edge, but the fourth endpoint can change with the requested colours. Fixing that endpoint and controlling further simultaneous constraints remain open here.
 
 The assumption on chromatic number cannot simply be replaced by infinite
 chromatic number, even for one factor. For example take a disjoint union
@@ -244,7 +447,7 @@ a monochromatic box at a common index. Here \code{Layer} takes the type
 of records as a parameter. Countability of those records is used on paper
 to establish its large-fibre condition. The lemma \code{avoid} checks
 the finite induction for enforcing exclusion tests on extensions.
-The graph lemmas, finite subcover argument, interpretation of the
+In \code{Signed.lean}, \code{lift\_eq} proves Lemma~\ref{walk} and \code{rotation} checks the comparison argument in Lemma~\ref{different}. The remaining graph lemmas, finite subcover argument, interpretation of the
 abstract hypotheses and applications to Problem 62 are written proofs.
 Run \code{bash verify.sh} from the repository root.
 

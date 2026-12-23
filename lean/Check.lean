@@ -85,3 +85,9 @@ set_option pp.proofs false
 
 #check Erdos62.CycleBoxes.avoid
 #print axioms Erdos62.CycleBoxes.avoid
+
+#check Erdos62.Signed.lift_eq
+#print axioms Erdos62.Signed.lift_eq
+
+#check Erdos62.Signed.rotation
+#print axioms Erdos62.Signed.rotation

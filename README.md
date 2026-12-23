@@ -8,11 +8,13 @@
 
 ## Monochromatic boxes of odd cycles
 
-[Research note (4 pages)](cycle-boxes.pdf) · [LaTeX source](cycle-boxes.tex) · [Lean checks](lean/Erdos62/CycleBoxes.lean)
+[Research note (8 pages)](cycle-boxes.pdf) · [LaTeX source](cycle-boxes.tex) · [Lean checks](lean/Erdos62/CycleBoxes.lean)
 
 Fix finitely many graphs of uncountable chromatic number and a finite palette. For any sufficiently large odd lengths, one per graph, every colouring of the vertex tuples is constant on the full product of the vertex sets of suitable cycles of those lengths. The threshold is independent of the colouring.
 
 For Problem 62, a matching pairs distinct vertices of the hosts. Two pairs are adjacent when both projections are edges. No assignment of lists of at most two of the three colours to the pairs can colour every matching from those lists. Theorem 2 gives a necessary extension property for a counterexample. It concerns one new pair at a time.
+
+Theorem 3 synchronizes orientations on odd cycles even when an edge colour in the first graph depends on a vertex in the second. Theorem 4 applies this to two new pairs. In a hypothetical counterexample one can fix three of the four endpoints and still obtain stable extensions using any prescribed unordered pair of distinct colours. There are uncountably many choices for the fourth endpoint for each test. The choices can depend on the colours.
 
 ## The 0110 class and shifts of arbitrary order
 
@@ -47,11 +49,12 @@ bash verify.sh
 
 For the small example alone, run `python3 -I supplements/check_J.py`. For an additional replay of dependencies use `bash verify.sh --fresh`.
 
-[The verification script](verify.sh) runs the example, builds the library, prints [28 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
+[The verification script](verify.sh) runs the example, builds the library, prints [30 declarations and their axioms](lean/Check.lean), checks the permitted axioms and replays the local modules. The [GitHub workflow](.github/workflows/lean.yml) can also be started manually.
 
 | Lean file | Content |
 | --- | --- |
 | [CycleBoxes](lean/Erdos62/CycleBoxes.lean) | Compatible columns, synchronization under the layer hypothesis and finite exclusion tests. The graph arguments and compactness reduction are proved in the note. |
+| [Signed](lean/Erdos62/Signed.lean) | The transfer of endpoint equality from simple paths to walks in a pruned graph and the cyclic comparison argument |
 | [Amalgam](lean/Erdos62/Amalgam.lean) | The ordered base, the two copy maps and the generated class for `0110` |
 | [Layout](lean/Erdos62/Layout.lean) and [Realize](lean/Erdos62/Realize.lean) | Realization of any legal finite layout in a structure of the class |
 | [Box](lean/Erdos62/Box.lean) | An explicit finite product pigeonhole bound |
