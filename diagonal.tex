@@ -54,10 +54,10 @@ For each edge of the first graph forbid a countably colourable graph
 of edges of the second. We find simple odd cycles of the same
 arbitrarily large length that agree in direction at every step and
 avoid every corresponding prohibition. We also give a reduction for
-finite colourings of edge pairs using a countable subgraph and an ideal
-on vertex--signature pairs. For Erd\H os Problem 62 this yields an
-alternative between simultaneous local extension tests on a fixed
-matching and arbitrarily large shattered sets of edges.
+finite colourings of edge pairs using countably many row types and an ideal
+on vertex--signature pairs. For Erd\H os Problem 62 this yields
+unconditional extension tests of row-dependent finite size on fixed
+matched edges, and a shattering alternative for unbounded tests.
 The four-chromatic question remains open here.}
 
 \section{The matching problem}
@@ -325,8 +325,10 @@ zero by the common tree word. This gives the required closing path.
 
 \section{Transferring systems to the second graph}
 
-Let $E_0\subseteq E(A)$ be countable and $Q$ a nonempty finite palette.
-Let $\gamma:E_0\times E(B)\to Q$. A signature is a point of
+Let $A_0$ be a subgraph of $A$ and $\pi:E(A_0)\to E_0$ a map to a
+countable set of types. For a finite nonempty palette $Q$ let
+$\gamma:E_0\times E(B)\to Q$. The colour of $(e,f)$ is
+$\gamma(\pi(e),f)$. A signature is a point of
 $K=Q^{E_0}$ with the product topology. Each edge $f$ of $B$ has signature
 $\lambda_f(e)=\gamma(e,f)$. A basic cylinder specifies finitely many
 coordinates, possibly none.
@@ -353,14 +355,14 @@ graph would give a cover by its colour classes times $C$.
 
 \begin{thm}\label{transfer}
 Suppose $B$ is high and the pairs $(x,\lambda)$ for which some colour
-class of $\lambda$ contains a system in $E_0$ form a positive set.
+class of $\lambda\circ\pi$ contains a system in $A_0$ form a positive set.
 Then there is a monochromatic diagonal of length at least $L$.
 \end{thm}
 \begin{proof}
 Choose a single colour $i$ giving a positive set $P$ and choose a witnessing
 system for each pair in $P$. There is no measurability assumption.
 For a node of such a system, allow a path of its word in $B$ if at
-each step the edge $f$ used satisfies $\gamma(e,f)=i$ for all edges $e$
+each step the edge $f$ used satisfies $\gamma(e,f)=i$ for all types $e$
 recorded at that position. The terminal pair determines the system
 used for the entire path.
 
@@ -372,8 +374,8 @@ by negligible rectangles of each such reachable set, for each $r,t$.
 Well-order the origins. For each pair choose its least possible origin
 $r$ over all nodes, using the empty path if necessary. Record
 \begin{itemize}
-\item the node $t$, its word and finite edge sets and those of both
-child extensions,
+\item the node $t$, its word and the finite sets of types obtained by applying
+$\pi$ to its edge sets, and the same data for both child extensions,
 \item the index and cylinder of a covering rectangle containing the
 pair from the cover for this $r,t$.
 \end{itemize}
@@ -417,7 +419,8 @@ these label fibres.
 
 Order the labels. For each pair record, in label order, the indices
 and cylinders witnessing membership in those covers. Also record the
-two paths in $A$ for the chosen suffix and all $k^2+1$ closing paths.
+words and ordered lists of types for the two suffix paths in $A_0$
+and for all $k^2+1$ closing paths.
 Again these data take only countably many values. Retain a positive
 set with common record. Intersect all its recorded cylinders with
 the requirements of colour $i$ on the closing edges. All retained
@@ -432,8 +435,8 @@ Use Corollary~\ref{separate} with the words of the closing paths.
 The resulting path in $B$ joins two endpoints whose internal label
 sets are disjoint. The paths to them from the common origin share
 only that origin, and the closing path misses their interiors and origin
-by the conflict removal. Match the first branch to the first path in
-$A$, the second to the second, and the closing path in the chosen
+by the conflict removal. Choose one retained system as witness for all the recorded types
+and words. Match the first branch to its first path in $A_0$, the second to the second, and the closing path in the chosen
 direction to its counterpart. The branch requirements give colour $i$
 on both branches, and the final cylinder gives it on the closing path.
 Reversing the second branch on both sides preserves agreement. The length
@@ -442,8 +445,8 @@ Both cycles are simple by construction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Take $E_0$ to consist of the edges of one system given by
-Lemma~\ref{system}, including all witnesses. Use colour $1$ for permitted
+Take $A_0$ to consist of one system given by Lemma~\ref{system},
+including all witnesses. Use $E_0=E(A_0)$ and the identity map. Use colour $1$ for permitted
 pairs and $0$ otherwise. Let $\lambda$ be constantly $1$.
 If $V(B)\times\{\lambda\}$ were covered by countably many negligible
 rectangles, those whose cylinders contain $\lambda$ would cover the
@@ -454,13 +457,25 @@ the hypothesis on $B$. Apply Theorem~\ref{transfer}.
 
 The proof only needs that every finite list of rows admits a high graph
 of simultaneously permitted edges on every high vertex subset of $B$.
-For unrestricted finite colourings another sufficient condition is that
-some countable $E_0$ admits a monochromatic system under every colouring
-by $Q$. Then Lemma~\ref{positive} applies to the whole space. We have
-not shown that this countable Ramsey condition always holds.
+
+\begin{cor}\label{types}
+If $A,B$ are high and a finite colouring of $E(A)\times E(B)$ has
+only countably many different rows as functions on $E(B)$, then it
+admits monochromatic diagonals of arbitrarily large length.
+\end{cor}
+\begin{proof}
+Use $A_0=A$ and take the rows as types. For every signature $\lambda$,
+the finite colouring $\lambda\circ\pi$ of $E(A)$ has a high colour
+class by the finite product bound. That class contains a system by
+Lemma~\ref{system}. Apply Lemma~\ref{positive} and Theorem~\ref{transfer}.
+\end{proof}
+For unrestricted colourings it would suffice to find a countable subgraph
+of $A$ admitting a monochromatic system under every colouring by $Q$.
+We have not shown that such a subgraph always exists.
 
 \section{An alternative for stable extensions}
 
+Here the rows are all edges of $A$ and need not have countably many types.
 For an edge-pair colour $i$ and column $f$ let
 $R_i(f)=\{e:\gamma(e,f)=i\}$. A set of rows is shattered by this
 family if its intersections with the $R_i(f)$ give every subset of it.
@@ -528,6 +543,59 @@ successful diagonal fixes both matched edges for all the tests.
 The obstruction alternative is genuine in the logic of this argument.
 We do not rule it out, and separate stable extensions on edges need
 not give a simultaneous extension over their union.
+
+\section{Fixed matched edges for bounded extensions}
+
+A finite version of each test has an unconditional conclusion under
+the same assumption about three-colourability of matchings. Say a
+precolouring passes at size $n$ if there are finite exclusions outside
+which it extends over every additional matching of at most $n$ pairs.
+The empty addition is included. The exclusions may depend on the
+precolouring and on $n$. As before, for an unordered pair of colours
+we require one of its two orders to pass.
+
+\begin{thm}\label{bounded}
+Fix the finite family of stable bases and the remaining vertex pools
+as above. Assign an arbitrary natural number $n(e)$ to each remaining
+edge of $A$. There are arbitrarily long diagonals on which every base
+and every unordered pair of distinct colours passes at size $n(e)$
+on every matched edge $(e,f)$, with all four endpoints fixed.
+\end{thm}
+\begin{proof}
+For fixed $n$, failure for one order of the colours means that outside
+any finite exclusions some additional matching of at most $n$ pairs
+prevents the extension. Record its size and its graph of simultaneous
+edges, including the labelled base and the two new pairs. Use the arrow
+directions to label the two positions and number the additional pairs.
+There are finitely many possible diagrams. One preventing diagram can
+be obtained outside any finite exclusions, since otherwise the union of
+finitely many blocking sets would exclude all of them.
+
+For each such diagram, ask separately in each host whether the required
+edges occur with the specified base vertices and edge endpoints, with
+the additional vertices distinct and fresh outside arbitrary finite sets.
+The two answers depend only on $e$ and only on $f$, respectively.
+If both are positive, pair the fresh vertices by their numbers. Extra
+edges cannot restore extendibility. Conversely the repeatable diagram
+just obtained has both projection properties. Thus for fixed $n$ the
+failure set for one order is a finite union of rectangles of rows and
+columns. This includes an already improper assignment, witnessed without
+additional pairs.
+
+Label entries by the first test failing in both orders at size $n(e)$,
+or by success. For each fixed size the finite rectangle description
+gives only finitely many row functions, including after taking intersections
+and the first failure. Over all sizes there are countably many rows as
+functions. Corollary~\ref{types} gives a monochromatic diagonal.
+As before, a failure label on the whole diagonal is impossible by
+attaching fresh preventing matchings one at a time and using stability
+of the base. This leaves success.
+\end{proof}
+
+The function $n(e)$ need not be bounded even on the first host.
+The diagonal can change when it changes. Theorem~\ref{bounded} does
+not supply a common finite exclusion set valid for every size, or
+simultaneous extensions of the separate prescriptions.
 
 \paragraph{Verification and attribution.}
 The Lean files \code{RankTransfer.lean} and \code{FiniteTests.lean}

@@ -8,11 +8,13 @@
 
 ## Matching odd cycles with forbidden edge pairs
 
-[Research note (7 pages)](diagonal.pdf) · [LaTeX source](diagonal.tex) · [Lean checks of two lemmas](lean/Erdos62/RankTransfer.lean)
+[Research note (8 pages)](diagonal.pdf) · [LaTeX source](diagonal.tex) · [Lean checks of two lemmas](lean/Erdos62/RankTransfer.lean)
 
 Orient both graphs arbitrarily. Each edge of the first graph may forbid a different countably colourable graph of edges in the second. Theorem 1 gives arbitrarily long simple odd cycles of equal length whose corresponding edges agree in direction and avoid all their respective prohibitions.
 
-Theorem 8 gives a sufficient condition for finite colourings of edge pairs. Corollary 10 applies the result to stable extensions. Either the tests on both ends of each matched edge all succeed along one diagonal, or a failure label realizes all binary patterns on arbitrarily large finite sets of edges. The tests concern separate extensions. A simultaneous colouring of the whole matching with all prescribed choices does not follow.
+Theorem 8 gives a sufficient condition for finite colourings of edge pairs. Corollary 9 covers all finite colourings with only countably many distinct rows. Corollary 11 applies the result to stable extensions. Either the tests on both ends of each matched edge all succeed along one diagonal, or a failure label realizes all binary patterns on arbitrarily large finite sets of edges. The tests concern separate extensions. A simultaneous colouring of the whole matching with all prescribed choices does not follow.
+
+Theorem 12 fixes all four endpoints for tests of bounded size. Each edge of the first graph can have its own finite bound, specified before selecting the cycles. The function may be unbounded. The cycles can depend on it.
 
 ## Monochromatic boxes of odd cycles
 
